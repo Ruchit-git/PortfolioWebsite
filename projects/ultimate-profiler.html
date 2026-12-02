@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Profiler — Case Study | Ruchit Koshiya</title>
+    <meta name="description" content="Case study for Ultimate Profiler, a lightweight runtime performance profiler for Unity supporting Built-in, URP, and HDRP across Desktop, Mobile, and WebGL.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2254%22 font-family=%22Poppins, sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%2309090b%22>R</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Ruchit Koshiya</a>
+            <div class="ms-auto d-flex gap-2">
+                <a href="../index.html#projects" class="btn btn-outline-light btn-sm">← Back to Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <header class="mb-5">
+                <span class="section-kicker">CASE STUDY // UNITY · C# · ASSET STORE</span>
+                <h1 class="display-4 fw-bold mt-2 mb-3">Ultimate Profiler</h1>
+                <p class="lead text-light opacity-75">Real-time runtime performance monitoring and diagnostic overlay for Unity projects across Built-in, URP, and HDRP.</p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="project-tag">Unity</span>
+                    <span class="project-tag">C#</span>
+                    <span class="project-tag">Unity Profiler API</span>
+                    <span class="project-tag">UGUI</span>
+                    <span class="project-tag">Asset Store</span>
+                </div>
+            </header>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">01 // OVERVIEW</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">What It Solves</h2>
+                        <p class="text-light opacity-75 mb-0">During mobile and multi-platform game development, attaching the full Unity Editor Profiler isn't always practical on target devices. Ultimate Profiler provides an in-game, zero-setup overlay to inspect FPS, frame time, memory usage, and runtime stats directly inside development and QA builds.</p>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">02 // MY CONTRIBUTION</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Solo Developer &amp; Tool Author</h2>
+                        <p class="text-light opacity-75 mb-0">Designed and built the complete package end-to-end: runtime sampling modules, draggable and customizable overlay UI, one-click setup workflow, cross-pipeline compatibility, performance data export, and Asset Store documentation.</p>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">03 // TECHNICAL IMPLEMENTATION</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Architecture &amp; Systems</h2>
+                        <ul class="text-light opacity-75 mb-0">
+                            <li>Modular C# samplers tracking FPS, frame time spikes, and allocated/reserved memory.</li>
+                            <li>Real-time graph rendering and configurable thresholds inside a draggable runtime panel.</li>
+                            <li>Render-pipeline-agnostic UI setup supporting Built-in, URP, and HDRP.</li>
+                            <li>Built-in performance data export for offline inspection after playtests.</li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">04 // CHALLENGES &amp; SOLUTIONS</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Minimizing Observer Overhead</h2>
+                        <p class="text-light opacity-75 mb-0">A profiler that allocates per-frame garbage distorts the metrics it measures. I structured the sampling and UI text updates to avoid unnecessary per-frame string allocations and keep the overlay lightweight on mobile targets.</p>
+                    </article>
+                </div>
+            </div>
+
+            <section class="mb-5">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card bg-secondary text-light p-4 h-100">
+                            <span class="section-kicker">05 // RESULTS</span>
+                            <h2 class="h4 fw-bold mt-1 mb-3">Verified Milestones</h2>
+                            <ul class="text-light opacity-75 mb-0">
+                                <li>Compatible with Built-in, URP, and HDRP render pipelines.</li>
+                                <li>Supports Desktop, Mobile (Android / iOS), and WebGL targets.</li>
+                                <li>Published on the Unity Asset Store preview catalog.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card bg-secondary text-light p-4 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="section-kicker">06 // PROJECT LINKS</span>
+                                <h2 class="h4 fw-bold mt-1 mb-3">Explore &amp; Download</h2>
+                                <p class="text-light opacity-75">View the Unity Asset Store listing or return to the full portfolio.</p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="https://assetstore.unity.com/preview/349284/1192896" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on Unity Asset Store ↗</a>
+                                <a href="../index.html#projects" class="btn btn-outline-light">All Projects</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <span class="section-kicker">GALLERY</span>
+                <h2 class="h4 fw-bold mt-1 mb-4">Screenshots</h2>
+                <div class="row g-4">
+                    <div class="col-md-4"><img src="../assets/images/Ultimate Profiler/Card image.png" class="img-fluid rounded border border-secondary" alt="Ultimate Profiler Card Overview" loading="lazy"></div>
+                    <div class="col-md-4"><img src="../assets/images/Ultimate Profiler/Screenshot 2025-12-09 004009.png" class="img-fluid rounded border border-secondary" alt="Ultimate Profiler Runtime Overlay" loading="lazy"></div>
+                    <div class="col-md-4"><img src="../assets/images/Ultimate Profiler/Screenshot 2025-12-09 004010.png" class="img-fluid rounded border border-secondary" alt="Ultimate Profiler Graph View" loading="lazy"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Ruchit Koshiya. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

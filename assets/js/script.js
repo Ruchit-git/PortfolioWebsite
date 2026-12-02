@@ -341,6 +341,27 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Register a single focus-trap keydown handler for the modal
+    projectModal.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        const focusableElements = projectModal.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusableElements.length) return;
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+            if (document.activeElement === firstElement) {
+                lastElement.focus();
+                e.preventDefault();
+            }
+        } else if (document.activeElement === lastElement) {
+            firstElement.focus();
+            e.preventDefault();
+        }
+    });
+
     // Lazy load images within the carousel once the modal is shown
     projectModal.addEventListener('shown.bs.modal', function () {
         const imagesToLoad = projectModal.querySelectorAll('img[data-src]');
@@ -349,30 +370,8 @@ document.addEventListener('DOMContentLoaded', function() {
             img.removeAttribute('data-src');
         });
 
-        // Focus trapping logic
-        const focusableElements = projectModal.querySelectorAll(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-
-        if (firstElement) firstElement.focus();
-
-        projectModal.addEventListener('keydown', function(e) {
-            if (e.key !== 'Tab') return;
-
-            if (e.shiftKey) {
-                if (document.activeElement === firstElement) {
-                    lastElement.focus();
-                    e.preventDefault();
-                }
-            } else {
-                if (document.activeElement === lastElement) {
-                    firstElement.focus();
-                    e.preventDefault();
-                }
-            }
-        });
+        const firstFocusable = projectModal.querySelector('.btn-close, button, [href]');
+        if (firstFocusable) firstFocusable.focus();
     });
 
     projectModal.addEventListener('hidden.bs.modal', function () {
@@ -382,101 +381,140 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-            // Initialize ScrollReveal only as a fallback when CSS Scroll-Driven Animations are unsupported
-            if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-                matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-                typeof ScrollReveal !== 'undefined') {
-                ScrollReveal().reveal('.hero-section h1', { delay: 200, origin: 'left', distance: '50px' });
-                ScrollReveal().reveal('.hero-section p.lead', { delay: 400, origin: 'right', distance: '50px' });
-                ScrollReveal().reveal('.hero-section .btn', { delay: 600, interval: 100, origin: 'bottom', distance: '30px' });
-                
-                ScrollReveal().reveal('#about .col-md-4', { delay: 200, origin: 'left', distance: '50px' });
-                ScrollReveal().reveal('#about .col-md-8', { delay: 400, origin: 'right', distance: '50px' });
-    
-                ScrollReveal().reveal('.skill-card', { delay: 100, interval: 100, origin: 'bottom', distance: '30px' });
-    
-                ScrollReveal().reveal('.project-card', { delay: 100, interval: 100, origin: 'bottom', distance: '30px' });
-    
-                ScrollReveal().reveal('#contact form', { delay: 200, origin: 'bottom', distance: '50px' });
+    // Lightweight IntersectionObserver fallback when CSS Scroll-Driven Animations are unsupported
+    if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        'IntersectionObserver' in window) {
+        const revealTargets = document.querySelectorAll('.skill-card, .project-card, #about .card, #contact .card');
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealTargets.forEach(el => {
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    }
+
+    // Contact form validation & async Formspree submission
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        const statusBox = document.getElementById('contactFormStatus');
+        const submitBtn = document.getElementById('contactSubmitBtn');
+
+        contactForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            contactForm.classList.add('was-validated');
+
+            if (!contactForm.checkValidity()) return;
+
+            const actionUrl = contactForm.getAttribute('action') || '';
+            if (actionUrl.includes('YOUR_FORMSPREE_ENDPOINT')) {
+                if (statusBox) {
+                    statusBox.className = 'alert alert-warning mb-3';
+                    statusBox.textContent = 'Contact form endpoint is not configured yet. Please connect via LinkedIn or GitHub below.';
+                }
+                return;
             }
-    
-                    // Bootstrap form validation
-                    const contactForm = document.querySelector('#contact form');
-                    if (contactForm) {
-                        contactForm.addEventListener('submit', function (event) {
-                            if (!contactForm.checkValidity()) {
-                                event.preventDefault();
-                                event.stopPropagation();
-                            }
-                            contactForm.classList.add('was-validated');
-                        }, false);
-                    }
-            
-                    // Back to top button
-                    const backToTopButton = document.getElementById("back-to-top");
 
-                    if (backToTopButton) {
-                        // Show/hide back to top button based on scroll position
-                        const toggleBackToTop = () => {
-                            if (window.pageYOffset > 300) {
-                                backToTopButton.style.display = "block";
-                            } else {
-                                backToTopButton.style.display = "none";
-                            }
-                        };
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
 
-                        // Initially check if button should be displayed
-                        toggleBackToTop();
-
-                        // Add scroll event listener
-                        window.addEventListener("scroll", toggleBackToTop);
-
-                        // Smooth scroll to top when button is clicked
-                        backToTopButton.addEventListener("click", (e) => {
-                            e.preventDefault();
-
-                            // For better browser compatibility, use a fallback if smooth scrolling isn't supported
-                            if (window.scrollBehavior === undefined || !window.scrollBehavior) {
-                                // Fallback for older browsers
-                                window.scrollTo(0, 0);
-                            } else {
-                                window.scrollTo({
-                                    top: 0,
-                                    behavior: "smooth"
-                                });
-                            }
-                        });
-                    }
-
-                    // Cursor spotlight tracking for Bento/surface cards
-                    document.querySelectorAll('.service-card, .skill-card, .project-card, .card.bg-secondary').forEach(card => {
-                        card.addEventListener('pointermove', (e) => {
-                            const rect = card.getBoundingClientRect();
-                            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                        });
-                    });
-
-                    // Project category filter pills
-                    const filterPills = document.querySelectorAll('.filter-pill');
-                    const projectCols = document.querySelectorAll('#projects .row > [class*="col-"]');
-                    filterPills.forEach(pill => {
-                        pill.addEventListener('click', () => {
-                            filterPills.forEach(p => p.classList.remove('active'));
-                            pill.classList.add('active');
-                            const filter = pill.getAttribute('data-filter');
-                            projectCols.forEach(col => {
-                                if (filter === 'all') {
-                                    col.classList.remove('d-none');
-                                    return;
-                                }
-                                const tags = Array.from(col.querySelectorAll('.project-tag')).map(t => t.textContent.toLowerCase());
-                                const isUnity = tags.some(t => t.includes('unity') || t.includes('c#') || t.includes('mobile'));
-                                const isWeb = tags.some(t => t.includes('html') || t.includes('javascript') || t.includes('css'));
-                                const show = (filter === 'unity' && isUnity) || (filter === 'web' && isWeb);
-                                col.classList.toggle('d-none', !show);
-                            });
-                        });
-                    });
+            try {
+                const response = await fetch(actionUrl, {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: { 'Accept': 'application/json' }
                 });
+                if (response.ok) {
+                    contactForm.reset();
+                    contactForm.classList.remove('was-validated');
+                    if (statusBox) {
+                        statusBox.className = 'alert alert-success mb-3';
+                        statusBox.textContent = 'Thanks! Your message has been sent.';
+                    }
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch {
+                if (statusBox) {
+                    statusBox.className = 'alert alert-danger mb-3';
+                    statusBox.textContent = 'Could not send message right now. Please try again or reach out via LinkedIn.';
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }
+            }
+        });
+    }
+
+    // Back to Top Button
+    const backToTopButton = document.getElementById('back-to-top');
+    if (backToTopButton) {
+        const toggleBackToTop = () => {
+            backToTopButton.classList.toggle('visible', window.scrollY > 300);
+        };
+        toggleBackToTop();
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // Cursor spotlight tracking for surface cards
+    document.querySelectorAll('.service-card, .skill-card, .project-card, .card.bg-secondary').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+    });
+
+    // Project category filter pills + live search
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const searchInput = document.getElementById('projectSearch');
+    const projectCols = document.querySelectorAll('#otherProjectsGrid .project-col');
+    let activeFilter = 'all';
+
+    function applyProjectFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        projectCols.forEach(col => {
+            const title = (col.querySelector('.card-title')?.textContent || '').toLowerCase();
+            const desc = (col.querySelector('.card-text')?.textContent || '').toLowerCase();
+            const tags = Array.from(col.querySelectorAll('.project-tag')).map(t => t.textContent.toLowerCase());
+
+            const isUnity = tags.some(t => t.includes('unity') || t.includes('c#') || t.includes('mobile') || t.includes('3d'));
+            const isWeb = tags.some(t => t.includes('html') || t.includes('javascript') || t.includes('css'));
+            const matchesCategory = activeFilter === 'all' || (activeFilter === 'unity' && isUnity) || (activeFilter === 'web' && isWeb);
+            const matchesSearch = !query || title.includes(query) || desc.includes(query) || tags.some(t => t.includes(query));
+
+            col.classList.toggle('d-none', !(matchesCategory && matchesSearch));
+        });
+    }
+
+    filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            filterPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            activeFilter = pill.getAttribute('data-filter') || 'all';
+            applyProjectFilters();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyProjectFilters);
+    }
+});
             

@@ -590,6 +590,14 @@ footer {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
+
 /* Scroll-Driven Entry Animations (Progressive Enhancement) */
 @media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: view()) and (animation-range: entry)) {

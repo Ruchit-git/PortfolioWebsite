@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rescue Box: Water Puzzle Game — Case Study | Ruchit Koshiya</title>
+    <meta name="description" content="Case study for Rescue Box: Water Puzzle Game, a Unity water physics puzzle game shipped on Android and iOS.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2254%22 font-family=%22Poppins, sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%2309090b%22>R</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Ruchit Koshiya</a>
+            <div class="ms-auto">
+                <a href="../index.html#projects" class="btn btn-outline-light btn-sm">← Back to Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <header class="mb-5">
+                <span class="section-kicker">CASE STUDY // UNITY · C# · WATER PHYSICS PUZZLE</span>
+                <h1 class="display-4 fw-bold mt-2 mb-3">Rescue Box: Water Puzzle Game</h1>
+                <p class="lead text-light opacity-75">Strategic water-flow puzzle game where players open and close gates to guide water safely to the target.</p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="project-tag">Unity</span>
+                    <span class="project-tag">C#</span>
+                    <span class="project-tag">2D Physics</span>
+                    <span class="project-tag">Puzzle</span>
+                </div>
+            </header>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">01 // OVERVIEW</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Gameplay Concept</h2>
+                        <p class="text-light opacity-75 mb-0">Rescue Box challenges players to analyze pipe/gate layouts and trigger gates in the right sequence so water reaches the target container without spilling or hitting hazards.</p>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">02 // MY CONTRIBUTION</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Puzzle Logic &amp; Level Systems</h2>
+                        <p class="text-light opacity-75 mb-0">Built interactive gate mechanics, water-particle flow and win/fail detection, level transition fades, audio settings persistence, and mobile release builds.</p>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">03 // TECHNICAL IMPLEMENTATION</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Physics &amp; UI Architecture</h2>
+                        <ul class="text-light opacity-75 mb-0">
+                            <li>2D physics particle system tuned for believable water flow through narrow channels.</li>
+                            <li>Target fill-volume counting and hazard/loss state triggers.</li>
+                            <li>Smooth level transition panels and persistent audio settings.</li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">04 // CHALLENGES &amp; SOLUTIONS</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Fluid Particle Performance</h2>
+                        <p class="text-light opacity-75 mb-0">Simulating many 2D fluid colliders on mobile requires strict particle caps and clean collider shapes so levels stay at a smooth frame rate without tunneling through closed gates.</p>
+                    </article>
+                </div>
+            </div>
+
+            <section class="mb-5">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card bg-secondary text-light p-4 h-100">
+                            <span class="section-kicker">05 // RESULTS</span>
+                            <h2 class="h4 fw-bold mt-1 mb-3">Platform Availability</h2>
+                            <p class="text-light opacity-75 mb-0">Released and live on Google Play (Android) and the Apple App Store (iOS).</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card bg-secondary text-light p-4 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="section-kicker">06 // PROJECT LINKS</span>
+                                <h2 class="h4 fw-bold mt-1 mb-3">Store Links</h2>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="https://play.google.com/store/apps/details?id=com.dds.boxblastshooter" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+                                <a href="https://apps.apple.com/ph/app/rescue-box-water-puzzle-game/id6739194972" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <span class="section-kicker">GALLERY</span>
+                <h2 class="h4 fw-bold mt-1 mb-4">Screenshots</h2>
+                <div class="row g-4">
+                    <div class="col-md-3 col-6"><img src="../assets/images/box-blast/screenshot1.webp" class="img-fluid rounded border border-secondary" alt="Rescue Box Screenshot 1" loading="lazy"></div>
+                    <div class="col-md-3 col-6"><img src="../assets/images/box-blast/screenshot2.webp" class="img-fluid rounded border border-secondary" alt="Rescue Box Screenshot 2" loading="lazy"></div>
+                    <div class="col-md-3 col-6"><img src="../assets/images/box-blast/screenshot3.webp" class="img-fluid rounded border border-secondary" alt="Rescue Box Screenshot 3" loading="lazy"></div>
+                    <div class="col-md-3 col-6"><img src="../assets/images/box-blast/screenshot4.webp" class="img-fluid rounded border border-secondary" alt="Rescue Box Screenshot 4" loading="lazy"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Ruchit Koshiya. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

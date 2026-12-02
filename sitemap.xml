@@ -2,32 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ruchit-git.github.io/PortfolioWebsite/</loc>
-    <lastmod>2025-12-14</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://ruchit-git.github.io/PortfolioWebsite/#about</loc>
-    <lastmod>2025-12-14</lastmod>
-    <priority>0.80</priority>
+    <loc>https://ruchit-git.github.io/PortfolioWebsite/projects/ultimate-profiler.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://ruchit-git.github.io/PortfolioWebsite/#skills</loc>
-    <lastmod>2025-12-14</lastmod>
-    <priority>0.80</priority>
+    <loc>https://ruchit-git.github.io/PortfolioWebsite/projects/flip-the-tile.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ruchit-git.github.io/PortfolioWebsite/#experience</loc>
-    <lastmod>2025-12-14</lastmod>
-    <priority>0.80</priority>
+    <loc>https://ruchit-git.github.io/PortfolioWebsite/projects/final-fight.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ruchit-git.github.io/PortfolioWebsite/#projects</loc>
-    <lastmod>2025-12-14</lastmod>
-    <priority>0.80</priority>
+    <loc>https://ruchit-git.github.io/PortfolioWebsite/projects/rope-toss.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ruchit-git.github.io/PortfolioWebsite/#contact</loc>
-    <lastmod>2025-12-14</lastmod>
-    <priority>0.80</priority>
+    <loc>https://ruchit-git.github.io/PortfolioWebsite/projects/rescue-box.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.85</priority>
   </url>
 </urlset>

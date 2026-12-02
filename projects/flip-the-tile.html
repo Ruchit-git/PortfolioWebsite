@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip The Tile — Case Study | Ruchit Koshiya</title>
+    <meta name="description" content="Case study for Flip The Tile - Matching Game, a mobile memory puzzle built in Unity and C# for Android and iOS.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2254%22 font-family=%22Poppins, sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%2309090b%22>R</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Ruchit Koshiya</a>
+            <div class="ms-auto">
+                <a href="../index.html#projects" class="btn btn-outline-light btn-sm">← Back to Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <header class="mb-5">
+                <span class="section-kicker">CASE STUDY // UNITY · C# · ANDROID &amp; IOS</span>
+                <h1 class="display-4 fw-bold mt-2 mb-3">Flip The Tile — Matching Game</h1>
+                <p class="lead text-light opacity-75">Time-based memory matching puzzle game shipped on Google Play and the Apple App Store.</p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="project-tag">Unity</span>
+                    <span class="project-tag">C#</span>
+                    <span class="project-tag">Mobile</span>
+                    <span class="project-tag">Puzzle</span>
+                </div>
+            </header>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">01 // OVERVIEW</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Gameplay Concept</h2>
+                        <p class="text-light opacity-75 mb-0">Flip The Tile challenges players to memorize tile positions and clear matching pairs under time pressure across progressively tighter grids.</p>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">02 // MY CONTRIBUTION</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Gameplay &amp; Mobile Delivery</h2>
+                        <p class="text-light opacity-75 mb-0">Implemented core tile-flipping and pair-matching state logic, level progression, timer and scoring systems, responsive UI scaling across mobile aspect ratios, and Android/iOS build preparation.</p>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">03 // TECHNICAL IMPLEMENTATION</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Unity &amp; C# Systems</h2>
+                        <ul class="text-light opacity-75 mb-0">
+                            <li>Grid generator supporting variable row/column layouts and shuffled pair assignment.</li>
+                            <li>Input lock and flip-animation state machine preventing race conditions on rapid taps.</li>
+                            <li>Timer, combo/match feedback, and level completion flow.</li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="card bg-secondary text-light p-4 h-100">
+                        <span class="section-kicker">04 // CHALLENGES &amp; SOLUTIONS</span>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Responsive Input &amp; Screen Scaling</h2>
+                        <p class="text-light opacity-75 mb-0">Rapid multi-tap input during flip animations can easily break pair comparison state. Guarding selection state with explicit transition flags kept matching deterministic while maintaining snappy touch feel.</p>
+                    </article>
+                </div>
+            </div>
+
+            <section class="mb-5">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card bg-secondary text-light p-4 h-100">
+                            <span class="section-kicker">05 // RESULTS</span>
+                            <h2 class="h4 fw-bold mt-1 mb-3">Platform Availability</h2>
+                            <p class="text-light opacity-75 mb-0">Released and live on both Google Play (Android) and the Apple App Store (iOS).</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card bg-secondary text-light p-4 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="section-kicker">06 // PROJECT LINKS</span>
+                                <h2 class="h4 fw-bold mt-1 mb-3">Store Links</h2>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="https://play.google.com/store/apps/details?id=com.hiru.flipthetile" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+                                <a href="https://apps.apple.com/ph/app/flip-the-tile-matching-game/id6464108409" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <span class="section-kicker">GALLERY</span>
+                <h2 class="h4 fw-bold mt-1 mb-4">Screenshots</h2>
+                <div class="row g-4">
+                    <div class="col-md-4"><img src="../assets/images/flip-the-tile/screenshot1.webp" class="img-fluid rounded border border-secondary" alt="Flip The Tile Screenshot 1" loading="lazy"></div>
+                    <div class="col-md-4"><img src="../assets/images/flip-the-tile/screenshot2.webp" class="img-fluid rounded border border-secondary" alt="Flip The Tile Screenshot 2" loading="lazy"></div>
+                    <div class="col-md-4"><img src="../assets/images/flip-the-tile/screenshot3.webp" class="img-fluid rounded border border-secondary" alt="Flip The Tile Screenshot 3" loading="lazy"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Ruchit Koshiya. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
