@@ -456,5 +456,27 @@ document.addEventListener('DOMContentLoaded', function() {
                             card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
                         });
                     });
+
+                    // Project category filter pills
+                    const filterPills = document.querySelectorAll('.filter-pill');
+                    const projectCols = document.querySelectorAll('#projects .row > [class*="col-"]');
+                    filterPills.forEach(pill => {
+                        pill.addEventListener('click', () => {
+                            filterPills.forEach(p => p.classList.remove('active'));
+                            pill.classList.add('active');
+                            const filter = pill.getAttribute('data-filter');
+                            projectCols.forEach(col => {
+                                if (filter === 'all') {
+                                    col.classList.remove('d-none');
+                                    return;
+                                }
+                                const tags = Array.from(col.querySelectorAll('.project-tag')).map(t => t.textContent.toLowerCase());
+                                const isUnity = tags.some(t => t.includes('unity') || t.includes('c#') || t.includes('mobile'));
+                                const isWeb = tags.some(t => t.includes('html') || t.includes('javascript') || t.includes('css'));
+                                const show = (filter === 'unity' && isUnity) || (filter === 'web' && isWeb);
+                                col.classList.toggle('d-none', !show);
+                            });
+                        });
+                    });
                 });
             
