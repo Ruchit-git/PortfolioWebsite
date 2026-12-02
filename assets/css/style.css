@@ -1,4 +1,14 @@
 /* General Body & Typography */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+::selection {
+    background-color: rgba(16, 185, 129, 0.35);
+    color: #ffffff;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
@@ -58,8 +68,11 @@ a:hover {
 
 /* Navbar */
 .navbar {
-    background-color: #2a3443 !important; /* Match new darker background */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    background-color: rgba(31, 41, 55, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .navbar-brand {
@@ -123,8 +136,13 @@ a:hover {
 }
 
 .hero-section h1 {
-    font-size: 4rem; /* Larger for hero */
-    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); /* Text shadow - Classic & Professional */
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
 }
 
 .hero-section p.lead {
@@ -375,4 +393,63 @@ footer {
 /* Ensure the button is visible when shown */
 .back-to-top.visible {
     display: block;
+}
+
+/* Vercel-inspired surface & border polish */
+.service-card,
+.skill-card,
+.project-card,
+.card.bg-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+    transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.card.bg-secondary:hover {
+    border-color: rgba(16, 185, 129, 0.5) !important;
+    transform: translateY(-4px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 24px rgba(16, 185, 129, 0.12) !important;
+}
+
+.form-control {
+    background-color: #1f2937;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e0e0e0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    background-color: #1f2937;
+    color: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Scroll-Driven Entry Animations (Progressive Enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes scroll-reveal-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card,
+        .project-card,
+        #about .col-md-4,
+        #about .col-md-8,
+        #contact form {
+            animation: scroll-reveal-up auto linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
 }

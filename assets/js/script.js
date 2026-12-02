@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Clear and create link container if it doesn't exist
         if (projectLinkContainer) {
-            projectLinkContainer.innerHTML = ''; // Clear previous links
+            projectLinkContainer.replaceChildren(); // Clear previous links
         } else {
             projectLinkContainer = document.createElement('div');
             projectLinkContainer.classList.add('project-link-container', 'mt-3', 'd-flex', 'flex-wrap', 'gap-2');
@@ -301,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function() {
         projectLinkContainer.style.display = projectLinkContainer.hasChildNodes() ? 'flex' : 'none';
 
         // Populate carousel
-        projectCarouselInner.innerHTML = '';
+        projectCarouselInner.replaceChildren();
         project.images.forEach((imgSrc, index) => {
             const carouselItem = document.createElement('div');
             carouselItem.classList.add('carousel-item');
@@ -382,10 +382,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-            // Initialize ScrollReveal
-            // You'll need to replace 'your-font-awesome-kit-id.js' in index.html with your actual Font Awesome kit ID
-            // and ideally get a ScrollReveal CDN that is compatible with modern browsers if this one fails.
-            if (typeof ScrollReveal !== 'undefined') {
+            // Initialize ScrollReveal only as a fallback when CSS Scroll-Driven Animations are unsupported
+            if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+                matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+                typeof ScrollReveal !== 'undefined') {
                 ScrollReveal().reveal('.hero-section h1', { delay: 200, origin: 'left', distance: '50px' });
                 ScrollReveal().reveal('.hero-section p.lead', { delay: 400, origin: 'right', distance: '50px' });
                 ScrollReveal().reveal('.hero-section .btn', { delay: 600, interval: 100, origin: 'bottom', distance: '30px' });
