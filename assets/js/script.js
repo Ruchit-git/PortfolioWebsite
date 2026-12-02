@@ -447,5 +447,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             }
                         });
                     }
+
+                    // Cursor spotlight tracking for Bento/surface cards
+                    document.querySelectorAll('.service-card, .skill-card, .project-card, .card.bg-secondary').forEach(card => {
+                        card.addEventListener('pointermove', (e) => {
+                            const rect = card.getBoundingClientRect();
+                            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                        });
+                    });
                 });
             
