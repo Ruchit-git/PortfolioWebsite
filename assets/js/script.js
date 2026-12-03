@@ -352,11 +352,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (project) {
             populateProjectModal(project, projectModal);
+            if (slideCounterEl) {
+                slideCounterEl.textContent = project.images.length > 0 ? `1 / ${project.images.length}` : '0 / 0';
+            }
         }
     });
 
-    // Register a single focus-trap keydown handler for the modal
+    // Register a single focus-trap + ArrowLeft/ArrowRight handler for the modal
+    const projectCarouselEl = document.getElementById('projectCarousel');
+    const slideCounterEl = document.getElementById('modalSlideCounter');
+
+    if (projectCarouselEl) {
+        projectCarouselEl.addEventListener('slid.bs.carousel', function (e) {
+            const total = projectCarouselEl.querySelectorAll('.carousel-item').length;
+            if (slideCounterEl && total > 0) {
+                slideCounterEl.textContent = `${e.to + 1} / ${total}`;
+            }
+        });
+    }
+
     projectModal.addEventListener('keydown', function (e) {
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && projectCarouselEl && typeof bootstrap !== 'undefined') {
+            const carousel = bootstrap.Carousel.getOrCreateInstance(projectCarouselEl);
+            if (e.key === 'ArrowLeft') carousel.prev();
+            if (e.key === 'ArrowRight') carousel.next();
+            return;
+        }
         if (e.key !== 'Tab') return;
         const focusableElements = projectModal.querySelectorAll(
             'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'

@@ -219,7 +219,7 @@
             <article class="featured-project card bg-secondary shadow-lg mb-5" data-project="ultimate-profiler">
                 <div class="row g-0">
                     <div class="col-lg-6">
-                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid rounded-start h-100 object-fit-cover" alt="Ultimate Profiler" loading="lazy">
+                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid featured-media-img w-100 h-100 object-fit-cover" alt="Ultimate Profiler" loading="lazy">
                     </div>
                     <div class="col-lg-6 d-flex align-items-center">
                         <div class="card-body p-4 p-lg-5">
@@ -326,7 +326,7 @@
                     <p id="projectResultCount" class="small text-light opacity-75 mb-0" aria-live="polite">Showing 6 projects</p>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <input type="search" id="projectSearch" class="form-control form-control-sm" style="width: 210px;" placeholder="Search projects or tech..." aria-label="Search projects">
+                    <input type="search" id="projectSearch" class="form-control form-control-sm project-search-input" placeholder="Search projects or tech..." aria-label="Search projects">
                     <div class="project-filters d-flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
                         <button type="button" class="btn btn-sm filter-pill active" data-filter="all" aria-pressed="true">All</button>
                         <button type="button" class="btn btn-sm filter-pill" data-filter="unity" aria-pressed="false">Unity &amp; Games</button>
@@ -605,23 +605,24 @@
     <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content text-light">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="projectModalLabel">Project Title</h5>
+                <div class="modal-header align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <h5 class="modal-title fw-bold mb-0" id="projectModalLabel">Project Title</h5>
+                        <span id="modalSlideCounter" class="timeline-date">1 / 1</span>
+                    </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close project details"></button>
                 </div>
                 <div class="modal-body">
-                    <div id="projectCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div id="projectCarousel" class="carousel slide gallery-stage" data-bs-ride="false">
                         <div class="carousel-inner"></div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+                        <button class="carousel-control-prev gallery-nav-btn" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev" aria-label="Previous screenshot">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
                         </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+                        <button class="carousel-control-next gallery-nav-btn" type="button" data-bs-target="#projectCarousel" data-bs-slide="next" aria-label="Next screenshot">
                             <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
                         </button>
                     </div>
-                    <p class="project-description mt-3"></p>
+                    <p class="project-description mt-3 mb-0"></p>
                     <div class="project-link-container mt-3 d-flex flex-wrap gap-2"></div>
                 </div>
                 <div class="modal-footer">
