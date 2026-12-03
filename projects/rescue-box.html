@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rescue Box: Water Puzzle Game — Case Study | Ruchit Koshiya</title>
-    <meta name="description" content="Case study for Rescue Box: Water Puzzle Game, a Unity water physics puzzle game shipped on Android and iOS.">
+    <meta name="description" content="Case study for Rescue Box: Water Puzzle Game (Box Blast - Target Shooter), a 3D physics target-shooting puzzle game built in Unity for Android and iOS.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2254%22 font-family=%22Poppins, sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%2309090b%22>R</text></svg>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -23,14 +23,14 @@
     <main class="py-5">
         <div class="container">
             <header class="mb-5">
-                <span class="section-kicker">CASE STUDY // UNITY · C# · WATER PHYSICS PUZZLE</span>
+                <span class="section-kicker">CASE STUDY // UNITY · C# · 3D PHYSICS TARGET SHOOTER</span>
                 <h1 class="display-4 fw-bold mt-2 mb-3">Rescue Box: Water Puzzle Game</h1>
-                <p class="lead text-light opacity-75">Strategic water-flow puzzle game where players open and close gates to guide water safely to the target.</p>
+                <p class="lead text-light opacity-75">3D physics-based target-shooting puzzle game (also known as Box Blast - Target Shooter) where players aim with precision to knock enemies into the water while keeping allies safe.</p>
                 <div class="d-flex flex-wrap gap-2 mt-3">
                     <span class="project-tag">Unity</span>
                     <span class="project-tag">C#</span>
-                    <span class="project-tag">2D Physics</span>
-                    <span class="project-tag">Puzzle</span>
+                    <span class="project-tag">3D Physics</span>
+                    <span class="project-tag">Target Shooter</span>
                 </div>
             </header>
 
@@ -39,14 +39,14 @@
                     <article class="card bg-secondary text-light p-4 h-100">
                         <span class="section-kicker">01 // OVERVIEW</span>
                         <h2 class="h4 fw-bold mt-1 mb-3">Gameplay Concept</h2>
-                        <p class="text-light opacity-75 mb-0">Rescue Box challenges players to analyze pipe/gate layouts and trigger gates in the right sequence so water reaches the target container without spilling or hitting hazards.</p>
+                        <p class="text-light opacity-75 mb-0">Rescue Box combines casual shooting with physics-based puzzle strategy. Set across island stages over water, players aim and fire shots to knock enemy captors into the water while rescuing allies perched on boxes and structures.</p>
                     </article>
                 </div>
                 <div class="col-md-6">
                     <article class="card bg-secondary text-light p-4 h-100">
                         <span class="section-kicker">02 // MY CONTRIBUTION</span>
-                        <h2 class="h4 fw-bold mt-1 mb-3">Puzzle Logic &amp; Level Systems</h2>
-                        <p class="text-light opacity-75 mb-0">Built interactive gate mechanics, water-particle flow and win/fail detection, level transition fades, audio settings persistence, and mobile release builds.</p>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Physics Gameplay &amp; Core Systems</h2>
+                        <p class="text-light opacity-75 mb-0">Worked on Unity C# gameplay systems including aiming/projectile physics, Normal and Hard difficulty modes, level fade-in/fade-out transitions, audio settings persistence, ad-state UI handling, and Android/iOS builds.</p>
                     </article>
                 </div>
                 <div class="col-md-6">
@@ -54,17 +54,17 @@
                         <span class="section-kicker">03 // TECHNICAL IMPLEMENTATION</span>
                         <h2 class="h4 fw-bold mt-1 mb-3">Physics &amp; UI Architecture</h2>
                         <ul class="text-light opacity-75 mb-0">
-                            <li>2D physics particle system tuned for believable water flow through narrow channels.</li>
-                            <li>Target fill-volume counting and hazard/loss state triggers.</li>
-                            <li>Smooth level transition panels and persistent audio settings.</li>
+                            <li>3D rigidbody projectile and box/platform physics tuned for predictable knockback.</li>
+                            <li>Win/loss condition tracking distinguishing enemy water drops from ally safety.</li>
+                            <li>Normal &amp; Hard difficulty configuration, level transition fades, and persistent audio toggles.</li>
                         </ul>
                     </article>
                 </div>
                 <div class="col-md-6">
                     <article class="card bg-secondary text-light p-4 h-100">
                         <span class="section-kicker">04 // CHALLENGES &amp; SOLUTIONS</span>
-                        <h2 class="h4 fw-bold mt-1 mb-3">Fluid Particle Performance</h2>
-                        <p class="text-light opacity-75 mb-0">Simulating many 2D fluid colliders on mobile requires strict particle caps and clean collider shapes so levels stay at a smooth frame rate without tunneling through closed gates.</p>
+                        <h2 class="h4 fw-bold mt-1 mb-3">Predictable Knockback &amp; Clean UI State</h2>
+                        <p class="text-light opacity-75 mb-0">Tuning 3D rigidbody collisions so boxes react satisfyingly without unpredictable chain reactions—and ensuring HUD text and audio states stay clean during rewarded ad playback and level transitions.</p>
                     </article>
                 </div>
             </div>

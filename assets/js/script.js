@@ -50,8 +50,8 @@ document.addEventListener('DOMContentLoaded', function() {
             tags: ["HTML", "CSS", "JavaScript", "Firebase"]
         },
         "box-blast": {
-            title: "Rescue Box: Water Puzzle Game",  // Corrected title based on actual app
-            description: "A challenging water physics puzzle game where you need to rescue the water by strategically opening and closing gates to direct the flow to the target.",
+            title: "Rescue Box: Water Puzzle Game (Box Blast)",
+            description: "A 3D physics-based target-shooting puzzle game where players aim and fire to knock enemy captors into the water while rescuing allies across island stages.",
             images: [
                 "assets/images/box-blast/icon.webp", // icon
                 "assets/images/box-blast/screenshot1.webp",
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
             tags: ["Unity", "C#", "Mobile", "Puzzle", "Memory"]
         },
         "final-fight": {
-            title: "Final Fight - Action Battle",
+            title: "Bird vs Dragon: Sky Fight 3D (Final Fight)",
             description: "Experience Epic Combat. Game contains beautiful story about birds and dragon fight. You will act as bird in this game and your goal is to save bird from dragon attacks of different types to win the level and save birds family.",
             images: [
                 "assets/images/final-fight/icon.webp", // icon
