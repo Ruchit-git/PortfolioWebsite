@@ -1,11 +1,25 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Preloader
-    const preloader = document.getElementById('preloader');
-    window.addEventListener('load', function() {
-        if (preloader) {
-            preloader.style.display = 'none';
-        }
-    });
+    // Dynamic copyright year
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    // Mobile navbar: close on link click or Escape key
+    const navbarCollapseEl = document.getElementById('navbarNav');
+    if (navbarCollapseEl && typeof bootstrap !== 'undefined') {
+        const closeMobileNav = () => {
+            if (navbarCollapseEl.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(navbarCollapseEl).hide();
+            }
+        };
+        navbarCollapseEl.querySelectorAll('.nav-link, .btn').forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileNav();
+        });
+    }
 
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -473,23 +487,30 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Cursor spotlight tracking for surface cards
-    document.querySelectorAll('.service-card, .skill-card, .project-card, .card.bg-secondary').forEach(card => {
-        card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    // Cursor spotlight tracking for surface cards (pointer/hover devices only)
+    if (matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.service-card, .skill-card, .project-card, .card.bg-secondary').forEach(card => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
         });
-    });
+    }
 
-    // Project category filter pills + live search
+    // Project category filter pills + live search + result count & empty state
     const filterPills = document.querySelectorAll('.filter-pill');
     const searchInput = document.getElementById('projectSearch');
     const projectCols = document.querySelectorAll('#otherProjectsGrid .project-col');
+    const resultCountEl = document.getElementById('projectResultCount');
+    const noProjectsEl = document.getElementById('noProjectsMessage');
+    const resetFiltersBtn = document.getElementById('resetProjectFilters');
     let activeFilter = 'all';
 
     function applyProjectFilters() {
         const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
         projectCols.forEach(col => {
             const title = (col.querySelector('.card-title')?.textContent || '').toLowerCase();
             const desc = (col.querySelector('.card-text')?.textContent || '').toLowerCase();
@@ -499,15 +520,28 @@ document.addEventListener('DOMContentLoaded', function() {
             const isWeb = tags.some(t => t.includes('html') || t.includes('javascript') || t.includes('css'));
             const matchesCategory = activeFilter === 'all' || (activeFilter === 'unity' && isUnity) || (activeFilter === 'web' && isWeb);
             const matchesSearch = !query || title.includes(query) || desc.includes(query) || tags.some(t => t.includes(query));
+            const isVisible = matchesCategory && matchesSearch;
 
-            col.classList.toggle('d-none', !(matchesCategory && matchesSearch));
+            col.classList.toggle('d-none', !isVisible);
+            if (isVisible) visibleCount++;
         });
+
+        if (resultCountEl) {
+            resultCountEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+        }
+        if (noProjectsEl) {
+            noProjectsEl.classList.toggle('d-none', visibleCount > 0);
+        }
     }
 
     filterPills.forEach(pill => {
         pill.addEventListener('click', () => {
-            filterPills.forEach(p => p.classList.remove('active'));
+            filterPills.forEach(p => {
+                p.classList.remove('active');
+                p.setAttribute('aria-pressed', 'false');
+            });
             pill.classList.add('active');
+            pill.setAttribute('aria-pressed', 'true');
             activeFilter = pill.getAttribute('data-filter') || 'all';
             applyProjectFilters();
         });
@@ -515,6 +549,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (searchInput) {
         searchInput.addEventListener('input', applyProjectFilters);
+    }
+
+    if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+            activeFilter = 'all';
+            if (searchInput) searchInput.value = '';
+            filterPills.forEach(p => {
+                const isAll = p.getAttribute('data-filter') === 'all';
+                p.classList.toggle('active', isAll);
+                p.setAttribute('aria-pressed', String(isAll));
+            });
+            applyProjectFilters();
+        });
     }
 });
             

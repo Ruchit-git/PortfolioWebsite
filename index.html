@@ -51,11 +51,6 @@
 </head>
 <body class="bg-dark text-light" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="90">
 
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="spinner"></div>
-    </div>
-
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
@@ -64,7 +59,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
@@ -72,6 +67,9 @@
                     <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
                     <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-primary btn-sm" href="assets/pdf/Ruchit_Koshiya_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -322,16 +320,22 @@
             </div>
 
             <!-- All Other Projects (Filterable + Searchable Gallery) -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pt-3 border-top border-secondary">
-                <h3 class="h4 mb-0">More Projects</h3>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 pt-3 border-top border-secondary">
+                <div>
+                    <h3 class="h4 mb-0">More Projects</h3>
+                    <p id="projectResultCount" class="small text-light opacity-75 mb-0" aria-live="polite">Showing 6 projects</p>
+                </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <input type="search" id="projectSearch" class="form-control form-control-sm" style="width: 210px;" placeholder="Search projects or tech..." aria-label="Search projects">
                     <div class="project-filters d-flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-                        <button type="button" class="btn btn-sm filter-pill active" data-filter="all">All</button>
-                        <button type="button" class="btn btn-sm filter-pill" data-filter="unity">Unity &amp; Games</button>
-                        <button type="button" class="btn btn-sm filter-pill" data-filter="web">Web</button>
+                        <button type="button" class="btn btn-sm filter-pill active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="btn btn-sm filter-pill" data-filter="unity" aria-pressed="false">Unity &amp; Games</button>
+                        <button type="button" class="btn btn-sm filter-pill" data-filter="web" aria-pressed="false">Web</button>
                     </div>
                 </div>
+            </div>
+            <div id="noProjectsMessage" class="alert alert-secondary d-none text-center mb-4" role="status">
+                No matching projects found. <button type="button" id="resetProjectFilters" class="btn btn-link btn-sm p-0 align-baseline">Reset filters</button>
             </div>
 
             <div class="row g-4" id="otherProjectsGrid">
@@ -630,7 +634,13 @@
     <!-- Footer -->
     <footer class="bg-dark text-center py-4">
         <div class="container">
-            <p class="mb-0">&copy; 2026 Ruchit Koshiya. All rights reserved.</p>
+            <p class="fw-semibold text-light mb-1">Ruchit Koshiya · Unity Game Developer · Surat, India</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap small mb-2">
+                <a href="https://github.com/Ruchit-git" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/ruchit-k-898b41336" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            </div>
+            <p class="small mb-0">&copy; <span id="currentYear">2026</span> Ruchit Koshiya. All rights reserved.</p>
         </div>
     </footer>
 

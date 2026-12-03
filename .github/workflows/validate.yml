@@ -1,0 +1,51 @@
+name: Validate Portfolio Links & Assets
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local HTML links, images, and required metadata
+        run: |
+          python3 - <<'EOF'
+          import os, re, urllib.parse
+
+          html_files = ["index.html", "404.html"] + [
+              os.path.join("projects", f)
+              for f in sorted(os.listdir("projects"))
+              if f.endswith(".html")
+          ]
+
+          errors = []
+          for path in html_files:
+              with open(path, encoding="utf-8") as fh:
+                  content = fh.read()
+              if "<title>" not in content:
+                  errors.append(f"{path}: missing <title>")
+              if 'meta name="description"' not in content:
+                  errors.append(f"{path}: missing meta description")
+
+              base_dir = os.path.dirname(path)
+              for attr in ("src", "href"):
+                  for match in re.finditer(rf'{attr}="([^"]+)"', content):
+                      val = match.group(1)
+                      if val.startswith(("http://", "https://", "#", "data:", "mailto:", "/PortfolioWebsite/")):
+                          continue
+                      clean = urllib.parse.unquote(val.split("#")[0].split("?")[0])
+                      if not clean:
+                          continue
+                      target = os.path.normpath(os.path.join(base_dir, clean))
+                      if not os.path.exists(target):
+                          errors.append(f"{path}: broken {attr} -> {val} (resolved {target})")
+
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          print(f"Validated {len(html_files)} HTML files with 0 broken local links or missing assets.")
+          EOF
