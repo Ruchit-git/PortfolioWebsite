@@ -314,8 +314,11 @@ document.addEventListener('DOMContentLoaded', function() {
         // Hide container if no links are present
         projectLinkContainer.style.display = projectLinkContainer.hasChildNodes() ? 'flex' : 'none';
 
-        // Populate carousel
+        // Populate carousel + thumbnail strip
         projectCarouselInner.replaceChildren();
+        const thumbStrip = modalElement.querySelector('#modalThumbnailStrip');
+        if (thumbStrip) thumbStrip.replaceChildren();
+
         project.images.forEach((imgSrc, index) => {
             const carouselItem = document.createElement('div');
             carouselItem.classList.add('carousel-item');
@@ -333,6 +336,22 @@ document.addEventListener('DOMContentLoaded', function() {
             
             carouselItem.appendChild(img);
             projectCarouselInner.appendChild(carouselItem);
+
+            if (thumbStrip && project.images.length > 1) {
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className = `gallery-thumb-btn${index === 0 ? ' active' : ''}`;
+                thumbBtn.setAttribute('aria-label', `View screenshot ${index + 1}`);
+                thumbBtn.setAttribute('data-bs-target', '#projectCarousel');
+                thumbBtn.setAttribute('data-bs-slide-to', String(index));
+
+                const thumbImg = document.createElement('img');
+                thumbImg.src = imgSrc;
+                thumbImg.alt = '';
+                thumbImg.loading = 'lazy';
+                thumbBtn.appendChild(thumbImg);
+                thumbStrip.appendChild(thumbBtn);
+            }
         });
     }
 
@@ -368,6 +387,9 @@ document.addEventListener('DOMContentLoaded', function() {
             if (slideCounterEl && total > 0) {
                 slideCounterEl.textContent = `${e.to + 1} / ${total}`;
             }
+            document.querySelectorAll('#modalThumbnailStrip .gallery-thumb-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === e.to);
+            });
         });
     }
 
