@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Shoot The Ball project cover</title><desc id="desc">A mint ball follows a curved trajectory through geometric targets on a deep navy background.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b2e"/><stop offset="1" stop-color="#09090b"/></linearGradient><radialGradient id="orb"><stop stop-color="#d1fae5"/><stop offset=".55" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></radialGradient></defs>
+  <rect width="900" height="600" fill="url(#bg)"/><circle cx="730" cy="150" r="120" fill="#10b981" opacity=".08"/><circle cx="165" cy="490" r="145" fill="#10b981" opacity=".06"/>
+  <path d="M128 435 Q310 108 515 350 T790 210" fill="none" stroke="#6ee7b7" stroke-width="5" stroke-dasharray="9 16" opacity=".7"/>
+  <g fill="#1f2937" stroke="#6ee7b7" stroke-width="4"><path d="m505 253 42 24v49l-42 24-42-24v-49z"/><path d="m589 302 42 24v49l-42 24-42-24v-49z"/><path d="m673 253 42 24v49l-42 24-42-24v-49z"/></g>
+  <circle cx="285" cy="274" r="46" fill="url(#orb)"/><circle cx="270" cy="258" r="12" fill="#fff" opacity=".65"/>
+  <text x="64" y="92" fill="#6ee7b7" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">PHYSICS GAME / UNITY</text>
+</svg>

@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Reading progress indicator
+    const progressBar = document.getElementById('readingProgressBar');
+    if (progressBar) {
+        let progressFrame = 0;
+        const updateReadingProgress = () => {
+            if (progressFrame) return;
+            progressFrame = window.requestAnimationFrame(() => {
+                const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+                progressBar.style.transform = `scaleX(${progress})`;
+                progressFrame = 0;
+            });
+        };
+        updateReadingProgress();
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        window.addEventListener('resize', updateReadingProgress, { passive: true });
+    }
+
     // Dynamic copyright year
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
@@ -14,10 +34,42 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         };
         navbarCollapseEl.querySelectorAll('.nav-link, .btn').forEach(link => {
-            link.addEventListener('click', closeMobileNav);
+            link.addEventListener('click', function() {
+                if (!navbarCollapseEl.classList.contains('show')) return;
+
+                closeMobileNav();
+                const href = this.getAttribute('href') || '';
+                if (href.startsWith('#') && href.length > 1) {
+                    const target = document.querySelector(href);
+                    const heading = target && target.querySelector('h1, h2');
+                    if (heading) {
+                        heading.setAttribute('tabindex', '-1');
+                        heading.focus({ preventScroll: true });
+                    }
+                }
+            });
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMobileNav();
+            if (e.key === 'Escape' && navbarCollapseEl.classList.contains('show')) {
+                e.preventDefault();
+                const toggler = document.querySelector('[data-bs-target="#navbarNav"]');
+                closeMobileNav();
+                // Bootstrap hides the panel asynchronously; wait for the
+                // collapse transition before restoring focus to its toggle.
+                if (toggler) {
+                    const restoreFocus = (attempt = 0) => {
+                        if (navbarCollapseEl.classList.contains('collapsing')) {
+                            window.setTimeout(() => restoreFocus(attempt), 50);
+                            return;
+                        }
+                        toggler.focus({ preventScroll: true });
+                        if (document.activeElement !== toggler && attempt < 5) {
+                            window.setTimeout(() => restoreFocus(attempt + 1), 50);
+                        }
+                    };
+                    window.setTimeout(() => restoreFocus(), 50);
+                }
+            }
         });
     }
 
@@ -32,9 +84,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             e.preventDefault(); // Prevent default only for valid internal smooth scrolls
 
-            document.querySelector(href).scrollIntoView({
-                behavior: 'smooth'
-            });
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
         });
     });
 
@@ -46,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
             images: [
                 "assets/images/Ultimate Profiler/Screenshot 2025-12-09 004009.png",
                 "assets/images/Ultimate Profiler/Screenshot 2025-12-09 004010.png",
-                "assets/images/Ultimate Profiler/Card image.png"
+                "assets/images/Ultimate Profiler/Card image.webp"
             ],
             storeLink: "https://assetstore.unity.com/preview/349284/1192896", // Asset Store Link
             tags: ["Unity", "C#", "Asset Store"]
@@ -65,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         "box-blast": {
             title: "Rescue Box: Water Puzzle Game (Box Blast)",
-            description: "A 3D physics-based target-shooting puzzle game where players aim and fire to knock enemy captors into the water while rescuing allies across island stages.",
+            description: "A physics puzzle experience published as Rescue Box: Water Puzzle Game. The project was previously known as Box Blast - Target Shooter during development.",
             images: [
                 "assets/images/box-blast/icon.webp", // icon
                 "assets/images/box-blast/screenshot1.webp",
@@ -224,35 +277,124 @@ document.addEventListener('DOMContentLoaded', function() {
             ],
 
             tags: ["Unity", "C#"]
+        },
+        "shoot-the-ball": {
+            title: "Shoot The Ball - Physics Game",
+            description: "A mobile physics game built around aiming, trajectory control, ricochets, and clearing obstacle layouts. The project repository is available on GitHub.",
+            images: ["assets/images/shoot-the-ball-cover.svg"],
+            imageAlt: "Illustrated project cover with a ball trajectory and geometric targets",
+            githubLink: "https://github.com/ddsproducts/Shoot-The-Ball---Physics-Game",
+            tags: ["Unity", "C#", "Physics", "Mobile"]
+        },
+        "cannon-shooter": {
+            title: "Cannon Shooter - Smash It All",
+            description: "A physics destruction puzzle: aim a cannon with limited ammunition, target weak points, and bring structures down through impact and chain reactions.",
+            images: [
+                "assets/images/cannon-shooter/screenshot1.webp",
+                "assets/images/cannon-shooter/screenshot2.webp",
+                "assets/images/cannon-shooter/screenshot3.webp"
+            ],
+            appLinks: {
+                android: "https://play.google.com/store/apps/details?id=com.daydreamsoft.cannonshooter",
+                ios: "https://apps.apple.com/us/app/cannon-shooter-smash-it-all/id6793015217"
+            },
+            tags: ["Unity", "C#", "Physics", "Android", "iOS"]
+        },
+        "jigsaw-puzzle-3d": {
+            title: "Jigsaw Puzzle 3D Brain Game",
+            description: "A mobile puzzle collection with classic 2D picture puzzles, circular boards, and 3D assemblies that players can rotate freely.",
+            images: [
+                "assets/images/jigsaw-puzzle-3d/screenshot1.webp",
+                "assets/images/jigsaw-puzzle-3d/screenshot2.webp",
+                "assets/images/jigsaw-puzzle-3d/screenshot3.webp"
+            ],
+            appLinks: {
+                android: "https://play.google.com/store/apps/details?id=com.daydreamsoft.jigsaw3d",
+                ios: "https://apps.apple.com/mw/app/jigsaw-puzzle-3d-brain-game/id6766513047"
+            },
+            tags: ["Unity", "C#", "2D / 3D", "Android", "iOS"]
+        },
+        "cruzado-domino": {
+            title: "Cruzado Domino",
+            description: "Client multiplayer domino project. Contributions documented in the project archive include Photon PUN networking, board-state synchronization, turn validation, and match flow.",
+            images: ["assets/images/cruzado-domino-cover.svg"],
+            imageAlt: "Illustrated cover showing domino tiles on a game board",
+            githubLink: "https://github.com/debuggerdev24/Cruzado-Domino",
+            tags: ["Client Work", "Unity", "C#", "Photon PUN", "Multiplayer"]
+        },
+        "my-readologist": {
+            title: "My Readologist",
+            description: "Client Unity mobile reading app work, including responsive reading controls, interactive page turns, and a local library experience.",
+            images: [
+                "assets/images/my-readologist/screenshot1.webp",
+                "assets/images/my-readologist/screenshot2.webp",
+                "assets/images/my-readologist/screenshot3.webp",
+                "assets/images/my-readologist/screenshot4.webp"
+            ],
+            appLinks: {
+                android: "https://play.google.com/store/apps/details?id=com.myreadologist.app",
+                ios: "https://apps.apple.com/us/app/my-readologist/id6748661004"
+            },
+            tags: ["Client Work", "Unity", "C#", "Mobile App", "Education"]
+        },
+        "onyourleft": {
+            title: "OnYourLeft",
+            description: "Co-developed mobile GPS mapping and route utility with responsive Unity Canvas interfaces.",
+            images: ["assets/images/onyourleft-cover.svg"],
+            imageAlt: "Illustrated cover showing a route across a map with a location pin",
+            githubLink: "https://github.com/manish-makwana/onyourleft",
+            tags: ["Client Work", "Unity", "C#", "GPS", "Mapping"]
+        },
+        "goat-dash": {
+            title: "Goat Dash / Goat Race",
+            description: "3D runner project built in Unity's Built-in Render Pipeline, with touch controls, procedural hurdles, and power-up systems.",
+            images: ["assets/images/goat-dash-cover.svg"],
+            imageAlt: "Illustrated cover showing a goat jumping over a runner obstacle",
+            tags: ["Client Work", "Unity", "C#", "3D", "Runner"]
+        },
+        "buzz-bomb-jiggling": {
+            title: "Buzz Bomb Jiggling",
+            description: "A 3D fishing game with connected systems for fish behavior, boat travel, and a fish-preparation mini-game. Client gameplay and systems work documented in the project archive. The public page keeps client identity and private repository details out of the portfolio.",
+            images: ["assets/images/buzz-bomb-jiggling-cover.svg"],
+            imageAlt: "Illustrated fishing scene representing client gameplay systems (illustration, not product screenshot)",
+            tags: ["Client Work", "Unity", "C#", "3D", "Fishing Systems"]
+        },
+        "vus-aim-duel": {
+            title: "VUS / Raphael Aim Duel",
+            description: "A competitive aim-training duel project with target hit registration, synchronized audio state, and live leaderboards. Gameplay development documented in the project archive. Client repository and build are private.",
+            images: ["assets/images/vus-aim-duel-cover.svg"],
+            imageAlt: "Illustrated target reticle representing a private competitive aim-duel project (illustration, not product screenshot)",
+            tags: ["Client Work", "Unity", "C#", "PlayFab"]
+        },
+        "clitheroe-golf": {
+            title: "Golf Course Simulation - Architecture",
+            description: "Pre-production systems design for a real-world golf course simulation, covering the mobile game, streamed course content, backend services, and club reporting. Technical architecture and gameplay systems design. This project is presented as planning and specification work, not as a shipped or playable game.",
+            images: ["assets/images/clitheroe-golf-cover.svg"],
+            imageAlt: "Illustrated systems map for a golf simulation architecture project (illustration, not product screenshot)",
+            tags: ["Client Work", "Architecture", "Unity", "Systems"]
+        },
+        "snowball-demo": {
+            title: "Snowball Demo",
+            description: "A small physics prototype exploring deformable snow terrain and ball interactions. Prototype work documented in the project archive. The available record is limited, so this page stays focused on the stated experiment.",
+            images: ["assets/images/snowball-demo-cover.svg"],
+            imageAlt: "Illustrated snow terrain and rolling ball for an archived physics prototype (illustration, not product screenshot)",
+            tags: ["Prototype", "Unity", "Physics"]
+        },
+        "test-firebase": {
+            title: "Test Firebase",
+            description: "An Android testbed created to validate Firebase Cloud Messaging and Analytics integrations. Integration validation for push notifications and analytics. The archive documents an Android APK build from November 2025.",
+            images: ["assets/images/test-firebase-cover.svg"],
+            imageAlt: "Illustrated mobile test console representing Firebase integration validation (illustration, not product screenshot)",
+            tags: ["Tools", "Python", "SQLite", "Firebase"]
+        },
+        "ai-chat-archive": {
+            title: "AI Chat Archive",
+            description: "A local-first archive and search tool for organizing AI conversations across multiple platforms. Engineering work documented in the project archive includes import and normalization workflows, searchable indexing, and secrets hygiene checks.",
+            images: ["assets/images/ai-chat-archive-cover.svg"],
+            imageAlt: "Illustrated search interface representing the AI conversation archive tool (illustration, not product screenshot)",
+            tags: ["Tools", "Python", "SQLite", "Search"]
         }
     };
-
-    // Make project cards keyboard-activatable and clickable
-    document.querySelectorAll('[data-project]').forEach(card => {
-        // Handle keyboard activation
-        card.addEventListener('keydown', function(event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault(); // Prevent default space bar scroll
-                // Trigger the modal by finding and clicking the button inside the card
-                const button = card.querySelector('[data-bs-toggle="modal"]');
-                if (button) {
-                    button.click();
-                }
-            }
-        });
-
-        // Also ensure clicking the card itself works
-        card.addEventListener('click', function(event) {
-            // Do not trigger if the click was on a button or link already
-            if (event.target.closest('a, button')) {
-                return;
-            }
-            const button = card.querySelector('[data-bs-toggle="modal"]');
-            if (button) {
-                button.click();
-            }
-        });
-    });
 
     // Function to populate the project modal with project data
     function populateProjectModal(project, modalElement) {
@@ -310,7 +452,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 projectLinkContainer.appendChild(createLinkButton(project.appLinks.taptap, 'Tap Tap', 'fas fa-mobile-alt', 'btn-danger', `View ${project.title} on Tap Tap`));
             }
         }
-        
+        if (project.githubLink) {
+            projectLinkContainer.appendChild(createLinkButton(project.githubLink, 'GitHub', 'fab fa-github', 'btn-outline-light', `View ${project.title} source on GitHub`));
+        }
+
         // Hide container if no links are present
         projectLinkContainer.style.display = projectLinkContainer.hasChildNodes() ? 'flex' : 'none';
 
@@ -326,14 +471,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const img = document.createElement('img');
             img.className = 'd-block w-100';
-            img.alt = `${project.title} Screenshot ${index + 1}`;
+            img.alt = project.imageAlt || `${project.title} Screenshot ${index + 1}`;
             // Implement lazy loading for modal images
             if (index === 0) {
                 img.src = imgSrc; // Load the first image immediately
             } else {
                 img.dataset.src = imgSrc; // Defer loading of other images
             }
-            
+
             carouselItem.appendChild(img);
             projectCarouselInner.appendChild(carouselItem);
 
@@ -353,6 +498,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 thumbStrip.appendChild(thumbBtn);
             }
         });
+
+        const hasMultipleImages = project.images.length > 1;
+        modalElement.querySelectorAll('.gallery-nav-btn').forEach(button => {
+            button.classList.toggle('d-none', !hasMultipleImages);
+        });
+        if (thumbStrip) {
+            thumbStrip.classList.toggle('d-none', !hasMultipleImages);
+        }
     }
 
     // Project Modal Logic
@@ -363,7 +516,7 @@ document.addEventListener('DOMContentLoaded', function() {
         lastFocusedElement = document.activeElement;
 
         const button = event.relatedTarget;
-            const projectContainer = button.closest('[data-project]');
+        const projectContainer = button && button.closest('[data-project]');
         if (!projectContainer) return;
 
         const projectId = projectContainer.dataset.project;
@@ -438,82 +591,29 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Lightweight IntersectionObserver fallback when CSS Scroll-Driven Animations are unsupported
-    if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-        'IntersectionObserver' in window) {
-        const revealTargets = document.querySelectorAll('.skill-card, .project-card, #about .card, #contact .card');
+    // Purposeful section reveals; content stays visible when motion is disabled or unsupported.
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const revealTargets = document.querySelectorAll(
+            '.skill-card, .project-card, .featured-project, .timeline-item, #about .card, #info .card, #contact .card'
+        );
+        revealTargets.forEach((el, index) => {
+            el.setAttribute('data-reveal', '');
+            el.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
+        });
+        document.body.classList.add('motion-ready');
         const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.setAttribute('data-revealed', 'true');
+                    window.setTimeout(() => {
+                        entry.target.style.removeProperty('transition-delay');
+                    }, 650);
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
 
-        revealTargets.forEach(el => {
-            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            observer.observe(el);
-        });
-    }
-
-    // Contact form validation & async Formspree submission
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        const statusBox = document.getElementById('contactFormStatus');
-        const submitBtn = document.getElementById('contactSubmitBtn');
-
-        contactForm.addEventListener('submit', async function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-            contactForm.classList.add('was-validated');
-
-            if (!contactForm.checkValidity()) return;
-
-            const actionUrl = contactForm.getAttribute('action') || '';
-            if (actionUrl.includes('YOUR_FORMSPREE_ENDPOINT')) {
-                if (statusBox) {
-                    statusBox.className = 'alert alert-warning mb-3';
-                    statusBox.textContent = 'Contact form endpoint is not configured yet. Please connect via LinkedIn or GitHub below.';
-                }
-                return;
-            }
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Sending...';
-            }
-
-            try {
-                const response = await fetch(actionUrl, {
-                    method: 'POST',
-                    body: new FormData(contactForm),
-                    headers: { 'Accept': 'application/json' }
-                });
-                if (response.ok) {
-                    contactForm.reset();
-                    contactForm.classList.remove('was-validated');
-                    if (statusBox) {
-                        statusBox.className = 'alert alert-success mb-3';
-                        statusBox.textContent = 'Thanks! Your message has been sent.';
-                    }
-                } else {
-                    throw new Error('Submission failed');
-                }
-            } catch {
-                if (statusBox) {
-                    statusBox.className = 'alert alert-danger mb-3';
-                    statusBox.textContent = 'Could not send message right now. Please try again or reach out via LinkedIn.';
-                }
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Send Message';
-                }
-            }
-        });
+        revealTargets.forEach(el => observer.observe(el));
     }
 
     // Back to Top Button
@@ -526,7 +626,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('scroll', toggleBackToTop, { passive: true });
         backToTopButton.addEventListener('click', (e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         });
     }
 
@@ -561,7 +661,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const isUnity = tags.some(t => t.includes('unity') || t.includes('c#') || t.includes('mobile') || t.includes('3d'));
             const isWeb = tags.some(t => t.includes('html') || t.includes('javascript') || t.includes('css'));
-            const matchesCategory = activeFilter === 'all' || (activeFilter === 'unity' && isUnity) || (activeFilter === 'web' && isWeb);
+            const category = col.querySelector('.project-card')?.dataset.projectCategory;
+            const matchesCategory = activeFilter === 'all' || (activeFilter === 'unity' && (category === 'game' || (!category && isUnity))) || (activeFilter === 'web' && (category === 'web' || (!category && isWeb))) || (activeFilter === 'tools' && category === 'tools');
             const matchesSearch = !query || title.includes(query) || desc.includes(query) || tags.some(t => t.includes(query));
             const isVisible = matchesCategory && matchesSearch;
 
@@ -607,4 +708,4 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-            
+

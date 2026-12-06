@@ -8,17 +8,23 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2254%22 font-family=%22Poppins, sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%2309090b%22>R</text></svg>">
 
     <!-- SEO & Social Sharing Meta Tags -->
-    <meta name="description" content="Portfolio of Ruchit Koshiya, a Unity Game Developer specializing in 2D & 3D mobile games, C# gameplay systems, physics, and performance-focused Unity tools.">
+    <meta name="description" content="Ruchit Koshiya is a Unity game developer focused on mobile gameplay systems, physics-driven mechanics, runtime profiling, and C# tools.">
+    <meta name="theme-color" content="#09090b">
     <meta name="keywords" content="Ruchit Koshiya, Unity Game Developer, C#, Mobile Game Developer, 2D, 3D, Game Optimization, Ultimate Profiler, Portfolio">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_IN">
     <meta property="og:url" content="https://ruchit-git.github.io/PortfolioWebsite/">
     <meta property="og:title" content="Ruchit Koshiya | Unity Game Developer">
-    <meta property="og:description" content="Building engaging 2D & 3D games, gameplay systems, and performance-focused Unity tools using C#.">
-    <meta property="og:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/Ultimate%20Profiler/Card%20image.png">
+    <meta property="og:description" content="Unity game developer focused on mobile gameplay systems, physics-driven mechanics, runtime profiling, and C# tools.">
+    <meta property="og:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/portfolio-share.png">
+    <meta property="og:image:alt" content="Ruchit Koshiya, Unity game developer, with a preview of the Ultimate Profiler Unity tool">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ruchit Koshiya | Unity Game Developer">
-    <meta name="twitter:description" content="Building engaging 2D & 3D games, gameplay systems, and performance-focused Unity tools using C#.">
-    <meta name="twitter:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/Ultimate%20Profiler/Card%20image.png">
+    <meta name="twitter:description" content="Unity game developer focused on mobile gameplay systems, physics-driven mechanics, runtime profiling, and C# tools.">
+    <meta name="twitter:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/portfolio-share.png">
+    <meta name="twitter:image:alt" content="Ruchit Koshiya, Unity game developer, with a preview of the Ultimate Profiler Unity tool">
 
     <script type="application/ld+json">
     {
@@ -40,6 +46,11 @@
     }
     </script>
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
     <!-- Bootstrap CSS from CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <!-- Custom CSS -->
@@ -51,6 +62,8 @@
 </head>
 <body class="bg-dark text-light" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="90">
 
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
+
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
@@ -61,14 +74,14 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
                     <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <a class="btn btn-primary btn-sm" href="assets/pdf/Ruchit_Koshiya_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+                        <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/ruchit-k-898b41336" target="_blank" rel="noopener noreferrer">Connect</a>
                     </li>
                 </ul>
             </div>
@@ -78,76 +91,442 @@
     <!-- 01. Hero Section -->
     <section id="home" class="hero-section d-flex align-items-center py-5">
         <div class="container">
-            <div class="row align-items-center g-5 text-center text-lg-start">
-                <div class="col-lg-7">
+            <div class="row justify-content-center align-items-center g-5 text-center">
+                <div class="col-lg-9 hero-copy">
                     <div class="mb-3">
                         <span class="bento-eyebrow d-inline-flex align-items-center gap-2">
                             <span class="status-dot" aria-hidden="true"></span>
-                            PORTFOLIO / 2026 · Open to opportunities
+                            PORTFOLIO / UNITY GAME DEVELOPMENT
                         </span>
                     </div>
                     <h1 class="display-2 fw-bold mb-2">Ruchit Koshiya</h1>
                     <p class="lead mb-3 font-mono-tag">Unity Game Developer</p>
-                    <p class="mb-4 text-light opacity-75 mx-auto mx-lg-0" style="max-width: 580px;">
-                        Building engaging 2D &amp; 3D games, gameplay systems, and performance-focused Unity tools using C#.
+                    <p class="mb-4 text-light opacity-75 mx-auto" style="max-width: 580px;">
+                        I build mobile games and the gameplay, physics, and profiling systems behind them—from prototype through release.
                     </p>
-                    <div class="d-flex justify-content-center justify-content-lg-start flex-wrap gap-2 mb-4">
-                        <span class="project-tag">Unity</span>
-                        <span class="project-tag">C#</span>
-                        <span class="project-tag">2D / 3D</span>
-                        <span class="project-tag">Mobile Games</span>
-                        <span class="project-tag">Game Optimization</span>
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                        <span class="project-tag">Gameplay Systems</span>
+                        <span class="project-tag">Mobile Performance</span>
+                        <span class="project-tag">Unity Tools</span>
                     </div>
-                    <div class="d-flex justify-content-center justify-content-lg-start gap-3 flex-wrap">
-                        <a href="#projects" class="btn btn-primary btn-lg">Explore Projects ↗</a>
-                        <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" class="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-download me-2"></i>Download Resume
-                        </a>
+                    <div class="hero-actions d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="#projects" class="btn btn-primary btn-lg">Explore Projects</a>
                         <a href="#contact" class="btn btn-outline-light btn-lg">Contact Me</a>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="card bg-secondary text-light p-3 hero-showcase-card text-start">
-                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid rounded mb-3" alt="Ultimate Profiler Unity showcase">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="section-kicker mb-0">FEATURED WORK</span>
-                                <h2 class="h5 fw-bold mb-0">Ultimate Profiler &amp; Mobile Games</h2>
-                            </div>
-                            <a href="projects/ultimate-profiler.html" class="btn btn-primary btn-sm">Inspect ↗</a>
-                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Verified Facts Strip -->
-            <div class="row g-3 mt-4 pt-4 border-top border-secondary text-center text-md-start">
-                <div class="col-md-4">
+            <!-- Professional snapshot -->
+            <div class="hero-snapshot row g-3 mt-4 pt-4 border-top border-secondary text-center">
+                <div class="col-6">
                     <div class="small font-mono-tag">EXPERIENCE</div>
-                    <div class="fw-semibold text-light">Game Developer · Mar 2023 – Present</div>
+                    <div class="fw-semibold text-light">Game Developer &middot; Since 2023</div>
                 </div>
-                <div class="col-md-4">
-                    <div class="small font-mono-tag">SPECIALIZATION</div>
-                    <div class="fw-semibold text-light">Unity 2D/3D · C# · Performance</div>
-                </div>
-                <div class="col-md-4">
-                    <div class="small font-mono-tag">LOCATION</div>
+                <div class="col-6">
+                    <div class="small font-mono-tag">BASED IN</div>
                     <div class="fw-semibold text-light">Surat, Gujarat, India</div>
+                </div>
+            </div>
+            <a class="hero-scroll-cue d-none d-lg-inline-flex align-items-center gap-2" href="#projects">
+                <span class="hero-scroll-line" aria-hidden="true"></span> Scroll to explore
+            </a>
+        </div>
+    </section>
+
+    <!-- 02. Projects Section -->
+    <section id="projects" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-kicker">02 // PROJECTS</span>
+                <h2 class="display-5 mb-0">Featured &amp; Shipped Work</h2>
+            </div>
+
+            <!-- Main Featured Showcase: Ultimate Profiler -->
+            <article class="featured-project card bg-secondary shadow-lg mb-5" data-project="ultimate-profiler">
+                <div class="row g-0">
+                    <div class="col-lg-6">
+                        <img src="assets/images/Ultimate Profiler/Screenshot 2025-12-09 004010.png" class="img-fluid featured-media-img w-100 h-100 object-fit-cover" alt="Ultimate Profiler running inside the Unity editor above a sample scene" loading="lazy" decoding="async" width="1920" height="1080">
+                    </div>
+                    <div class="col-lg-6 d-flex align-items-center">
+                        <div class="card-body p-4 p-lg-5">
+                            <span class="section-kicker">FEATURED TOOL // UNITY ASSET STORE PREVIEW</span>
+                            <h3 class="card-title display-6 fw-bold mt-1">Ultimate Profiler</h3>
+                            <p class="card-text lead text-light opacity-75">
+                                A lightweight in-game runtime profiler for Unity showing real-time FPS, frame time, and memory stats across Built-in, URP, and HDRP on Desktop, Mobile, and WebGL.
+                            </p>
+                            <div class="project-tags mb-4">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Profiling</span>
+                                <span class="project-tag">Asset Store</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="projects/ultimate-profiler.html" class="btn btn-primary btn-lg">Read Case Study ↗</a>
+                                <button type="button" class="btn btn-outline-light btn-lg view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Quick Gallery</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Featured Game Case Studies (Priority 2-5) -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <article class="card bg-secondary h-100 project-card" data-project="flip-the-tile">
+                        <img src="assets/images/flip-the-tile/icon.webp" class="card-img-top" alt="Flip The Tile - Matching Game Thumbnail" loading="lazy" decoding="async" width="240" height="240">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Flip The Tile</h4>
+                            <p class="card-text text-light opacity-75 small flex-grow-1">Memory matching puzzle game with grid generation, input state locking, and Android/iOS builds.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Mobile</span>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="projects/flip-the-tile.html" class="btn btn-primary btn-sm">Case Study ↗</a>
+                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <article class="card bg-secondary h-100 project-card" data-project="final-fight">
+                        <img src="assets/images/final-fight/icon.webp" class="card-img-top" alt="Final Fight - Action Battle Thumbnail" loading="lazy" decoding="async" width="240" height="240">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Bird vs Dragon: Sky Fight 3D</h4>
+                            <p class="card-text text-light opacity-75 small flex-grow-1">3D aerial action combat game (Final Fight) featuring enemy wave AI, flight controls, and stage progression.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">3D Combat</span>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="projects/final-fight.html" class="btn btn-primary btn-sm">Case Study ↗</a>
+                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <article class="card bg-secondary h-100 project-card" data-project="rope-toss-twisted">
+                        <img src="assets/images/rope-toss-twisted/icon.webp" class="card-img-top" alt="Rope Toss Twisted: Flip Master Thumbnail" loading="lazy" decoding="async" width="240" height="240">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Rope Toss Twisted</h4>
+                            <p class="card-text text-light opacity-75 small flex-grow-1">Physics-driven rope tossing and flipping puzzle game tuned for responsive touch control.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Physics</span>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="projects/rope-toss.html" class="btn btn-primary btn-sm">Case Study ↗</a>
+                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <article class="card bg-secondary h-100 project-card" data-project="box-blast">
+                        <img src="assets/images/box-blast/icon.webp" class="card-img-top" alt="Rescue Box: Water Puzzle Game Thumbnail" loading="lazy" decoding="async" width="240" height="240">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Rescue Box</h4>
+                            <p class="card-text text-light opacity-75 small flex-grow-1">Physics puzzle published as Rescue Box: Water Puzzle Game; formerly developed as Box Blast - Target Shooter.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">3D Physics</span>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="projects/rescue-box.html" class="btn btn-primary btn-sm">Case Study ↗</a>
+                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- All Other Projects (Filterable + Searchable Gallery) -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 pt-3 border-top border-secondary">
+                <div>
+                    <h3 class="h4 mb-0">More Projects</h3>
+                    <p id="projectResultCount" class="small text-light opacity-75 mb-0" aria-live="polite">Showing 19 projects</p>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <input type="search" id="projectSearch" class="form-control form-control-sm project-search-input" placeholder="Search projects or tech..." aria-label="Search projects">
+                    <div class="project-filters d-flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+                        <button type="button" class="btn btn-sm filter-pill active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="btn btn-sm filter-pill" data-filter="unity" aria-pressed="false">Unity &amp; Games</button>
+                        <button type="button" class="btn btn-sm filter-pill" data-filter="web" aria-pressed="false">Web</button>
+                        <button type="button" class="btn btn-sm filter-pill" data-filter="tools" aria-pressed="false">Tools &amp; Architecture</button>
+                    </div>
+                </div>
+            </div>
+            <div id="noProjectsMessage" class="alert alert-secondary d-none text-center mb-4" role="status">
+                No matching projects found. <button type="button" id="resetProjectFilters" class="btn btn-link btn-sm p-0 align-baseline">Reset filters</button>
+            </div>
+
+            <div class="row g-4" id="otherProjectsGrid">
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="pop-the-ball">
+                        <img src="assets/images/pop-the-ball/icon.webp" class="card-img-top" alt="Pop The Ball - Puzzle Quest Thumbnail" loading="lazy" width="240" height="240">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Pop The Ball - Puzzle Quest</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Physics-based match and pop puzzle game built in Unity for Android and iOS.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Mobile</span>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="3d-maze">
+                        <img src="assets/images/3d-maze/icon.jpg" class="card-img-top" alt="3D Maze - Relaxing Puzzle Thumbnail" loading="lazy" width="200" height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">3D Maze - Relaxing Puzzle</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">3D spatial navigation puzzle game shipped on the Apple App Store.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">3D</span>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="one-line-draw-it">
+                        <img src="assets/images/one-line-draw-it/icon.webp" class="card-img-top" alt="One Line - Draw It Puzzle Game Thumbnail" loading="lazy" width="240" height="240">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">One Line - Draw It Puzzle Game</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Single-stroke grid pathfinding puzzle game with escalating level complexity for Android and iOS.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Mobile</span>
+                                <span class="project-tag">Puzzle</span>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="balls-vs-walls">
+                        <img src="assets/images/balls-vs-walls/icon.jpg" class="card-img-top" alt="Balls Vs Walls - Slingshot Thumbnail" loading="lazy" width="180" height="180">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Balls Vs Walls - Slingshot</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Arcade slingshot physics game where players launch projectiles to break through destructible walls.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Physics</span>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="fill-the-board">
+                        <img src="assets/images/fill-the-board/icon.svg" class="card-img-top" alt="Fill The Board - Brain Games Thumbnail" loading="lazy" width="100" height="100">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Fill The Board - Brain Games</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Strategic grid-placement puzzle game focused on logical tile fitting and board completion.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">Unity</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Puzzle</span>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="customize-books">
+                        <img src="assets/images/customize-books/icon.svg" class="card-img-top" alt="Customize Books (Web Platform) Thumbnail" loading="lazy" width="800" height="600">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Customize Books (Web Platform)</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Web reading platform with user authentication, book search, and customizable reading preferences.</p>
+                            <div class="project-tags mb-3">
+                                <span class="project-tag">HTML</span>
+                                <span class="project-tag">CSS</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Firebase</span>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="shoot-the-ball">
+                        <img src="assets/images/shoot-the-ball-cover.svg" class="card-img-top" alt="Custom vector cover for Shoot The Ball, showing a ball trajectory and targets" loading="lazy" decoding="async" width="900" height="600">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Shoot The Ball</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A mobile physics game about aiming shots, ricocheting through obstacles, and landing precise hits.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">Physics</span><span class="project-tag">Mobile</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/shoot-the-ball.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="cannon-shooter">
+                        <img src="assets/images/cannon-shooter/icon.webp" class="card-img-top" alt="Cannon Shooter - Smash It All Google Play app icon" loading="lazy" decoding="async" width="512" height="512">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Cannon Shooter - Smash It All</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A cannon aiming puzzle where limited shots topple structures through physics-driven collapses and chain reactions.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">Physics</span><span class="project-tag">Android · iOS</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/cannon-shooter.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="jigsaw-puzzle-3d">
+                        <img src="assets/images/jigsaw-puzzle-3d/icon.webp" class="card-img-top" alt="Jigsaw Puzzle 3D Brain Game Google Play app icon" loading="lazy" decoding="async" width="512" height="512">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Jigsaw Puzzle 3D Brain Game</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A mobile puzzle collection spanning classic picture puzzles, circular layouts, and freely rotatable 3D assemblies.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">2D / 3D</span><span class="project-tag">Android · iOS</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/jigsaw-puzzle-3d.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="cruzado-domino">
+                        <img src="assets/images/cruzado-domino-cover.svg" class="card-img-top" alt="Illustrated cover for the Cruzado Domino client project" loading="lazy" decoding="async" width="900" height="600">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Cruzado Domino</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Online Spanish-style domino game work focused on shared board state, turn validation, and match flow.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">Photon PUN</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/cruzado-domino.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="my-readologist">
+                        <img src="assets/images/my-readologist/screenshot1.webp" class="card-img-top" alt="Official My Readologist reading app screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">My Readologist</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Unity mobile reading app work involving responsive reading controls, page-turn interactions, and a local library experience.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">Mobile App</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/my-readologist.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="onyourleft">
+                        <img src="assets/images/onyourleft-cover.svg" class="card-img-top" alt="Illustrated cover for the OnYourLeft GPS mapping utility" loading="lazy" decoding="async" width="900" height="600">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">OnYourLeft</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Co-developed a mobile GPS mapping and route utility with responsive Unity Canvas interfaces.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">GPS</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/onyourleft.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="goat-dash">
+                        <img src="assets/images/goat-dash-cover.svg" class="card-img-top" alt="Illustrated cover for the Goat Dash / Goat Race 3D runner project" loading="lazy" decoding="async" width="900" height="600">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Goat Dash / Goat Race</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">3D runner project featuring touch controls, procedural hurdles, and power-up systems.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">3D</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/goat-dash.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="buzz-bomb-jiggling" data-project-category="game">
+                        <img src="assets/images/buzz-bomb-jiggling-cover.svg" class="card-img-top" alt="Illustration for Buzz Bomb Jiggling; not a product screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Buzz Bomb Jiggling</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A 3D fishing game with connected systems for fish behavior, boat travel, and a fish-preparation mini-game.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">3D</span><span class="project-tag">Fishing Systems</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/buzz-bomb-jiggling.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="vus-aim-duel" data-project-category="game">
+                        <img src="assets/images/vus-aim-duel-cover.svg" class="card-img-top" alt="Illustration for VUS / Raphael Aim Duel; not a product screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">VUS / Raphael Aim Duel</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A competitive aim-training duel project with target hit registration, synchronized audio state, and live leaderboards.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">PlayFab</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/vus-aim-duel.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="clitheroe-golf" data-project-category="tools">
+                        <img src="assets/images/clitheroe-golf-cover.svg" class="card-img-top" alt="Illustration for Golf Course Simulation - Architecture; not a product screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Golf Course Simulation - Architecture</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">Pre-production systems design for a real-world golf course simulation, covering the mobile game, streamed course content, backend services, and club reporting.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Client Work</span><span class="project-tag">Architecture</span><span class="project-tag">Unity</span><span class="project-tag">Systems</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/clitheroe-golf.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="snowball-demo" data-project-category="game">
+                        <img src="assets/images/snowball-demo-cover.svg" class="card-img-top" alt="Illustration for Snowball Demo; not a product screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Snowball Demo</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A small physics prototype exploring deformable snow terrain and ball interactions.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Prototype</span><span class="project-tag">Unity</span><span class="project-tag">Physics</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/snowball-demo.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="test-firebase" data-project-category="tools">
+                        <img src="assets/images/test-firebase-cover.svg" class="card-img-top" alt="Illustration for Test Firebase; not a product screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">Test Firebase</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">An Android testbed created to validate Firebase Cloud Messaging and Analytics integrations.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Tools</span><span class="project-tag">Python</span><span class="project-tag">SQLite</span><span class="project-tag">Firebase</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/test-firebase.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4 project-col">
+                    <article class="card bg-secondary h-100 project-card" data-project="ai-chat-archive" data-project-category="tools">
+                        <img src="assets/images/ai-chat-archive-cover.svg" class="card-img-top" alt="Illustration for AI Chat Archive; not a product screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h5 card-title fw-bold">AI Chat Archive</h4>
+                            <p class="card-text text-light opacity-75 flex-grow-1">A local-first archive and search tool for organizing AI conversations across multiple platforms.</p>
+                            <div class="project-tags mb-3"><span class="project-tag">Tools</span><span class="project-tag">Python</span><span class="project-tag">SQLite</span><span class="project-tag">Search</span></div>
+                            <div class="d-flex flex-wrap gap-2"><a href="projects/ai-chat-archive.html" class="btn btn-primary btn-sm">Case Study <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button></div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 02. About Section -->
+    <!-- 03. About Section -->
     <section id="about" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">01 // ABOUT</span>
+                <span class="section-kicker">03 // ABOUT</span>
                 <h2 class="display-5 mb-0">About Me</h2>
             </div>
             <div class="row align-items-center g-4">
                 <div class="col-md-4 text-center">
-                    <img src="assets/images/profile-placeholder.svg" class="img-fluid rounded-circle profile-avatar mb-3" alt="Ruchit Koshiya profile avatar" style="width: 200px; height: 200px; object-fit: cover;">
+                    <img src="assets/images/profile-placeholder.svg" class="img-fluid rounded-circle profile-avatar mb-3" alt="RK monogram profile illustration" style="width: 200px; height: 200px; object-fit: cover;" width="200" height="200">
                 </div>
                 <div class="col-md-8">
                     <div class="card bg-secondary text-light p-4">
@@ -178,9 +557,7 @@
                             </div>
                         </div>
                         <div>
-                            <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" class="small fw-semibold" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-file-pdf me-1"></i> View Full Resume (PDF) ↗
-                            </a>
+                            <a href="https://www.linkedin.com/in/ruchit-k-898b41336" class="small fw-semibold" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin me-1"></i> Connect on LinkedIn</a>
                         </div>
                     </div>
                 </div>
@@ -188,11 +565,11 @@
         </div>
     </section>
 
-    <!-- 03. Technical Expertise Section -->
+    <!-- 04. Technical Expertise Section -->
     <section id="expertise" class="py-5 bg-darker">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">02 // TECHNICAL EXPERTISE</span>
+                <span class="section-kicker">04 // TECHNICAL EXPERTISE</span>
                 <h2 class="display-5 mb-0">Technical Expertise</h2>
             </div>
             <div class="row g-4">
@@ -250,251 +627,11 @@
         </div>
     </section>
 
-    <!-- 04. Projects Section -->
-    <section id="projects" class="py-5">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <span class="section-kicker">03 // PROJECTS</span>
-                <h2 class="display-5 mb-0">Featured &amp; Shipped Work</h2>
-            </div>
-
-            <!-- Main Featured Showcase: Ultimate Profiler -->
-            <article class="featured-project card bg-secondary shadow-lg mb-5" data-project="ultimate-profiler">
-                <div class="row g-0">
-                    <div class="col-lg-6">
-                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid featured-media-img w-100 h-100 object-fit-cover" alt="Ultimate Profiler" loading="lazy">
-                    </div>
-                    <div class="col-lg-6 d-flex align-items-center">
-                        <div class="card-body p-4 p-lg-5">
-                            <span class="section-kicker">FEATURED TOOL // UNITY ASSET STORE PREVIEW</span>
-                            <h3 class="card-title display-6 fw-bold mt-1">Ultimate Profiler</h3>
-                            <p class="card-text lead text-light opacity-75">
-                                A lightweight in-game runtime profiler for Unity showing real-time FPS, frame time, and memory stats across Built-in, URP, and HDRP on Desktop, Mobile, and WebGL.
-                            </p>
-                            <div class="project-tags mb-4">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Profiling</span>
-                                <span class="project-tag">Asset Store</span>
-                            </div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a href="projects/ultimate-profiler.html" class="btn btn-primary btn-lg">Read Case Study ↗</a>
-                                <button type="button" class="btn btn-outline-light btn-lg view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Quick Gallery</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Featured Game Case Studies (Priority 2-5) -->
-            <div class="row g-4 mb-5">
-                <div class="col-md-6 col-lg-3">
-                    <article class="card bg-secondary h-100 project-card" data-project="flip-the-tile">
-                        <img src="assets/images/flip-the-tile/icon.webp" class="card-img-top" alt="Flip The Tile - Matching Game Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Flip The Tile</h4>
-                            <p class="card-text text-light opacity-75 small flex-grow-1">Memory matching puzzle game with grid generation, input state locking, and Android/iOS builds.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Mobile</span>
-                            </div>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <a href="projects/flip-the-tile.html" class="btn btn-primary btn-sm">Case Study ↗</a>
-                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <article class="card bg-secondary h-100 project-card" data-project="final-fight">
-                        <img src="assets/images/final-fight/icon.webp" class="card-img-top" alt="Final Fight - Action Battle Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Bird vs Dragon: Sky Fight 3D</h4>
-                            <p class="card-text text-light opacity-75 small flex-grow-1">3D aerial action combat game (Final Fight) featuring enemy wave AI, flight controls, and stage progression.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">3D Combat</span>
-                            </div>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <a href="projects/final-fight.html" class="btn btn-primary btn-sm">Case Study ↗</a>
-                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <article class="card bg-secondary h-100 project-card" data-project="rope-toss-twisted">
-                        <img src="assets/images/rope-toss-twisted/icon.webp" class="card-img-top" alt="Rope Toss Twisted: Flip Master Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Rope Toss Twisted</h4>
-                            <p class="card-text text-light opacity-75 small flex-grow-1">Physics-driven rope tossing and flipping puzzle game tuned for responsive touch control.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Physics</span>
-                            </div>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <a href="projects/rope-toss.html" class="btn btn-primary btn-sm">Case Study ↗</a>
-                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <article class="card bg-secondary h-100 project-card" data-project="box-blast">
-                        <img src="assets/images/box-blast/icon.webp" class="card-img-top" alt="Rescue Box: Water Puzzle Game Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Rescue Box</h4>
-                            <p class="card-text text-light opacity-75 small flex-grow-1">3D physics target-shooting puzzle game (Box Blast) where players knock enemies into water while rescuing allies.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">3D Physics</span>
-                            </div>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <a href="projects/rescue-box.html" class="btn btn-primary btn-sm">Case Study ↗</a>
-                                <button type="button" class="btn btn-outline-light btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Gallery</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <!-- All Other Projects (Filterable + Searchable Gallery) -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 pt-3 border-top border-secondary">
-                <div>
-                    <h3 class="h4 mb-0">More Projects</h3>
-                    <p id="projectResultCount" class="small text-light opacity-75 mb-0" aria-live="polite">Showing 6 projects</p>
-                </div>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <input type="search" id="projectSearch" class="form-control form-control-sm project-search-input" placeholder="Search projects or tech..." aria-label="Search projects">
-                    <div class="project-filters d-flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-                        <button type="button" class="btn btn-sm filter-pill active" data-filter="all" aria-pressed="true">All</button>
-                        <button type="button" class="btn btn-sm filter-pill" data-filter="unity" aria-pressed="false">Unity &amp; Games</button>
-                        <button type="button" class="btn btn-sm filter-pill" data-filter="web" aria-pressed="false">Web</button>
-                    </div>
-                </div>
-            </div>
-            <div id="noProjectsMessage" class="alert alert-secondary d-none text-center mb-4" role="status">
-                No matching projects found. <button type="button" id="resetProjectFilters" class="btn btn-link btn-sm p-0 align-baseline">Reset filters</button>
-            </div>
-
-            <div class="row g-4" id="otherProjectsGrid">
-                <div class="col-md-6 col-lg-4 project-col">
-                    <article class="card bg-secondary h-100 project-card" data-project="pop-the-ball">
-                        <img src="assets/images/pop-the-ball/icon.webp" class="card-img-top" alt="Pop The Ball - Puzzle Quest Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Pop The Ball - Puzzle Quest</h4>
-                            <p class="card-text text-light opacity-75 flex-grow-1">Physics-based match and pop puzzle game built in Unity for Android and iOS.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Mobile</span>
-                            </div>
-                            <div>
-                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4 project-col">
-                    <article class="card bg-secondary h-100 project-card" data-project="3d-maze">
-                        <img src="assets/images/3d-maze/icon.jpg" class="card-img-top" alt="3D Maze - Relaxing Puzzle Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">3D Maze - Relaxing Puzzle</h4>
-                            <p class="card-text text-light opacity-75 flex-grow-1">3D spatial navigation puzzle game shipped on the Apple App Store.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">3D</span>
-                            </div>
-                            <div>
-                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4 project-col">
-                    <article class="card bg-secondary h-100 project-card" data-project="one-line-draw-it">
-                        <img src="assets/images/one-line-draw-it/icon.webp" class="card-img-top" alt="One Line - Draw It Puzzle Game Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">One Line - Draw It Puzzle Game</h4>
-                            <p class="card-text text-light opacity-75 flex-grow-1">Single-stroke grid pathfinding puzzle game with escalating level complexity for Android and iOS.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Mobile</span>
-                                <span class="project-tag">Puzzle</span>
-                            </div>
-                            <div>
-                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4 project-col">
-                    <article class="card bg-secondary h-100 project-card" data-project="balls-vs-walls">
-                        <img src="assets/images/balls-vs-walls/icon.jpg" class="card-img-top" alt="Balls Vs Walls - Slingshot Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Balls Vs Walls - Slingshot</h4>
-                            <p class="card-text text-light opacity-75 flex-grow-1">Arcade slingshot physics game where players launch projectiles to break through destructible walls.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Physics</span>
-                            </div>
-                            <div>
-                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4 project-col">
-                    <article class="card bg-secondary h-100 project-card" data-project="fill-the-board">
-                        <img src="assets/images/fill-the-board/icon.svg" class="card-img-top" alt="Fill The Board - Brain Games Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Fill The Board - Brain Games</h4>
-                            <p class="card-text text-light opacity-75 flex-grow-1">Strategic grid-placement puzzle game focused on logical tile fitting and board completion.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">Unity</span>
-                                <span class="project-tag">C#</span>
-                                <span class="project-tag">Puzzle</span>
-                            </div>
-                            <div>
-                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4 project-col">
-                    <article class="card bg-secondary h-100 project-card" data-project="customize-books">
-                        <img src="assets/images/customize-books/icon.svg" class="card-img-top" alt="Customize Books (Web Platform) Thumbnail" loading="lazy">
-                        <div class="card-body d-flex flex-column">
-                            <h4 class="h5 card-title fw-bold">Customize Books (Web Platform)</h4>
-                            <p class="card-text text-light opacity-75 flex-grow-1">Web reading platform with user authentication, book search, and customizable reading preferences.</p>
-                            <div class="project-tags mb-3">
-                                <span class="project-tag">HTML</span>
-                                <span class="project-tag">CSS</span>
-                                <span class="project-tag">JavaScript</span>
-                                <span class="project-tag">Firebase</span>
-                            </div>
-                            <div>
-                                <button type="button" class="btn btn-primary btn-sm view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">View Details</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- 05. Experience Section -->
     <section id="experience" class="py-5 bg-darker">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">04 // CAREER</span>
+                <span class="section-kicker">05 // EXPERIENCE</span>
                 <h2 class="display-5 mb-0">Experience</h2>
             </div>
             <div class="row justify-content-center">
@@ -513,7 +650,7 @@
                                     <li><strong>Unity 2D &amp; 3D Development:</strong> Built and shipped multiple mobile puzzle, physics, and action titles for Google Play and the Apple App Store.</li>
                                     <li><strong>Gameplay &amp; Physics Programming:</strong> Implemented core game loops, touch input handling, physics-based interactions, and progression systems in C#.</li>
                                     <li><strong>AI &amp; Combat Systems:</strong> Developed enemy behavior patterns, obstacle logic, and stage encounters.</li>
-                                    <li><strong>Mobile Optimization &amp; Debugging:</strong> Profiled frame times, reduced memory allocations, and resolved platform-specific Android/iOS issues.</li>
+                                    <li><strong>Mobile Optimization &amp; Debugging:</strong> Profiled frame times and resolved platform-specific Android/iOS issues.</li>
                                     <li><strong>Multiplayer &amp; Backend Integrations:</strong> Worked with Photon PUN, Firebase, and mobile store SDKs.</li>
                                 </ul>
                             </div>
@@ -528,7 +665,7 @@
     <section id="education" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">05 // EDUCATION</span>
+                <span class="section-kicker">06 // EDUCATION</span>
                 <h2 class="display-5 mb-0">Education</h2>
             </div>
             <div class="row justify-content-center">
@@ -541,7 +678,7 @@
                                         <h3 class="h5 card-title fw-bold mb-1">B.Sc.(IT) - M.Sc.(IT) Integrated Program</h3>
                                         <p class="card-text mb-0 text-light opacity-75">Bhagwan Mahavir College of Computer Application, Surat, Gujarat</p>
                                     </div>
-                                    <span class="timeline-date">2024 – 2027 · Sem 6</span>
+                                    <span class="timeline-date">2024-2027</span>
                                 </div>
                             </div>
                         </div>
@@ -566,7 +703,7 @@
     <section id="info" class="py-5 bg-darker">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">06 // ADDITIONAL INFO</span>
+                <span class="section-kicker">07 // ADDITIONAL INFO</span>
                 <h2 class="display-5 mb-0">Languages &amp; Interests</h2>
             </div>
             <div class="row g-4">
@@ -600,7 +737,7 @@
     <section id="contact" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">07 // CONTACT</span>
+                <span class="section-kicker">08 // CONTACT</span>
                 <h2 class="display-5 mb-0">Get in Touch</h2>
             </div>
             <div class="row g-4 align-items-stretch">
@@ -619,35 +756,17 @@
                             <a href="https://www.linkedin.com/in/ruchit-k-898b41336" class="btn btn-outline-light text-start" target="_blank" rel="noopener noreferrer">
                                 <i class="fab fa-linkedin me-2"></i>LinkedIn · Ruchit Koshiya
                             </a>
-                            <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" class="btn btn-outline-light text-start" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-file-pdf me-2"></i>Download Resume (PDF)
-                            </a>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-7">
                     <div class="card bg-secondary text-light p-4 h-100">
-                        <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT" method="POST" class="needs-validation" novalidate>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="name" name="name" placeholder="Your name" required>
-                                    <div class="invalid-feedback">Please enter your name.</div>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
-                                    <div class="invalid-feedback">Please enter a valid email address.</div>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label for="message" class="form-label">Message</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell me a bit about what you're working on..." required></textarea>
-                                <div class="invalid-feedback">Please enter a message.</div>
-                            </div>
-                            <div id="contactFormStatus" class="alert d-none mb-3" role="status" aria-live="polite"></div>
-                            <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-lg w-100">Send Message</button>
-                        </form>
+                        <span class="section-kicker">LET'S TALK</span>
+                        <h3 class="h4 fw-bold mt-2">Start a conversation</h3>
+                        <p class="text-light opacity-75">For opportunities or collaboration, send me a message on LinkedIn.</p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a href="https://www.linkedin.com/in/ruchit-k-898b41336" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin me-2"></i>Message on LinkedIn</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -693,7 +812,6 @@
             <div class="d-flex justify-content-center gap-3 flex-wrap small mb-2">
                 <a href="https://github.com/Ruchit-git" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.linkedin.com/in/ruchit-k-898b41336" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
             <p class="small mb-0">&copy; <span id="currentYear">2026</span> Ruchit Koshiya. All rights reserved.</p>
         </div>
