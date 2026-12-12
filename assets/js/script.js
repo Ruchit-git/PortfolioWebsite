@@ -264,15 +264,18 @@ document.addEventListener('DOMContentLoaded', function() {
         // Set modal title and description
         modalTitle.textContent = project.title;
 
-        // Build tags HTML
-        let tagsHTML = '<div class="project-tags mb-3">';
+        projectDescription.replaceChildren(document.createTextNode(project.description));
+        const tagsElement = document.createElement('div');
+        tagsElement.classList.add('project-tags', 'mb-3');
         if (project.tags) {
             project.tags.forEach(tag => {
-                tagsHTML += `<span class="project-tag">${tag}</span>`;
+                const tagElement = document.createElement('span');
+                tagElement.classList.add('project-tag');
+                tagElement.textContent = tag;
+                tagsElement.appendChild(tagElement);
             });
         }
-        tagsHTML += '</div>';
-        projectDescription.innerHTML = project.description + tagsHTML;
+        projectDescription.appendChild(tagsElement);
 
         // Clear and create link container if it doesn't exist
         if (projectLinkContainer) {
@@ -363,7 +366,8 @@ document.addEventListener('DOMContentLoaded', function() {
         lastFocusedElement = document.activeElement;
 
         const button = event.relatedTarget;
-            const projectContainer = button.closest('[data-project]');
+        if (!button) return;
+        const projectContainer = button.closest('[data-project]');
         if (!projectContainer) return;
 
         const projectId = projectContainer.dataset.project;
@@ -456,63 +460,6 @@ document.addEventListener('DOMContentLoaded', function() {
         revealTargets.forEach(el => {
             el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
             observer.observe(el);
-        });
-    }
-
-    // Contact form validation & async Formspree submission
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        const statusBox = document.getElementById('contactFormStatus');
-        const submitBtn = document.getElementById('contactSubmitBtn');
-
-        contactForm.addEventListener('submit', async function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-            contactForm.classList.add('was-validated');
-
-            if (!contactForm.checkValidity()) return;
-
-            const actionUrl = contactForm.getAttribute('action') || '';
-            if (actionUrl.includes('YOUR_FORMSPREE_ENDPOINT')) {
-                if (statusBox) {
-                    statusBox.className = 'alert alert-warning mb-3';
-                    statusBox.textContent = 'Contact form endpoint is not configured yet. Please connect via LinkedIn or GitHub below.';
-                }
-                return;
-            }
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Sending...';
-            }
-
-            try {
-                const response = await fetch(actionUrl, {
-                    method: 'POST',
-                    body: new FormData(contactForm),
-                    headers: { 'Accept': 'application/json' }
-                });
-                if (response.ok) {
-                    contactForm.reset();
-                    contactForm.classList.remove('was-validated');
-                    if (statusBox) {
-                        statusBox.className = 'alert alert-success mb-3';
-                        statusBox.textContent = 'Thanks! Your message has been sent.';
-                    }
-                } else {
-                    throw new Error('Submission failed');
-                }
-            } catch {
-                if (statusBox) {
-                    statusBox.className = 'alert alert-danger mb-3';
-                    statusBox.textContent = 'Could not send message right now. Please try again or reach out via LinkedIn.';
-                }
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Send Message';
-                }
-            }
         });
     }
 

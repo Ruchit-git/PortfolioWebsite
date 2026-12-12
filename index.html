@@ -51,6 +51,8 @@
 </head>
 <body class="bg-dark text-light" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="90">
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
@@ -63,19 +65,17 @@
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <a class="btn btn-primary btn-sm" href="assets/pdf/Ruchit_Koshiya_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <!-- 01. Hero Section -->
+    <main id="main-content">
     <section id="home" class="hero-section d-flex align-items-center py-5">
         <div class="container">
             <div class="row align-items-center g-5 text-center text-lg-start">
@@ -100,15 +100,16 @@
                     </div>
                     <div class="d-flex justify-content-center justify-content-lg-start gap-3 flex-wrap">
                         <a href="#projects" class="btn btn-primary btn-lg">Explore Projects ↗</a>
-                        <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" class="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-download me-2"></i>Download Resume
-                        </a>
                         <a href="#contact" class="btn btn-outline-light btn-lg">Contact Me</a>
+                    </div>
+                    <div class="hero-social-links d-flex justify-content-center justify-content-lg-start gap-3 mt-4">
+                        <a href="https://github.com/Ruchit-git" target="_blank" rel="noopener noreferrer"><i class="fab fa-github me-2" aria-hidden="true"></i>GitHub</a>
+                        <a href="https://www.linkedin.com/in/ruchit-k-898b41336" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin me-2" aria-hidden="true"></i>LinkedIn</a>
                     </div>
                 </div>
                 <div class="col-lg-5">
                     <div class="card bg-secondary text-light p-3 hero-showcase-card text-start">
-                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid rounded mb-3" alt="Ultimate Profiler Unity showcase">
+                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid rounded mb-3" alt="Ultimate Profiler runtime performance overlay in Unity">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span class="section-kicker mb-0">FEATURED WORK</span>
@@ -147,7 +148,7 @@
             </div>
             <div class="row align-items-center g-4">
                 <div class="col-md-4 text-center">
-                    <img src="assets/images/profile-placeholder.svg" class="img-fluid rounded-circle profile-avatar mb-3" alt="Ruchit Koshiya profile avatar" style="width: 200px; height: 200px; object-fit: cover;">
+                    <img src="assets/images/flip-the-tile/icon.webp" class="img-fluid about-feature-image mb-3" alt="Flip The Tile mobile game artwork" width="320" height="320">
                 </div>
                 <div class="col-md-8">
                     <div class="card bg-secondary text-light p-4">
@@ -178,9 +179,7 @@
                             </div>
                         </div>
                         <div>
-                            <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" class="small fw-semibold" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-file-pdf me-1"></i> View Full Resume (PDF) ↗
-                            </a>
+                            <a href="#contact" class="small fw-semibold">Get in touch about a project <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </div>
@@ -227,7 +226,8 @@
                         <i class="fas fa-network-wired fa-2x mb-3 text-info"></i>
                         <h3 class="h5 fw-bold mb-3">Multiplayer &amp; Backend</h3>
                         <ul class="list-unstyled text-light opacity-75 mb-0 d-grid gap-2">
-                            <li>Photon PUN</li>
+                            <li>Photon PUN &amp; Fusion</li>
+                            <li>PlayFab</li>
                             <li>Room &amp; Turn Sync</li>
                             <li>Firebase Integration</li>
                             <li>Mobile Store SDKs &amp; IAP</li>
@@ -250,11 +250,44 @@
         </div>
     </section>
 
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-kicker">03 // WHAT I DO</span>
+                <h2 class="display-5 mb-0">Development Services</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <article class="service-card p-4 h-100">
+                        <i class="fas fa-gamepad fa-2x mb-3" aria-hidden="true"></i>
+                        <h3 class="h5 fw-bold">Unity Game Development</h3>
+                        <p class="mb-0 text-light opacity-75">2D and 3D gameplay systems, mechanics, physics, and interactive UI for mobile games.</p>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="service-card p-4 h-100">
+                        <i class="fas fa-users fa-2x mb-3" aria-hidden="true"></i>
+                        <h3 class="h5 fw-bold">Multiplayer Integration</h3>
+                        <p class="mb-0 text-light opacity-75">Multiplayer and backend features using tools such as Photon and PlayFab.</p>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="service-card p-4 h-100">
+                        <i class="fas fa-gauge-high fa-2x mb-3" aria-hidden="true"></i>
+                        <h3 class="h5 fw-bold">Optimization &amp; Debugging</h3>
+                        <p class="mb-0 text-light opacity-75">Profiling, performance troubleshooting, and practical runtime tools for Unity projects.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 04. Projects Section -->
     <section id="projects" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">03 // PROJECTS</span>
+                <span class="section-kicker">04 // PROJECTS</span>
                 <h2 class="display-5 mb-0">Featured &amp; Shipped Work</h2>
             </div>
 
@@ -494,7 +527,7 @@
     <section id="experience" class="py-5 bg-darker">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">04 // CAREER</span>
+                <span class="section-kicker">05 // CAREER</span>
                 <h2 class="display-5 mb-0">Experience</h2>
             </div>
             <div class="row justify-content-center">
@@ -528,7 +561,7 @@
     <section id="education" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">05 // EDUCATION</span>
+                <span class="section-kicker">06 // EDUCATION</span>
                 <h2 class="display-5 mb-0">Education</h2>
             </div>
             <div class="row justify-content-center">
@@ -566,7 +599,7 @@
     <section id="info" class="py-5 bg-darker">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">06 // ADDITIONAL INFO</span>
+                <span class="section-kicker">07 // ADDITIONAL INFO</span>
                 <h2 class="display-5 mb-0">Languages &amp; Interests</h2>
             </div>
             <div class="row g-4">
@@ -600,55 +633,16 @@
     <section id="contact" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">07 // CONTACT</span>
+                <span class="section-kicker">08 // CONTACT</span>
                 <h2 class="display-5 mb-0">Get in Touch</h2>
             </div>
-            <div class="row g-4 align-items-stretch">
-                <div class="col-lg-5">
-                    <div class="card bg-secondary text-light p-4 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <h3 class="h4 fw-bold mb-3">Let's Build Something Great</h3>
-                            <p class="text-light opacity-75 mb-4">
-                                Have a Unity development opportunity, freelance project, or technical question? I'd be happy to hear from you.
-                            </p>
-                        </div>
-                        <div class="d-grid gap-2">
-                            <a href="https://github.com/Ruchit-git" class="btn btn-outline-light text-start" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github me-2"></i>GitHub · github.com/Ruchit-git
-                            </a>
-                            <a href="https://www.linkedin.com/in/ruchit-k-898b41336" class="btn btn-outline-light text-start" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-linkedin me-2"></i>LinkedIn · Ruchit Koshiya
-                            </a>
-                            <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" class="btn btn-outline-light text-start" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-file-pdf me-2"></i>Download Resume (PDF)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-7">
-                    <div class="card bg-secondary text-light p-4 h-100">
-                        <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT" method="POST" class="needs-validation" novalidate>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="name" name="name" placeholder="Your name" required>
-                                    <div class="invalid-feedback">Please enter your name.</div>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
-                                    <div class="invalid-feedback">Please enter a valid email address.</div>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label for="message" class="form-label">Message</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell me a bit about what you're working on..." required></textarea>
-                                <div class="invalid-feedback">Please enter a message.</div>
-                            </div>
-                            <div id="contactFormStatus" class="alert d-none mb-3" role="status" aria-live="polite"></div>
-                            <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-lg w-100">Send Message</button>
-                        </form>
-                    </div>
+            <div class="contact-note p-4 p-lg-5">
+                <span class="section-kicker">LET'S CONNECT</span>
+                <h3 class="display-6 fw-bold mb-3">Have a game in mind?</h3>
+                <p class="text-light opacity-75 mb-4">Reach me through LinkedIn or GitHub to discuss Unity development, collaboration, or an opportunity.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="https://www.linkedin.com/in/ruchit-k-898b41336" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Message on LinkedIn ↗</a>
+                    <a href="https://github.com/Ruchit-git" class="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
                 </div>
             </div>
         </div>
@@ -686,6 +680,8 @@
         </div>
     </div>
 
+    </main>
+
     <!-- Footer -->
     <footer class="bg-dark text-center py-4">
         <div class="container">
@@ -693,7 +689,6 @@
             <div class="d-flex justify-content-center gap-3 flex-wrap small mb-2">
                 <a href="https://github.com/Ruchit-git" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.linkedin.com/in/ruchit-k-898b41336" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="assets/pdf/Ruchit_Koshiya_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
             <p class="small mb-0">&copy; <span id="currentYear">2026</span> Ruchit Koshiya. All rights reserved.</p>
         </div>
