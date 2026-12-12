@@ -53,33 +53,59 @@ document.addEventListener('DOMContentLoaded', function() {
             const groundY = height * 0.96;
 
             context.clearRect(0, 0, width, height);
-            context.fillStyle = '#eae5d8';
+            const sky = context.createLinearGradient(0, 0, width, height);
+            sky.addColorStop(0, '#11152e');
+            sky.addColorStop(0.55, '#0b1328');
+            sky.addColorStop(1, '#17142f');
+            context.fillStyle = sky;
             context.fillRect(0, 0, width, height);
-            context.strokeStyle = 'rgba(32, 61, 56, 0.075)';
+            const stars = [
+                [0.08, 0.2], [0.18, 0.71], [0.3, 0.36], [0.4, 0.13],
+                [0.53, 0.78], [0.64, 0.27], [0.85, 0.68], [0.93, 0.2]
+            ];
+            stars.forEach(([x, y], index) => {
+                context.beginPath();
+                context.fillStyle = index % 3 === 0 ? 'rgba(255, 213, 138, 0.8)' : 'rgba(192, 216, 255, 0.78)';
+                context.shadowColor = index % 3 === 0 ? '#ffd58a' : '#79baff';
+                context.shadowBlur = 7;
+                context.arc(width * x, height * y, index % 3 === 0 ? 1.5 : 1, 0, Math.PI * 2);
+                context.fill();
+            });
+            context.shadowBlur = 0;
+            context.strokeStyle = 'rgba(154, 168, 230, 0.1)';
             context.lineWidth = 1;
-            for (let x = 20; x < width; x += 24) {
+            for (let x = 20; x < width; x += 32) {
                 context.beginPath();
                 context.moveTo(x, 0);
                 context.lineTo(x, groundY);
                 context.stroke();
             }
-            for (let y = 16; y < groundY; y += 24) {
+            for (let y = 16; y < groundY; y += 32) {
                 context.beginPath();
                 context.moveTo(0, y);
                 context.lineTo(width, y);
                 context.stroke();
             }
 
-            context.strokeStyle = '#435651';
-            context.lineWidth = 2;
+            context.strokeStyle = 'rgba(130, 233, 238, 0.68)';
+            context.lineWidth = 1.5;
+            context.shadowColor = '#82e9ee';
+            context.shadowBlur = 10;
             context.beginPath();
             context.moveTo(0, groundY);
             context.lineTo(width, groundY);
             context.stroke();
+            context.shadowBlur = 0;
 
             context.setLineDash([4, 5]);
-            context.strokeStyle = 'rgba(189, 77, 53, 0.72)';
-            context.lineWidth = 2;
+            const trajectory = context.createLinearGradient(start.x, start.y, target.x, target.y);
+            trajectory.addColorStop(0, '#79baff');
+            trajectory.addColorStop(0.55, '#a899ff');
+            trajectory.addColorStop(1, '#ffd58a');
+            context.strokeStyle = trajectory;
+            context.lineWidth = 2.5;
+            context.shadowColor = '#9c7dff';
+            context.shadowBlur = 9;
             context.beginPath();
             for (let step = 0; step <= 40; step++) {
                 const point = pointAt(flightTime * step / 40);
@@ -87,32 +113,54 @@ document.addEventListener('DOMContentLoaded', function() {
                 else context.lineTo(point.x, point.y);
             }
             context.stroke();
+            context.shadowBlur = 0;
             context.setLineDash([]);
 
-            context.fillStyle = 'rgba(189, 77, 53, 0.14)';
+            context.fillStyle = 'rgba(156, 125, 255, 0.12)';
             context.beginPath();
             context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
             context.fill();
-            context.strokeStyle = '#bd4d35';
-            context.lineWidth = 2;
+            [targetRadius, targetRadius * 1.55, targetRadius * 2.05].forEach((radius, index) => {
+                context.beginPath();
+                context.strokeStyle = index === 1 ? 'rgba(130, 233, 238, 0.55)' : '#a899ff';
+                context.lineWidth = index === 0 ? 2 : 1;
+                context.setLineDash(index === 2 ? [2, 4] : []);
+                context.shadowColor = index === 1 ? '#82e9ee' : '#9c7dff';
+                context.shadowBlur = index === 0 ? 12 : 5;
+                context.arc(target.x, target.y, radius, 0, Math.PI * 2);
+                context.stroke();
+            });
+            context.setLineDash([]);
+            context.shadowBlur = 0;
+            context.strokeStyle = 'rgba(255, 213, 138, 0.72)';
             context.beginPath();
-            context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
+            context.moveTo(target.x - targetRadius * 2.7, target.y);
+            context.lineTo(target.x + targetRadius * 2.7, target.y);
+            context.moveTo(target.x, target.y - targetRadius * 2.7);
+            context.lineTo(target.x, target.y + targetRadius * 2.7);
             context.stroke();
-            context.fillStyle = '#bd4d35';
+            context.fillStyle = '#ffd58a';
             context.font = '600 9px monospace';
-            context.fillText('TARGET', target.x - 18, target.y - targetRadius - 8);
+            context.fillText('SIGIL', target.x - 14, target.y - targetRadius * 2.3);
 
-            context.fillStyle = '#203d38';
+            context.fillStyle = '#79baff';
+            context.shadowColor = '#79baff';
+            context.shadowBlur = 14;
             context.beginPath();
             context.arc(start.x, start.y, 7 * scale, 0, Math.PI * 2);
             context.fill();
             if (projectile) {
                 const current = pointAt(flightTime * projectile.progress);
-                context.fillStyle = '#bd4d35';
+                const orb = context.createRadialGradient(current.x - 2, current.y - 2, 1, current.x, current.y, 12 * scale);
+                orb.addColorStop(0, '#fff3c4');
+                orb.addColorStop(0.35, '#82e9ee');
+                orb.addColorStop(1, 'rgba(156, 125, 255, 0)');
+                context.fillStyle = orb;
                 context.beginPath();
-                context.arc(current.x, current.y, 6 * scale, 0, Math.PI * 2);
+                context.arc(current.x, current.y, 12 * scale, 0, Math.PI * 2);
                 context.fill();
             }
+            context.shadowBlur = 0;
 
             return {
                 targetRadius,
