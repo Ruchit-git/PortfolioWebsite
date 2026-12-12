@@ -236,17 +236,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Mobile navbar: close on link click or Escape key
     const navbarCollapseEl = document.getElementById('navbarNav');
-    if (navbarCollapseEl && typeof bootstrap !== 'undefined') {
+    const navbarToggle = document.querySelector('.navbar-toggler');
+    if (navbarCollapseEl && navbarToggle) {
         const closeMobileNav = () => {
-            if (navbarCollapseEl.classList.contains('show')) {
+            if (!navbarCollapseEl.classList.contains('show')) return;
+            if (typeof bootstrap !== 'undefined') {
                 bootstrap.Collapse.getOrCreateInstance(navbarCollapseEl).hide();
+            } else {
+                navbarCollapseEl.classList.remove('show');
+                navbarToggle.setAttribute('aria-expanded', 'false');
             }
         };
+        if (typeof bootstrap === 'undefined') {
+            navbarToggle.addEventListener('click', () => {
+                const isOpen = navbarCollapseEl.classList.toggle('show');
+                navbarToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
         navbarCollapseEl.querySelectorAll('.nav-link, .btn').forEach(link => {
             link.addEventListener('click', closeMobileNav);
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMobileNav();
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeMobileNav();
         });
     }
 
