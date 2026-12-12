@@ -1,4 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const hasBootstrap = typeof bootstrap !== 'undefined';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.toggle('no-bootstrap', !hasBootstrap);
+
     // Dynamic copyright year
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
@@ -273,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault(); // Prevent default only for valid internal smooth scrolls
 
             document.querySelector(href).scrollIntoView({
-                behavior: 'smooth'
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
             });
         });
     });
@@ -601,30 +605,110 @@ document.addEventListener('DOMContentLoaded', function() {
     // Project Modal Logic
     const projectModal = document.getElementById('projectModal');
     let lastFocusedElement;
-
-    projectModal.addEventListener('show.bs.modal', function (event) {
-        lastFocusedElement = document.activeElement;
-
-        const button = event.relatedTarget;
-        if (!button) return;
-        const projectContainer = button.closest('[data-project]');
-        if (!projectContainer) return;
-
-        const projectId = projectContainer.dataset.project;
-        const project = projects[projectId];
-
-        if (project) {
-            populateProjectModal(project, projectModal);
-            if (slideCounterEl) {
-                slideCounterEl.textContent = project.images.length > 0 ? `1 / ${project.images.length}` : '0 / 0';
-            }
-        }
-    });
-
-    // Register a single focus-trap + ArrowLeft/ArrowRight handler for the modal
     const projectCarouselEl = document.getElementById('projectCarousel');
     const slideCounterEl = document.getElementById('modalSlideCounter');
 
+    function prepareProjectModal(button) {
+        const projectContainer = button.closest('[data-project]');
+        if (!projectContainer) return false;
+
+        const project = projects[projectContainer.dataset.project];
+        if (!project) return false;
+
+        lastFocusedElement = button;
+        populateProjectModal(project, projectModal);
+        if (slideCounterEl) {
+            slideCounterEl.textContent = project.images.length > 0 ? `1 / ${project.images.length}` : '0 / 0';
+        }
+        return true;
+    }
+
+    function setProjectSlide(index) {
+        if (!projectCarouselEl) return;
+        const slides = Array.from(projectCarouselEl.querySelectorAll('.carousel-item'));
+        if (!slides.length) return;
+
+        const activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle('active', slideIndex === activeIndex);
+            if (slideIndex === activeIndex) {
+                const image = slide.querySelector('img[data-src]');
+                if (image) {
+                    image.src = image.dataset.src;
+                    image.removeAttribute('data-src');
+                }
+            }
+        });
+
+        projectModal.querySelectorAll('#modalThumbnailStrip .gallery-thumb-btn').forEach((button, buttonIndex) => {
+            button.classList.toggle('active', buttonIndex === activeIndex);
+            button.setAttribute('aria-current', String(buttonIndex === activeIndex));
+        });
+        if (slideCounterEl) {
+            slideCounterEl.textContent = `${activeIndex + 1} / ${slides.length}`;
+        }
+    }
+
+    function focusModalContent() {
+        const firstFocusable = projectModal.querySelector('.btn-close, button, [href]');
+        if (firstFocusable) firstFocusable.focus();
+    }
+
+    function openFallbackModal(button) {
+        if (!prepareProjectModal(button)) return;
+
+        setProjectSlide(0);
+        projectModal.classList.add('show');
+        projectModal.style.display = 'block';
+        projectModal.setAttribute('aria-hidden', 'false');
+        projectModal.setAttribute('aria-modal', 'true');
+        document.body.classList.add('modal-open');
+        focusModalContent();
+    }
+
+    function closeFallbackModal() {
+        projectModal.classList.remove('show');
+        projectModal.style.display = 'none';
+        projectModal.setAttribute('aria-hidden', 'true');
+        projectModal.removeAttribute('aria-modal');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    projectModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        if (!button) return;
+        prepareProjectModal(button);
+    });
+
+    if (!hasBootstrap) {
+        document.querySelectorAll('[data-bs-toggle="modal"][data-bs-target="#projectModal"]').forEach(button => {
+            button.addEventListener('click', () => openFallbackModal(button));
+        });
+
+        projectModal.addEventListener('click', event => {
+            if (event.target === projectModal || event.target.closest('[data-bs-dismiss="modal"]')) {
+                closeFallbackModal();
+            }
+        });
+
+        projectModal.addEventListener('click', event => {
+            const thumbnail = event.target.closest('[data-bs-slide-to]');
+            const control = event.target.closest('[data-bs-slide]');
+            if (!thumbnail && !control) return;
+
+            event.preventDefault();
+            if (thumbnail) {
+                setProjectSlide(Number(thumbnail.dataset.bsSlideTo));
+            } else {
+                const currentIndex = Array.from(projectCarouselEl.querySelectorAll('.carousel-item'))
+                    .findIndex(slide => slide.classList.contains('active'));
+                setProjectSlide(currentIndex + (control.dataset.bsSlide === 'next' ? 1 : -1));
+            }
+        });
+    }
+
+    // Register a single focus-trap + ArrowLeft/ArrowRight handler for the modal
     if (projectCarouselEl) {
         projectCarouselEl.addEventListener('slid.bs.carousel', function (e) {
             const total = projectCarouselEl.querySelectorAll('.carousel-item').length;
@@ -638,10 +722,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     projectModal.addEventListener('keydown', function (e) {
-        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && projectCarouselEl && typeof bootstrap !== 'undefined') {
-            const carousel = bootstrap.Carousel.getOrCreateInstance(projectCarouselEl);
-            if (e.key === 'ArrowLeft') carousel.prev();
-            if (e.key === 'ArrowRight') carousel.next();
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && projectCarouselEl) {
+            if (hasBootstrap) {
+                const carousel = bootstrap.Carousel.getOrCreateInstance(projectCarouselEl);
+                if (e.key === 'ArrowLeft') carousel.prev();
+                if (e.key === 'ArrowRight') carousel.next();
+            } else {
+                const currentIndex = Array.from(projectCarouselEl.querySelectorAll('.carousel-item'))
+                    .findIndex(slide => slide.classList.contains('active'));
+                setProjectSlide(currentIndex + (e.key === 'ArrowRight' ? 1 : -1));
+            }
+            e.preventDefault();
+            return;
+        }
+        if (e.key === 'Escape' && !hasBootstrap) {
+            closeFallbackModal();
             return;
         }
         if (e.key !== 'Tab') return;
@@ -671,8 +766,7 @@ document.addEventListener('DOMContentLoaded', function() {
             img.removeAttribute('data-src');
         });
 
-        const firstFocusable = projectModal.querySelector('.btn-close, button, [href]');
-        if (firstFocusable) firstFocusable.focus();
+        focusModalContent();
     });
 
     projectModal.addEventListener('hidden.bs.modal', function () {
@@ -713,7 +807,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('scroll', toggleBackToTop, { passive: true });
         backToTopButton.addEventListener('click', (e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
     }
 

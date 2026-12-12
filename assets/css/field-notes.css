@@ -861,6 +861,119 @@ section h2.display-5 {
     border-color: var(--tomato);
 }
 
+html.no-bootstrap body.modal-open {
+    overflow: hidden;
+}
+
+html.no-bootstrap .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    display: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 1.25rem 1rem;
+    background: rgba(5, 8, 20, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+html.no-bootstrap .modal.show {
+    display: block;
+}
+
+html.no-bootstrap .modal-dialog {
+    width: min(100%, 900px);
+    margin: 0 auto;
+}
+
+html.no-bootstrap .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 0.4rem;
+    background: var(--paper-light);
+    color: var(--ink);
+}
+
+html.no-bootstrap .modal-header,
+html.no-bootstrap .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+html.no-bootstrap .modal-header {
+    border-bottom: 1px solid var(--rule);
+}
+
+html.no-bootstrap .modal-footer {
+    justify-content: flex-end;
+    border-top: 1px solid var(--rule);
+}
+
+html.no-bootstrap .modal-body {
+    padding: 1rem;
+}
+
+html.no-bootstrap .btn-close {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+html.no-bootstrap .btn-close::before {
+    content: "×";
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+html.no-bootstrap .carousel-item {
+    display: none;
+}
+
+html.no-bootstrap .carousel-item.active {
+    display: block;
+}
+
+html.no-bootstrap .carousel-control-prev,
+html.no-bootstrap .carousel-control-next {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    bottom: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+}
+
+html.no-bootstrap .carousel-control-prev {
+    left: 0;
+}
+
+html.no-bootstrap .carousel-control-next {
+    right: 0;
+}
+
+html.no-bootstrap .carousel-control-prev-icon::before,
+html.no-bootstrap .carousel-control-next-icon::before {
+    color: white;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+html.no-bootstrap .carousel-control-prev-icon::before {
+    content: "‹";
+}
+
+html.no-bootstrap .carousel-control-next-icon::before {
+    content: "›";
+}
+
 .case-gallery-card {
     background: var(--paper-shadow);
     border-color: var(--rule);
