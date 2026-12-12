@@ -1,23 +1,267 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const hasBootstrap = typeof bootstrap !== 'undefined';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.toggle('no-bootstrap', !hasBootstrap);
+
     // Dynamic copyright year
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
     }
 
+    // Interactive, click-to-run trajectory sketch; it has no continuous render loop.
+    const trajectoryCanvas = document.getElementById('trajectoryCanvas');
+    const launchAngle = document.getElementById('launchAngle');
+    const launchAngleOutput = document.getElementById('launchAngleOutput');
+    const launchButton = document.getElementById('launchButton');
+    const trajectoryStatus = document.getElementById('trajectoryStatus');
+
+    if (trajectoryCanvas && launchAngle && launchAngleOutput && launchButton && trajectoryStatus) {
+        const context = trajectoryCanvas.getContext('2d');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        let animationFrame = 0;
+        let isAnimating = false;
+        if (!context) return;
+
+        const drawScene = (angle, projectile = null) => {
+            const bounds = trajectoryCanvas.getBoundingClientRect();
+            if (!bounds.width || !bounds.height) return null;
+
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            const pixelWidth = Math.round(bounds.width * pixelRatio);
+            const pixelHeight = Math.round(bounds.height * pixelRatio);
+            if (trajectoryCanvas.width !== pixelWidth || trajectoryCanvas.height !== pixelHeight) {
+                trajectoryCanvas.width = pixelWidth;
+                trajectoryCanvas.height = pixelHeight;
+            }
+            context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+            const width = bounds.width;
+            const height = bounds.height;
+            const scale = height / 300;
+            const start = { x: width * 0.1, y: height * 0.84 };
+            const target = { x: width * 0.72, y: 0 };
+            const speed = 640 * scale;
+            const gravity = 1000 * scale;
+            const radians = angle * Math.PI / 180;
+            const horizontalDistance = target.x - start.x;
+            const flightTime = horizontalDistance / (speed * Math.cos(radians));
+            const pointAt = time => ({
+                x: start.x + speed * Math.cos(radians) * time,
+                y: start.y - speed * Math.sin(radians) * time + 0.5 * gravity * time * time
+            });
+            const referenceTime = horizontalDistance / (speed * Math.cos(Math.PI / 4));
+            target.y = start.y - speed * Math.sin(Math.PI / 4) * referenceTime
+                + 0.5 * gravity * referenceTime * referenceTime;
+            const targetRadius = height * 0.045;
+            const groundY = height * 0.96;
+
+            context.clearRect(0, 0, width, height);
+            const sky = context.createLinearGradient(0, 0, width, height);
+            sky.addColorStop(0, '#11152e');
+            sky.addColorStop(0.55, '#0b1328');
+            sky.addColorStop(1, '#17142f');
+            context.fillStyle = sky;
+            context.fillRect(0, 0, width, height);
+            const stars = [
+                [0.08, 0.2], [0.18, 0.71], [0.3, 0.36], [0.4, 0.13],
+                [0.53, 0.78], [0.64, 0.27], [0.85, 0.68], [0.93, 0.2]
+            ];
+            stars.forEach(([x, y], index) => {
+                context.beginPath();
+                context.fillStyle = index % 3 === 0 ? 'rgba(255, 213, 138, 0.8)' : 'rgba(192, 216, 255, 0.78)';
+                context.shadowColor = index % 3 === 0 ? '#ffd58a' : '#79baff';
+                context.shadowBlur = 7;
+                context.arc(width * x, height * y, index % 3 === 0 ? 1.5 : 1, 0, Math.PI * 2);
+                context.fill();
+            });
+            context.shadowBlur = 0;
+            context.strokeStyle = 'rgba(154, 168, 230, 0.1)';
+            context.lineWidth = 1;
+            for (let x = 20; x < width; x += 32) {
+                context.beginPath();
+                context.moveTo(x, 0);
+                context.lineTo(x, groundY);
+                context.stroke();
+            }
+            for (let y = 16; y < groundY; y += 32) {
+                context.beginPath();
+                context.moveTo(0, y);
+                context.lineTo(width, y);
+                context.stroke();
+            }
+
+            context.strokeStyle = 'rgba(130, 233, 238, 0.68)';
+            context.lineWidth = 1.5;
+            context.shadowColor = '#82e9ee';
+            context.shadowBlur = 10;
+            context.beginPath();
+            context.moveTo(0, groundY);
+            context.lineTo(width, groundY);
+            context.stroke();
+            context.shadowBlur = 0;
+
+            context.setLineDash([4, 5]);
+            const trajectory = context.createLinearGradient(start.x, start.y, target.x, target.y);
+            trajectory.addColorStop(0, '#79baff');
+            trajectory.addColorStop(0.55, '#a899ff');
+            trajectory.addColorStop(1, '#ffd58a');
+            context.strokeStyle = trajectory;
+            context.lineWidth = 2.5;
+            context.shadowColor = '#9c7dff';
+            context.shadowBlur = 9;
+            context.beginPath();
+            for (let step = 0; step <= 40; step++) {
+                const point = pointAt(flightTime * step / 40);
+                if (step === 0) context.moveTo(point.x, point.y);
+                else context.lineTo(point.x, point.y);
+            }
+            context.stroke();
+            context.shadowBlur = 0;
+            context.setLineDash([]);
+
+            context.fillStyle = 'rgba(156, 125, 255, 0.12)';
+            context.beginPath();
+            context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
+            context.fill();
+            [targetRadius, targetRadius * 1.55, targetRadius * 2.05].forEach((radius, index) => {
+                context.beginPath();
+                context.strokeStyle = index === 1 ? 'rgba(130, 233, 238, 0.55)' : '#a899ff';
+                context.lineWidth = index === 0 ? 2 : 1;
+                context.setLineDash(index === 2 ? [2, 4] : []);
+                context.shadowColor = index === 1 ? '#82e9ee' : '#9c7dff';
+                context.shadowBlur = index === 0 ? 12 : 5;
+                context.arc(target.x, target.y, radius, 0, Math.PI * 2);
+                context.stroke();
+            });
+            context.setLineDash([]);
+            context.shadowBlur = 0;
+            context.strokeStyle = 'rgba(255, 213, 138, 0.72)';
+            context.beginPath();
+            context.moveTo(target.x - targetRadius * 2.7, target.y);
+            context.lineTo(target.x + targetRadius * 2.7, target.y);
+            context.moveTo(target.x, target.y - targetRadius * 2.7);
+            context.lineTo(target.x, target.y + targetRadius * 2.7);
+            context.stroke();
+            context.fillStyle = '#ffd58a';
+            context.font = '600 9px monospace';
+            context.fillText('SIGIL', target.x - 14, target.y - targetRadius * 2.3);
+
+            context.fillStyle = '#79baff';
+            context.shadowColor = '#79baff';
+            context.shadowBlur = 14;
+            context.beginPath();
+            context.arc(start.x, start.y, 7 * scale, 0, Math.PI * 2);
+            context.fill();
+            if (projectile) {
+                const current = pointAt(flightTime * projectile.progress);
+                const orb = context.createRadialGradient(current.x - 2, current.y - 2, 1, current.x, current.y, 12 * scale);
+                orb.addColorStop(0, '#fff3c4');
+                orb.addColorStop(0.35, '#82e9ee');
+                orb.addColorStop(1, 'rgba(156, 125, 255, 0)');
+                context.fillStyle = orb;
+                context.beginPath();
+                context.arc(current.x, current.y, 12 * scale, 0, Math.PI * 2);
+                context.fill();
+            }
+            context.shadowBlur = 0;
+
+            return {
+                targetRadius,
+                landingPoint: pointAt(flightTime),
+                target
+            };
+        };
+
+        const renderTrajectory = () => {
+            const angle = Number(launchAngle.value);
+            launchAngleOutput.value = `${angle}°`;
+            launchAngleOutput.textContent = `${angle}°`;
+            drawScene(angle);
+        };
+
+        launchAngle.addEventListener('input', renderTrajectory);
+        launchButton.addEventListener('click', () => {
+            if (isAnimating) return;
+            const angle = Number(launchAngle.value);
+            const scene = drawScene(angle);
+            if (!scene) return;
+
+            const hit = Math.abs(scene.landingPoint.y - scene.target.y) <= scene.targetRadius;
+            const finishShot = () => {
+                isAnimating = false;
+                launchButton.disabled = false;
+                launchButton.innerHTML = 'Launch <span aria-hidden="true">↗</span>';
+                trajectoryStatus.textContent = hit
+                    ? 'Bullseye. Right on the mark.'
+                    : 'Missed the ring—try adjusting the launch angle.';
+                drawScene(angle);
+            };
+
+            if (reducedMotion.matches) {
+                finishShot();
+                return;
+            }
+
+            isAnimating = true;
+            launchButton.disabled = true;
+            launchButton.textContent = 'In flight…';
+            trajectoryStatus.textContent = 'Projectile launched.';
+            const startedAt = performance.now();
+            const animate = now => {
+                const progress = Math.min((now - startedAt) / 700, 1);
+                drawScene(angle, { progress });
+                if (progress < 1) {
+                    animationFrame = requestAnimationFrame(animate);
+                } else {
+                    animationFrame = 0;
+                    finishShot();
+                }
+            };
+            animationFrame = requestAnimationFrame(animate);
+        });
+
+        if ('ResizeObserver' in window) {
+            const resizeObserver = new ResizeObserver(() => {
+                if (!isAnimating) renderTrajectory();
+            });
+            resizeObserver.observe(trajectoryCanvas);
+        } else {
+            window.addEventListener('resize', () => {
+                if (!isAnimating) renderTrajectory();
+            }, { passive: true });
+        }
+
+        renderTrajectory();
+        window.addEventListener('pagehide', () => {
+            if (animationFrame) cancelAnimationFrame(animationFrame);
+        }, { once: true });
+    }
+
     // Mobile navbar: close on link click or Escape key
     const navbarCollapseEl = document.getElementById('navbarNav');
-    if (navbarCollapseEl && typeof bootstrap !== 'undefined') {
+    const navbarToggle = document.querySelector('.navbar-toggler');
+    if (navbarCollapseEl && navbarToggle) {
         const closeMobileNav = () => {
-            if (navbarCollapseEl.classList.contains('show')) {
+            if (!navbarCollapseEl.classList.contains('show')) return;
+            if (typeof bootstrap !== 'undefined') {
                 bootstrap.Collapse.getOrCreateInstance(navbarCollapseEl).hide();
+            } else {
+                navbarCollapseEl.classList.remove('show');
+                navbarToggle.setAttribute('aria-expanded', 'false');
             }
         };
+        if (typeof bootstrap === 'undefined') {
+            navbarToggle.addEventListener('click', () => {
+                const isOpen = navbarCollapseEl.classList.toggle('show');
+                navbarToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
         navbarCollapseEl.querySelectorAll('.nav-link, .btn').forEach(link => {
             link.addEventListener('click', closeMobileNav);
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMobileNav();
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeMobileNav();
         });
     }
 
@@ -33,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault(); // Prevent default only for valid internal smooth scrolls
 
             document.querySelector(href).scrollIntoView({
-                behavior: 'smooth'
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
             });
         });
     });
@@ -361,30 +605,110 @@ document.addEventListener('DOMContentLoaded', function() {
     // Project Modal Logic
     const projectModal = document.getElementById('projectModal');
     let lastFocusedElement;
-
-    projectModal.addEventListener('show.bs.modal', function (event) {
-        lastFocusedElement = document.activeElement;
-
-        const button = event.relatedTarget;
-        if (!button) return;
-        const projectContainer = button.closest('[data-project]');
-        if (!projectContainer) return;
-
-        const projectId = projectContainer.dataset.project;
-        const project = projects[projectId];
-
-        if (project) {
-            populateProjectModal(project, projectModal);
-            if (slideCounterEl) {
-                slideCounterEl.textContent = project.images.length > 0 ? `1 / ${project.images.length}` : '0 / 0';
-            }
-        }
-    });
-
-    // Register a single focus-trap + ArrowLeft/ArrowRight handler for the modal
     const projectCarouselEl = document.getElementById('projectCarousel');
     const slideCounterEl = document.getElementById('modalSlideCounter');
 
+    function prepareProjectModal(button) {
+        const projectContainer = button.closest('[data-project]');
+        if (!projectContainer) return false;
+
+        const project = projects[projectContainer.dataset.project];
+        if (!project) return false;
+
+        lastFocusedElement = button;
+        populateProjectModal(project, projectModal);
+        if (slideCounterEl) {
+            slideCounterEl.textContent = project.images.length > 0 ? `1 / ${project.images.length}` : '0 / 0';
+        }
+        return true;
+    }
+
+    function setProjectSlide(index) {
+        if (!projectCarouselEl) return;
+        const slides = Array.from(projectCarouselEl.querySelectorAll('.carousel-item'));
+        if (!slides.length) return;
+
+        const activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle('active', slideIndex === activeIndex);
+            if (slideIndex === activeIndex) {
+                const image = slide.querySelector('img[data-src]');
+                if (image) {
+                    image.src = image.dataset.src;
+                    image.removeAttribute('data-src');
+                }
+            }
+        });
+
+        projectModal.querySelectorAll('#modalThumbnailStrip .gallery-thumb-btn').forEach((button, buttonIndex) => {
+            button.classList.toggle('active', buttonIndex === activeIndex);
+            button.setAttribute('aria-current', String(buttonIndex === activeIndex));
+        });
+        if (slideCounterEl) {
+            slideCounterEl.textContent = `${activeIndex + 1} / ${slides.length}`;
+        }
+    }
+
+    function focusModalContent() {
+        const firstFocusable = projectModal.querySelector('.btn-close, button, [href]');
+        if (firstFocusable) firstFocusable.focus();
+    }
+
+    function openFallbackModal(button) {
+        if (!prepareProjectModal(button)) return;
+
+        setProjectSlide(0);
+        projectModal.classList.add('show');
+        projectModal.style.display = 'block';
+        projectModal.setAttribute('aria-hidden', 'false');
+        projectModal.setAttribute('aria-modal', 'true');
+        document.body.classList.add('modal-open');
+        focusModalContent();
+    }
+
+    function closeFallbackModal() {
+        projectModal.classList.remove('show');
+        projectModal.style.display = 'none';
+        projectModal.setAttribute('aria-hidden', 'true');
+        projectModal.removeAttribute('aria-modal');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    projectModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        if (!button) return;
+        prepareProjectModal(button);
+    });
+
+    if (!hasBootstrap) {
+        document.querySelectorAll('[data-bs-toggle="modal"][data-bs-target="#projectModal"]').forEach(button => {
+            button.addEventListener('click', () => openFallbackModal(button));
+        });
+
+        projectModal.addEventListener('click', event => {
+            if (event.target === projectModal || event.target.closest('[data-bs-dismiss="modal"]')) {
+                closeFallbackModal();
+            }
+        });
+
+        projectModal.addEventListener('click', event => {
+            const thumbnail = event.target.closest('[data-bs-slide-to]');
+            const control = event.target.closest('[data-bs-slide]');
+            if (!thumbnail && !control) return;
+
+            event.preventDefault();
+            if (thumbnail) {
+                setProjectSlide(Number(thumbnail.dataset.bsSlideTo));
+            } else {
+                const currentIndex = Array.from(projectCarouselEl.querySelectorAll('.carousel-item'))
+                    .findIndex(slide => slide.classList.contains('active'));
+                setProjectSlide(currentIndex + (control.dataset.bsSlide === 'next' ? 1 : -1));
+            }
+        });
+    }
+
+    // Register a single focus-trap + ArrowLeft/ArrowRight handler for the modal
     if (projectCarouselEl) {
         projectCarouselEl.addEventListener('slid.bs.carousel', function (e) {
             const total = projectCarouselEl.querySelectorAll('.carousel-item').length;
@@ -398,10 +722,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     projectModal.addEventListener('keydown', function (e) {
-        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && projectCarouselEl && typeof bootstrap !== 'undefined') {
-            const carousel = bootstrap.Carousel.getOrCreateInstance(projectCarouselEl);
-            if (e.key === 'ArrowLeft') carousel.prev();
-            if (e.key === 'ArrowRight') carousel.next();
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && projectCarouselEl) {
+            if (hasBootstrap) {
+                const carousel = bootstrap.Carousel.getOrCreateInstance(projectCarouselEl);
+                if (e.key === 'ArrowLeft') carousel.prev();
+                if (e.key === 'ArrowRight') carousel.next();
+            } else {
+                const currentIndex = Array.from(projectCarouselEl.querySelectorAll('.carousel-item'))
+                    .findIndex(slide => slide.classList.contains('active'));
+                setProjectSlide(currentIndex + (e.key === 'ArrowRight' ? 1 : -1));
+            }
+            e.preventDefault();
+            return;
+        }
+        if (e.key === 'Escape' && !hasBootstrap) {
+            closeFallbackModal();
             return;
         }
         if (e.key !== 'Tab') return;
@@ -431,8 +766,7 @@ document.addEventListener('DOMContentLoaded', function() {
             img.removeAttribute('data-src');
         });
 
-        const firstFocusable = projectModal.querySelector('.btn-close, button, [href]');
-        if (firstFocusable) firstFocusable.focus();
+        focusModalContent();
     });
 
     projectModal.addEventListener('hidden.bs.modal', function () {
@@ -473,7 +807,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('scroll', toggleBackToTop, { passive: true });
         backToTopButton.addEventListener('click', (e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
     }
 

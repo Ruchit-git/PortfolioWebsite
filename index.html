@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruchit Koshiya | Unity Game Developer</title>
     <link rel="canonical" href="https://ruchit-git.github.io/PortfolioWebsite/">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2254%22 font-family=%22Poppins, sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%2309090b%22>R</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2214%22 fill=%22%23bd4d35%22/><text x=%2250%22 y=%2254%22 font-family=%22Georgia%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.1em%22 fill=%22%23fbf9f2%22>R</text></svg>">
 
     <!-- SEO & Social Sharing Meta Tags -->
     <meta name="description" content="Portfolio of Ruchit Koshiya, a Unity Game Developer specializing in 2D & 3D mobile games, C# gameplay systems, physics, and performance-focused Unity tools.">
@@ -14,11 +14,11 @@
     <meta property="og:url" content="https://ruchit-git.github.io/PortfolioWebsite/">
     <meta property="og:title" content="Ruchit Koshiya | Unity Game Developer">
     <meta property="og:description" content="Building engaging 2D & 3D games, gameplay systems, and performance-focused Unity tools using C#.">
-    <meta property="og:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/Ultimate%20Profiler/Card%20image.png">
+    <meta property="og:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/box-blast/screenshot1.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ruchit Koshiya | Unity Game Developer">
     <meta name="twitter:description" content="Building engaging 2D & 3D games, gameplay systems, and performance-focused Unity tools using C#.">
-    <meta name="twitter:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/Ultimate%20Profiler/Card%20image.png">
+    <meta name="twitter:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/box-blast/screenshot1.webp">
 
     <script type="application/ld+json">
     {
@@ -44,6 +44,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/field-notes.css">
     <!-- Google Fonts (Poppins + JetBrains Mono) -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for icons -->
@@ -56,7 +57,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#home">Ruchit Koshiya</a>
+            <a class="navbar-brand fw-bold" href="#home"><span class="brand-mark">RK</span> Ruchit Koshiya</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -64,8 +65,7 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#expertise">Toolkit</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
@@ -78,63 +78,86 @@
     <main id="main-content">
     <section id="home" class="hero-section d-flex align-items-center py-5">
         <div class="container">
-            <div class="row align-items-center g-5 text-center text-lg-start">
-                <div class="col-lg-7">
-                    <div class="mb-3">
-                        <span class="bento-eyebrow d-inline-flex align-items-center gap-2">
-                            <span class="status-dot" aria-hidden="true"></span>
-                            PORTFOLIO / 2026 · Open to opportunities
-                        </span>
+            <div class="hero-layout">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Unity gameplay developer · Surat, India</p>
+                    <h1>Make physics<br><em>feel like magic.</em></h1>
+                    <p class="hero-intro">I’m Ruchit Koshiya. I build responsive 2D and 3D game systems—from tactile physics and touch controls to the tools that keep every world running smoothly.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary btn-lg">Explore selected work <span aria-hidden="true">↘</span></a>
+                        <a href="#contact" class="text-link">Get in touch <span aria-hidden="true">↗</span></a>
                     </div>
-                    <h1 class="display-2 fw-bold mb-2">Ruchit Koshiya</h1>
-                    <p class="lead mb-3 font-mono-tag">Unity Game Developer</p>
-                    <p class="mb-4 text-light opacity-75 mx-auto mx-lg-0" style="max-width: 580px;">
-                        Building engaging 2D &amp; 3D games, gameplay systems, and performance-focused Unity tools using C#.
-                    </p>
-                    <div class="d-flex justify-content-center justify-content-lg-start flex-wrap gap-2 mb-4">
-                        <span class="project-tag">Unity</span>
-                        <span class="project-tag">C#</span>
-                        <span class="project-tag">2D / 3D</span>
-                        <span class="project-tag">Mobile Games</span>
-                        <span class="project-tag">Game Optimization</span>
-                    </div>
-                    <div class="d-flex justify-content-center justify-content-lg-start gap-3 flex-wrap">
-                        <a href="#projects" class="btn btn-primary btn-lg">Explore Projects ↗</a>
-                        <a href="#contact" class="btn btn-outline-light btn-lg">Contact Me</a>
-                    </div>
-                    <div class="hero-social-links d-flex justify-content-center justify-content-lg-start gap-3 mt-4">
-                        <a href="https://github.com/Ruchit-git" target="_blank" rel="noopener noreferrer"><i class="fab fa-github me-2" aria-hidden="true"></i>GitHub</a>
-                        <a href="https://www.linkedin.com/in/ruchit-k-898b41336" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin me-2" aria-hidden="true"></i>LinkedIn</a>
+                    <div class="hero-meta" aria-label="Professional summary">
+                        <span>Unity · C#</span>
+                        <span>Gameplay systems</span>
+                        <span>Mobile games</span>
                     </div>
                 </div>
-                <div class="col-lg-5">
-                    <div class="card bg-secondary text-light p-3 hero-showcase-card text-start">
-                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid rounded mb-3" alt="Ultimate Profiler runtime performance overlay in Unity">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="section-kicker mb-0">FEATURED WORK</span>
-                                <h2 class="h5 fw-bold mb-0">Ultimate Profiler &amp; Mobile Games</h2>
-                            </div>
-                            <a href="projects/ultimate-profiler.html" class="btn btn-primary btn-sm">Inspect ↗</a>
-                        </div>
-                    </div>
+                <div class="world-stage" role="group" aria-label="Featured game worlds">
+                    <a class="world-card world-card--main" href="projects/final-fight.html" aria-label="Explore Final Fight">
+                        <img src="assets/images/final-fight/screenshot2.webp" alt="Final Fight gameplay with a group of colorful dragon characters" fetchpriority="high">
+                        <span class="world-card-caption">
+                            <span>WORLD 01 · ACTION</span>
+                            <strong>Final Fight</strong>
+                            <span class="world-card-arrow" aria-hidden="true">↗</span>
+                        </span>
+                    </a>
+                    <a class="world-card world-card--side world-card--rescue" href="projects/rescue-box.html" aria-label="Explore Rescue Box">
+                        <img src="assets/images/box-blast/screenshot2.webp" alt="" loading="lazy">
+                        <span class="world-card-caption">
+                            <span>WORLD 02 · PHYSICS</span>
+                            <strong>Rescue Box</strong>
+                        </span>
+                    </a>
+                    <a class="world-card world-card--side world-card--rope" href="projects/rope-toss.html" aria-label="Explore Rope Toss Twisted: Flip Master">
+                        <img src="assets/images/rope-toss-twisted/icon.webp" alt="" loading="lazy">
+                        <span class="world-card-caption">
+                            <span>WORLD 03 · PHYSICS</span>
+                            <strong>Rope Toss</strong>
+                        </span>
+                    </a>
+                    <span class="world-stage-seal" aria-hidden="true">RK</span>
+                    <span class="world-stage-label" aria-hidden="true">SELECT A WORLD <span>✦</span> ENTER THE BUILD</span>
                 </div>
             </div>
+            <div class="hero-caption">
+                <span>THREE WORLDS. A THOUSAND LITTLE DETAILS.</span>
+                <a href="#projects">Scroll to the work <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+    </section>
 
-            <!-- Verified Facts Strip -->
-            <div class="row g-3 mt-4 pt-4 border-top border-secondary text-center text-md-start">
-                <div class="col-md-4">
-                    <div class="small font-mono-tag">EXPERIENCE</div>
-                    <div class="fw-semibold text-light">Game Developer · Mar 2023 – Present</div>
+    <section id="physics-lab" class="arcane-lab py-5">
+        <div class="container">
+            <div class="lab-layout">
+                <div class="lab-copy">
+                    <span class="section-kicker">INTERACTIVE FIELD TEST // 01</span>
+                    <h2>Can you thread the ring?</h2>
+                    <p>Set the angle and launch a spark. This tiny browser experiment borrows its feel from the projectile and rope physics in my games.</p>
+                    <span class="lab-stamp">UNITY THINKING · BROWSER MAGIC</span>
                 </div>
-                <div class="col-md-4">
-                    <div class="small font-mono-tag">SPECIALIZATION</div>
-                    <div class="fw-semibold text-light">Unity 2D/3D · C# · Performance</div>
-                </div>
-                <div class="col-md-4">
-                    <div class="small font-mono-tag">LOCATION</div>
-                    <div class="fw-semibold text-light">Surat, Gujarat, India</div>
-                </div>
+                <aside class="trajectory-card" aria-labelledby="trajectory-title">
+                    <div class="trajectory-topline">
+                        <span class="section-kicker">ARCANE MOTION STUDY</span>
+                        <span class="trajectory-index">FIELD TEST // 01</span>
+                    </div>
+                    <h2 id="trajectory-title">Wake the sigil.</h2>
+                    <p>Align the shot. Send a spark through the ring.</p>
+                    <div class="trajectory-canvas-wrap">
+                        <canvas id="trajectoryCanvas" width="640" height="320" role="img" aria-label="A projectile trajectory preview aimed at a circular target">
+                            A trajectory preview. Use the angle slider and launch button to try a shot.
+                        </canvas>
+                    </div>
+                    <div class="trajectory-controls">
+                        <label for="launchAngle"><span>Aim angle</span><output id="launchAngleOutput" for="launchAngle">45°</output></label>
+                        <input id="launchAngle" type="range" min="25" max="65" step="1" value="45" aria-describedby="launchHelp">
+                        <div class="trajectory-control-row">
+                            <span id="launchHelp">Drag the slider to adjust</span>
+                            <button id="launchButton" type="button" class="btn btn-primary">Launch <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </div>
+                    <p id="trajectoryStatus" class="trajectory-status" aria-live="polite">A small spell of physics, cast right in your browser.</p>
+                </aside>
             </div>
         </div>
     </section>
@@ -147,11 +170,16 @@
                 <h2 class="display-5 mb-0">About Me</h2>
             </div>
             <div class="row align-items-center g-4">
-                <div class="col-md-4 text-center">
-                    <img src="assets/images/flip-the-tile/icon.webp" class="img-fluid about-feature-image mb-3" alt="Flip The Tile mobile game artwork" width="320" height="320">
+                <div class="col-md-4">
+                    <aside class="about-note">
+                        <span class="section-kicker">CURRENT CHAPTER</span>
+                        <p class="about-note-date">03<span>/</span>23 — now</p>
+                        <h3>Game Developer</h3>
+                        <p>Daydreamsoft Infotech LLP<br>Surat, Gujarat</p>
+                    </aside>
                 </div>
                 <div class="col-md-8">
-                    <div class="card bg-secondary text-light p-4">
+                    <div class="about-copy">
                         <p class="lead mb-3">
                             I'm a Unity Game Developer based in Surat, India, focused on building responsive 2D &amp; 3D mobile games, gameplay mechanics, and runtime diagnostic tools.
                         </p>
@@ -187,7 +215,7 @@
         </div>
     </section>
 
-    <!-- 03. Technical Expertise Section -->
+    <!-- 02. Technical Expertise Section -->
     <section id="expertise" class="py-5 bg-darker">
         <div class="container">
             <div class="section-header text-center mb-5">
@@ -197,7 +225,7 @@
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3">
                     <div class="skill-card p-4 h-100 text-start">
-                        <i class="fas fa-gamepad fa-2x mb-3 text-success"></i>
+                    <span class="skill-glyph skill-glyph--unity" aria-hidden="true">2D<br>3D</span>
                         <h3 class="h5 fw-bold mb-3">Unity Development</h3>
                         <ul class="list-unstyled text-light opacity-75 mb-0 d-grid gap-2">
                             <li>Unity 2D &amp; 3D</li>
@@ -210,7 +238,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="skill-card p-4 h-100 text-start">
-                        <i class="fas fa-code fa-2x mb-3 text-primary"></i>
+                    <span class="skill-glyph skill-glyph--code" aria-hidden="true">C#</span>
                         <h3 class="h5 fw-bold mb-3">Programming</h3>
                         <ul class="list-unstyled text-light opacity-75 mb-0 d-grid gap-2">
                             <li>C# (Primary)</li>
@@ -223,7 +251,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="skill-card p-4 h-100 text-start">
-                        <i class="fas fa-network-wired fa-2x mb-3 text-info"></i>
+                    <span class="skill-glyph skill-glyph--network" aria-hidden="true">MP</span>
                         <h3 class="h5 fw-bold mb-3">Multiplayer &amp; Backend</h3>
                         <ul class="list-unstyled text-light opacity-75 mb-0 d-grid gap-2">
                             <li>Photon PUN &amp; Fusion</li>
@@ -236,7 +264,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="skill-card p-4 h-100 text-start">
-                        <i class="fas fa-gauge-high fa-2x mb-3 text-warning"></i>
+                    <span class="skill-glyph skill-glyph--tools" aria-hidden="true">FPS</span>
                         <h3 class="h5 fw-bold mb-3">Optimization &amp; Tools</h3>
                         <ul class="list-unstyled text-light opacity-75 mb-0 d-grid gap-2">
                             <li>Runtime Profiling &amp; Debugging</li>
@@ -250,35 +278,38 @@
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-5">
+    <!-- Engineering Notes -->
+    <section id="practice" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">03 // WHAT I DO</span>
-                <h2 class="display-5 mb-0">Development Services</h2>
+                <span class="section-kicker">03 // ENGINEERING NOTES</span>
+                <h2 class="display-5 mb-0">The work behind the feel</h2>
             </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <article class="service-card p-4 h-100">
-                        <i class="fas fa-gamepad fa-2x mb-3" aria-hidden="true"></i>
-                        <h3 class="h5 fw-bold">Unity Game Development</h3>
-                        <p class="mb-0 text-light opacity-75">2D and 3D gameplay systems, mechanics, physics, and interactive UI for mobile games.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <article class="service-card p-4 h-100">
-                        <i class="fas fa-users fa-2x mb-3" aria-hidden="true"></i>
-                        <h3 class="h5 fw-bold">Multiplayer Integration</h3>
-                        <p class="mb-0 text-light opacity-75">Multiplayer and backend features using tools such as Photon and PlayFab.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <article class="service-card p-4 h-100">
-                        <i class="fas fa-gauge-high fa-2x mb-3" aria-hidden="true"></i>
-                        <h3 class="h5 fw-bold">Optimization &amp; Debugging</h3>
-                        <p class="mb-0 text-light opacity-75">Profiling, performance troubleshooting, and practical runtime tools for Unity projects.</p>
-                    </article>
-                </div>
+            <div class="build-notes">
+                <article class="build-note">
+                    <span class="build-note-index">01</span>
+                    <div>
+                        <h3>Physics you can trust</h3>
+                        <p>On <em>Rope Toss Twisted</em>, the launch impulse, rope behavior, and anchor constraints were tuned to make touch-driven movement feel predictable.</p>
+                    </div>
+                    <a href="projects/rope-toss.html" class="text-link">Read case <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="build-note">
+                    <span class="build-note-index">02</span>
+                    <div>
+                        <h3>Systems that stay in sync</h3>
+                        <p>In <em>Rescue Box</em>, projectile physics, ally/enemy outcomes, difficulty, audio settings, and UI transitions have to agree on the same game state.</p>
+                    </div>
+                    <a href="projects/rescue-box.html" class="text-link">Read case <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="build-note">
+                    <span class="build-note-index">03</span>
+                    <div>
+                        <h3>Measure before guessing</h3>
+                        <p><em>Ultimate Profiler</em> brings frame time, memory, and runtime information into the game build, where performance issues actually happen.</p>
+                    </div>
+                    <a href="projects/ultimate-profiler.html" class="text-link">Inspect tool <span aria-hidden="true">↗</span></a>
+                </article>
             </div>
         </div>
     </section>
@@ -287,36 +318,44 @@
     <section id="projects" class="py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
-                <span class="section-kicker">04 // PROJECTS</span>
-                <h2 class="display-5 mb-0">Featured &amp; Shipped Work</h2>
+                <span class="section-kicker">04 // SELECTED BUILDS</span>
+                <h2 class="display-5 mb-0">Games, tools &amp; systems</h2>
             </div>
 
-            <!-- Main Featured Showcase: Ultimate Profiler -->
-            <article class="featured-project card bg-secondary shadow-lg mb-5" data-project="ultimate-profiler">
+            <!-- Featured case file: Rescue Box -->
+            <article class="featured-project card bg-secondary shadow-lg mb-5" data-project="box-blast">
                 <div class="row g-0">
-                    <div class="col-lg-6">
-                        <img src="assets/images/Ultimate Profiler/Card image.png" class="img-fluid featured-media-img w-100 h-100 object-fit-cover" alt="Ultimate Profiler" loading="lazy">
+                    <div class="col-lg-5 featured-artwork">
+                        <img src="assets/images/box-blast/screenshot1.webp" class="img-fluid featured-media-img w-100 h-100 object-fit-cover" alt="Rescue Box level with targets above the water" loading="lazy">
                     </div>
-                    <div class="col-lg-6 d-flex align-items-center">
+                    <div class="col-lg-7 d-flex align-items-center">
                         <div class="card-body p-4 p-lg-5">
-                            <span class="section-kicker">FEATURED TOOL // UNITY ASSET STORE PREVIEW</span>
-                            <h3 class="card-title display-6 fw-bold mt-1">Ultimate Profiler</h3>
-                            <p class="card-text lead text-light opacity-75">
-                                A lightweight in-game runtime profiler for Unity showing real-time FPS, frame time, and memory stats across Built-in, URP, and HDRP on Desktop, Mobile, and WebGL.
-                            </p>
+                            <span class="section-kicker">CASE FILE 01 · PHYSICS GAMEPLAY</span>
+                            <h3 class="card-title display-5 fw-bold mt-1">Rescue Box</h3>
+                            <p class="case-subtitle">Aim carefully. Knock captors into the water. Keep allies safe.</p>
+                            <p class="card-text">A 3D physics target-shooting puzzle game. My work covered aiming and projectile physics, Normal and Hard modes, level transitions, audio persistence, and ad-state UI.</p>
                             <div class="project-tags mb-4">
                                 <span class="project-tag">Unity</span>
                                 <span class="project-tag">C#</span>
-                                <span class="project-tag">Profiling</span>
-                                <span class="project-tag">Asset Store</span>
+                                <span class="project-tag">3D Physics</span>
+                                <span class="project-tag">Android · iOS</span>
                             </div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a href="projects/ultimate-profiler.html" class="btn btn-primary btn-lg">Read Case Study ↗</a>
-                                <button type="button" class="btn btn-outline-light btn-lg view-project-btn" data-bs-toggle="modal" data-bs-target="#projectModal">Quick Gallery</button>
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <a href="projects/rescue-box.html" class="btn btn-primary btn-lg">Open case file <span aria-hidden="true">↗</span></a>
+                                <a href="https://play.google.com/store/apps/details?id=com.dds.boxblastshooter" class="text-link" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
+            </article>
+
+            <article class="tool-callout mb-5">
+                <div>
+                    <span class="section-kicker">A DIFFERENT KIND OF BUILD</span>
+                    <h3>Tools for seeing what the game is doing.</h3>
+                    <p>Ultimate Profiler is a runtime Unity tool for inspecting FPS, frame time, memory, and performance data across render pipelines.</p>
+                </div>
+                <a href="projects/ultimate-profiler.html" class="text-link">Explore Ultimate Profiler <span aria-hidden="true">↗</span></a>
             </article>
 
             <!-- Featured Game Case Studies (Priority 2-5) -->
@@ -649,7 +688,7 @@
     </section>
 
     <!-- Project Modal (for quick gallery preview) -->
-    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal fade" id="projectModal" tabindex="-1" role="dialog" aria-labelledby="projectModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content text-light">
                 <div class="modal-header align-items-center">
@@ -695,7 +734,7 @@
     </footer>
 
     <!-- Back to Top Button -->
-    <a href="#home" id="back-to-top" class="btn btn-primary btn-lg back-to-top" role="button" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></a>
+    <a href="#home" id="back-to-top" class="btn btn-primary btn-lg back-to-top" role="button" aria-label="Scroll to top"><span aria-hidden="true">↑</span></a>
 
     <!-- Bootstrap JS from CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
