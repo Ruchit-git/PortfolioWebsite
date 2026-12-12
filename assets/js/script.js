@@ -5,6 +5,187 @@ document.addEventListener('DOMContentLoaded', function() {
         yearEl.textContent = String(new Date().getFullYear());
     }
 
+    // Interactive, click-to-run trajectory sketch; it has no continuous render loop.
+    const trajectoryCanvas = document.getElementById('trajectoryCanvas');
+    const launchAngle = document.getElementById('launchAngle');
+    const launchAngleOutput = document.getElementById('launchAngleOutput');
+    const launchButton = document.getElementById('launchButton');
+    const trajectoryStatus = document.getElementById('trajectoryStatus');
+
+    if (trajectoryCanvas && launchAngle && launchAngleOutput && launchButton && trajectoryStatus) {
+        const context = trajectoryCanvas.getContext('2d');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        let animationFrame = 0;
+        let isAnimating = false;
+        if (!context) return;
+
+        const drawScene = (angle, projectile = null) => {
+            const bounds = trajectoryCanvas.getBoundingClientRect();
+            if (!bounds.width || !bounds.height) return null;
+
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            const pixelWidth = Math.round(bounds.width * pixelRatio);
+            const pixelHeight = Math.round(bounds.height * pixelRatio);
+            if (trajectoryCanvas.width !== pixelWidth || trajectoryCanvas.height !== pixelHeight) {
+                trajectoryCanvas.width = pixelWidth;
+                trajectoryCanvas.height = pixelHeight;
+            }
+            context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+            const width = bounds.width;
+            const height = bounds.height;
+            const scale = height / 300;
+            const start = { x: width * 0.1, y: height * 0.84 };
+            const target = { x: width * 0.72, y: 0 };
+            const speed = 640 * scale;
+            const gravity = 1000 * scale;
+            const radians = angle * Math.PI / 180;
+            const horizontalDistance = target.x - start.x;
+            const flightTime = horizontalDistance / (speed * Math.cos(radians));
+            const pointAt = time => ({
+                x: start.x + speed * Math.cos(radians) * time,
+                y: start.y - speed * Math.sin(radians) * time + 0.5 * gravity * time * time
+            });
+            const referenceTime = horizontalDistance / (speed * Math.cos(Math.PI / 4));
+            target.y = start.y - speed * Math.sin(Math.PI / 4) * referenceTime
+                + 0.5 * gravity * referenceTime * referenceTime;
+            const targetRadius = height * 0.045;
+            const groundY = height * 0.96;
+
+            context.clearRect(0, 0, width, height);
+            context.fillStyle = '#eae5d8';
+            context.fillRect(0, 0, width, height);
+            context.strokeStyle = 'rgba(32, 61, 56, 0.075)';
+            context.lineWidth = 1;
+            for (let x = 20; x < width; x += 24) {
+                context.beginPath();
+                context.moveTo(x, 0);
+                context.lineTo(x, groundY);
+                context.stroke();
+            }
+            for (let y = 16; y < groundY; y += 24) {
+                context.beginPath();
+                context.moveTo(0, y);
+                context.lineTo(width, y);
+                context.stroke();
+            }
+
+            context.strokeStyle = '#435651';
+            context.lineWidth = 2;
+            context.beginPath();
+            context.moveTo(0, groundY);
+            context.lineTo(width, groundY);
+            context.stroke();
+
+            context.setLineDash([4, 5]);
+            context.strokeStyle = 'rgba(189, 77, 53, 0.72)';
+            context.lineWidth = 2;
+            context.beginPath();
+            for (let step = 0; step <= 40; step++) {
+                const point = pointAt(flightTime * step / 40);
+                if (step === 0) context.moveTo(point.x, point.y);
+                else context.lineTo(point.x, point.y);
+            }
+            context.stroke();
+            context.setLineDash([]);
+
+            context.fillStyle = 'rgba(189, 77, 53, 0.14)';
+            context.beginPath();
+            context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
+            context.fill();
+            context.strokeStyle = '#bd4d35';
+            context.lineWidth = 2;
+            context.beginPath();
+            context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
+            context.stroke();
+            context.fillStyle = '#bd4d35';
+            context.font = '600 9px monospace';
+            context.fillText('TARGET', target.x - 18, target.y - targetRadius - 8);
+
+            context.fillStyle = '#203d38';
+            context.beginPath();
+            context.arc(start.x, start.y, 7 * scale, 0, Math.PI * 2);
+            context.fill();
+            if (projectile) {
+                const current = pointAt(flightTime * projectile.progress);
+                context.fillStyle = '#bd4d35';
+                context.beginPath();
+                context.arc(current.x, current.y, 6 * scale, 0, Math.PI * 2);
+                context.fill();
+            }
+
+            return {
+                targetRadius,
+                landingPoint: pointAt(flightTime),
+                target
+            };
+        };
+
+        const renderTrajectory = () => {
+            const angle = Number(launchAngle.value);
+            launchAngleOutput.value = `${angle}°`;
+            launchAngleOutput.textContent = `${angle}°`;
+            drawScene(angle);
+        };
+
+        launchAngle.addEventListener('input', renderTrajectory);
+        launchButton.addEventListener('click', () => {
+            if (isAnimating) return;
+            const angle = Number(launchAngle.value);
+            const scene = drawScene(angle);
+            if (!scene) return;
+
+            const hit = Math.abs(scene.landingPoint.y - scene.target.y) <= scene.targetRadius;
+            const finishShot = () => {
+                isAnimating = false;
+                launchButton.disabled = false;
+                launchButton.innerHTML = 'Launch <span aria-hidden="true">↗</span>';
+                trajectoryStatus.textContent = hit
+                    ? 'Bullseye. Right on the mark.'
+                    : 'Missed the ring—try adjusting the launch angle.';
+                drawScene(angle);
+            };
+
+            if (reducedMotion.matches) {
+                finishShot();
+                return;
+            }
+
+            isAnimating = true;
+            launchButton.disabled = true;
+            launchButton.textContent = 'In flight…';
+            trajectoryStatus.textContent = 'Projectile launched.';
+            const startedAt = performance.now();
+            const animate = now => {
+                const progress = Math.min((now - startedAt) / 700, 1);
+                drawScene(angle, { progress });
+                if (progress < 1) {
+                    animationFrame = requestAnimationFrame(animate);
+                } else {
+                    animationFrame = 0;
+                    finishShot();
+                }
+            };
+            animationFrame = requestAnimationFrame(animate);
+        });
+
+        if ('ResizeObserver' in window) {
+            const resizeObserver = new ResizeObserver(() => {
+                if (!isAnimating) renderTrajectory();
+            });
+            resizeObserver.observe(trajectoryCanvas);
+        } else {
+            window.addEventListener('resize', () => {
+                if (!isAnimating) renderTrajectory();
+            }, { passive: true });
+        }
+
+        renderTrajectory();
+        window.addEventListener('pagehide', () => {
+            if (animationFrame) cancelAnimationFrame(animationFrame);
+        }, { once: true });
+    }
+
     // Mobile navbar: close on link click or Escape key
     const navbarCollapseEl = document.getElementById('navbarNav');
     if (navbarCollapseEl && typeof bootstrap !== 'undefined') {
