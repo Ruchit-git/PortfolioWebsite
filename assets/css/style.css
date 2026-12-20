@@ -1636,8 +1636,11 @@ footer {
             outline-color: var(--accent);
         }
 
+        .back-to-top:not(.visible) {
+            display: none !important;
+        }
+
         .back-to-top {
-            display: none;
             color: #08120f;
             background: var(--accent);
         }
@@ -1749,7 +1752,7 @@ footer {
 
 @media (max-width: 767.98px) {
     .world-stage-seal {
-        display: none;
+        display: none !important;
     }
 }
 
