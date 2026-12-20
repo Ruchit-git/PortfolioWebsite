@@ -1044,5 +1044,22 @@ document.addEventListener('DOMContentLoaded', function() {
             applyProjectFilters();
         });
     }
+
+    // MengTo/Skills-inspired 3D perspective tilt on .world-card (hover devices only)
+    if (!prefersReducedMotion && matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.world-card').forEach(card => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.setProperty('--tilt-x', `${(-ny * 6).toFixed(2)}deg`);
+                card.style.setProperty('--tilt-y', `${(nx * 6).toFixed(2)}deg`);
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--tilt-x', '0deg');
+                card.style.setProperty('--tilt-y', '0deg');
+            });
+        });
+    }
 });
 

@@ -1,16 +1,21 @@
 # Project Overview
 
-This is a single-page portfolio website for Ruchit Koshiya, a Unity Developer. It is a static website built with HTML, CSS, and JavaScript. It uses Bootstrap for styling and the ScrollReveal library for animations.
+This is a static portfolio website for Ruchit Koshiya, a Unity Game Developer. It uses HTML, CSS, vanilla JavaScript, and Bootstrap 5 (with a `no-bootstrap` fallback), plus dedicated case-study pages under `projects/`.
 
 # Building and Running
 
-This is a static website, so there is no build process. To run the website, simply open the `index.html` file in a web browser.
+This is a static website with no build step. Serve it locally with `python -m http.server` (or any static server) so relative paths and case-study routes resolve accurately.
 
 # Development Conventions
 
-There are no explicit development conventions, but the code is well-formatted and easy to read. The website is divided into sections, and each section has its own corresponding HTML, CSS, and JavaScript code. The project structure is as follows:
+*   `index.html`: Main portfolio page.
+*   `projects/*.html`: Dedicated case-study pages (keep synced with `sitemap.xml` and `assets/js/script.js`).
+*   `assets/css/style.css`: Main stylesheet.
+*   `assets/js/script.js`: Project data, modal gallery, filters, and interactive physics lab.
+*   `assets/images/`: Project icons, screenshots, and cover artwork.
 
-*   `index.html`: The main HTML file.
-*   `assets/css/style.css`: The main stylesheet.
-*   `assets/js/script.js`: The main JavaScript file.
-*   `assets/images/`: Contains all the images used in the website.
+# Verified Portfolio Invariants
+
+*   **Sticky Navbar**: Keep `body { overflow-x: clip; }` — never `overflow-x: hidden`, which turns `body` into a scroll container and breaks `sticky-top`.
+*   **Scroll Reveals**: Never hide `[data-reveal]` elements with `opacity: 0`; anchor jumps (`#projects`, `#expertise`) must render content immediately.
+*   **Git Push**: Do not run `git push` in non-interactive shells that may hang on credential prompts; commit locally and let the user push.
