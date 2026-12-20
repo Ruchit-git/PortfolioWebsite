@@ -1637,8 +1637,13 @@ footer {
         }
 
         .back-to-top {
+            display: none;
             color: #08120f;
             background: var(--accent);
+        }
+
+        .back-to-top.visible {
+            display: grid;
         }
 
         @media (max-width: 991.98px) {
