@@ -1730,6 +1730,12 @@ section.bg-darker {
     border-bottom-color: var(--rule);
 }
 
+.project-card .card-img-top[src$=".svg"] {
+    object-fit: contain;
+    background: #070d18;
+    padding: 0.35rem;
+}
+
 .project-tag {
     color: #c9c4ff;
     background: rgba(156, 125, 255, 0.1);
