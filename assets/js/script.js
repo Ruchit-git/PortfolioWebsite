@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const hasBootstrap = typeof bootstrap !== 'undefined';
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let spawnCanvasBurst = null;
     document.documentElement.classList.toggle('no-bootstrap', !hasBootstrap);
 
     // Reading progress indicator
@@ -200,6 +201,8 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         const trajectoryCard = trajectoryCanvas.closest('.trajectory-card');
+        const labScoreBadge = document.getElementById('labScoreBadge');
+        let hitCount = 0;
         trajectoryCanvas.style.cursor = 'pointer';
         trajectoryCanvas.addEventListener('click', () => launchButton.click());
 
@@ -218,11 +221,21 @@ document.addEventListener('DOMContentLoaded', function() {
                 trajectoryStatus.textContent = hit
                     ? 'Bullseye. Direct hit on target.'
                     : 'Missed the ring—adjust launch angle and fire again.';
-                if (hit && trajectoryCard) {
-                    trajectoryCard.classList.remove('is-hit');
-                    void trajectoryCard.offsetWidth;
-                    trajectoryCard.classList.add('is-hit');
-                    window.setTimeout(() => trajectoryCard.classList.remove('is-hit'), 800);
+                if (hit) {
+                    hitCount += 1;
+                    if (labScoreBadge) {
+                        labScoreBadge.textContent = `HITS: ${String(hitCount).padStart(2, '0')}`;
+                    }
+                    if (typeof spawnCanvasBurst === 'function' && trajectoryCard) {
+                        const cr = trajectoryCanvas.getBoundingClientRect();
+                        spawnCanvasBurst(cr.left + cr.width * 0.78, cr.top + cr.height * 0.62, 16);
+                    }
+                    if (trajectoryCard) {
+                        trajectoryCard.classList.remove('is-hit');
+                        void trajectoryCard.offsetWidth;
+                        trajectoryCard.classList.add('is-hit');
+                        window.setTimeout(() => trajectoryCard.classList.remove('is-hit'), 800);
+                    }
                 }
                 drawScene(angle);
             };
@@ -1143,5 +1156,170 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('scroll', queueSpy, { passive: true });
         window.addEventListener('resize', queueSpy, { passive: true });
     }
+
+    // Full-viewport interactive game-engine particle field (pauses off-tab / reduced motion)
+    function initBackgroundGameCanvas() {
+        const bgCanvas = document.getElementById('bgGameCanvas');
+        if (!bgCanvas || prefersReducedMotion) return;
+        let ctx;
+        try {
+            ctx = bgCanvas.getContext('2d');
+        } catch (err) {
+            return;
+        }
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        const palette = ['52, 211, 153', '34, 211, 238', '251, 191, 36'];
+        const nodes = [];
+        const bursts = [];
+        const pointer = { x: -9999, y: -9999, active: false };
+        let rafId = 0;
+
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            bgCanvas.width = Math.round(width * dpr);
+            bgCanvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const targetCount = width < 768 ? 24 : 44;
+            while (nodes.length < targetCount) {
+                nodes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.42,
+                    vy: (Math.random() - 0.5) * 0.42,
+                    r: 1.3 + Math.random() * 1.9,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 0.35 + Math.random() * 0.4
+                });
+            }
+            if (nodes.length > targetCount) nodes.length = targetCount;
+        };
+
+        spawnCanvasBurst = (cx, cy, count = 10) => {
+            for (let i = 0; i < count; i++) {
+                const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const spd = 1.4 + Math.random() * 3.1;
+                bursts.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    life: 1,
+                    r: 1.8 + Math.random() * 2,
+                    color: palette[i % palette.length]
+                });
+            }
+            if (bursts.length > 90) bursts.splice(0, bursts.length - 90);
+        };
+
+        const tick = () => {
+            rafId = 0;
+            if (document.hidden) return;
+            ctx.clearRect(0, 0, width, height);
+
+            const scrollShift = (window.scrollY * 0.08) % 64;
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.032)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < width; gx += 64) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, height);
+                ctx.stroke();
+            }
+            for (let gy = -scrollShift; gy < height; gy += 64) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(width, gy);
+                ctx.stroke();
+            }
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                if (pointer.active) {
+                    const dx = pointer.x - n.x;
+                    const dy = pointer.y - n.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > 8 && dist < 170) {
+                        n.x += dx * 0.004;
+                        n.y += dy * 0.004;
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 170) * 0.22})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.stroke();
+                    }
+                }
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < -10) n.x = width + 10;
+                if (n.x > width + 10) n.x = -10;
+                if (n.y < -10) n.y = height + 10;
+                if (n.y > height + 10) n.y = -10;
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const m = nodes[j];
+                    const d = Math.hypot(n.x - m.x, n.y - m.y);
+                    if (d < 130) {
+                        ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - d / 130) * 0.14})`;
+                        ctx.lineWidth = 0.85;
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.fillStyle = `rgba(${n.color}, ${n.alpha})`;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            for (let k = bursts.length - 1; k >= 0; k--) {
+                const b = bursts[k];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.06;
+                b.life -= 0.028;
+                if (b.life <= 0) {
+                    bursts.splice(k, 1);
+                    continue;
+                }
+                ctx.fillStyle = `rgba(${b.color}, ${b.life})`;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            rafId = window.requestAnimationFrame(tick);
+        };
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => {
+            pointer.active = false;
+        }, { passive: true });
+        window.addEventListener('pointerdown', (e) => {
+            spawnCanvasBurst(e.clientX, e.clientY, 10);
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !rafId) {
+                rafId = window.requestAnimationFrame(tick);
+            }
+        });
+        rafId = window.requestAnimationFrame(tick);
+    }
+    initBackgroundGameCanvas();
 });
 

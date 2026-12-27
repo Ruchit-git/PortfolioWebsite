@@ -1253,16 +1253,32 @@ body.bg-dark {
     background: transparent;
 }
 
+.bg-game-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.82;
+}
+
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
 .hero-section,
 section.hero-section.py-5 {
     isolation: isolate;
     min-height: min(840px, calc(100svh - 72px));
     background:
-        radial-gradient(ellipse at 74% 44%, rgba(16, 185, 129, 0.18), transparent 28rem),
-        radial-gradient(ellipse at 93% 83%, rgba(34, 211, 238, 0.12), transparent 24rem),
+        radial-gradient(ellipse at 74% 44%, rgba(16, 185, 129, 0.16), transparent 28rem),
+        radial-gradient(ellipse at 93% 83%, rgba(34, 211, 238, 0.11), transparent 24rem),
         linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
-        linear-gradient(120deg, #070a0f 4%, #0a1019 58%, #0c141f 100%);
+        rgba(7, 10, 15, 0.56);
     background-size: auto, auto, 48px 48px, 48px 48px, auto;
 }
 
@@ -1521,9 +1537,9 @@ section h2.display-5,
 
 section.bg-darker {
     background:
-        radial-gradient(ellipse at 88% 40%, rgba(56, 49, 112, 0.12), transparent 32rem),
-        var(--paper-light) !important;
-    border-block-color: rgba(170, 174, 231, 0.14);
+        radial-gradient(ellipse at 88% 40%, rgba(16, 185, 129, 0.09), transparent 32rem),
+        rgba(13, 19, 31, 0.72) !important;
+    border-block-color: rgba(52, 211, 153, 0.15);
 }
 
 .card.bg-secondary,
@@ -2298,6 +2314,9 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .bg-game-canvas {
+        display: none !important;
+    }
     .eyebrow-mark,
     .hero-section::after,
     .world-stage::before,
@@ -2432,7 +2451,7 @@ textarea:focus-visible {
         radial-gradient(ellipse at 90% 10%, rgba(34, 211, 238, 0.1), transparent 28rem),
         linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px),
-        #080d16;
+        rgba(8, 13, 22, 0.62);
     background-size: auto, auto, 40px 40px, 40px 40px, auto;
     border-block: 1px solid rgba(52, 211, 153, 0.18);
 }

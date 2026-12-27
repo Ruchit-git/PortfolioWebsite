@@ -26,6 +26,12 @@ body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
     background-color: var(--bg-main);
+    background-image:
+        radial-gradient(ellipse at 82% 8%, rgba(16, 185, 129, 0.1), transparent 36rem),
+        radial-gradient(ellipse at 12% 72%, rgba(34, 211, 238, 0.07), transparent 34rem),
+        linear-gradient(rgba(52, 211, 153, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52, 211, 153, 0.028) 1px, transparent 1px);
+    background-size: auto, auto, 48px 48px, 48px 48px;
     color: var(--text-main);
     overflow-x: clip;
 }
