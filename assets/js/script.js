@@ -930,7 +930,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Purposeful section reveals; content stays visible when motion is disabled or unsupported.
     if (!reduceMotion && 'IntersectionObserver' in window) {
         const revealTargets = document.querySelectorAll(
-            '.skill-card, .project-card, .featured-project, .timeline-item, #about .card, #info .card, #contact .card'
+            '.skill-card, .project-card, .featured-project, .timeline-item, .build-note, .about-note, .about-mini-card, .contact-note, #about .card, #info .card, #contact .card'
         );
         revealTargets.forEach((el, index) => {
             el.setAttribute('data-reveal', '');
@@ -971,7 +971,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cursor spotlight tracking for surface cards (pointer/hover devices only)
     if (matchMedia('(hover: hover)').matches) {
-        document.querySelectorAll('.service-card, .skill-card, .project-card, .card.bg-secondary').forEach(card => {
+        document.querySelectorAll('.service-card, .skill-card, .project-card, .featured-project, .timeline-item, .build-note, .about-mini-card, .contact-note, .card.bg-secondary').forEach(card => {
             card.addEventListener('pointermove', (e) => {
                 const rect = card.getBoundingClientRect();
                 card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);

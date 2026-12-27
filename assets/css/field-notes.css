@@ -1472,8 +1472,6 @@ section.bg-darker {
 .contact-note,
 .timeline-item,
 .about-mini-card,
-.build-notes,
-.build-note,
 .list-group-item.bg-secondary {
     color: var(--ink) !important;
     background-color: rgba(17, 23, 42, 0.9) !important;
@@ -1492,9 +1490,19 @@ section.bg-darker {
 
 .card.bg-secondary:hover,
 .skill-card:hover,
-.service-card:hover {
+.service-card:hover,
+.about-mini-card:hover,
+.timeline-item:hover {
     border-color: rgba(156, 125, 255, 0.48) !important;
     box-shadow: 0 18px 42px rgba(50, 37, 102, 0.2) !important;
+    transform: translateY(-2px);
+}
+
+.about-mini-card,
+.timeline-item,
+.skill-card,
+.project-card {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
 }
 
 .about-note {
@@ -1574,9 +1582,52 @@ section.bg-darker {
     color: var(--ink-soft) !important;
 }
 
-.build-notes,
+.build-notes {
+    border: 1px solid rgba(130, 233, 238, 0.2) !important;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgba(20, 27, 50, 0.92), rgba(12, 17, 34, 0.94));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+}
+
 .build-note {
-    border-color: var(--rule) !important;
+    padding: 1.65rem 1.85rem;
+    border-bottom: 1px solid var(--rule) !important;
+    background-color: transparent !important;
+    transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.build-note:last-child {
+    border-bottom: 0 !important;
+}
+
+.build-note:hover {
+    background-color: rgba(121, 186, 255, 0.06) !important;
+}
+
+.build-note .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color 200ms ease, transform 200ms ease;
+}
+
+.build-note:hover .text-link {
+    color: var(--arcane-blue);
+    transform: translateX(3px);
+}
+
+@media (max-width: 767.98px) {
+    .build-note {
+        padding: 1.25rem 1.15rem;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+
+    .build-note .text-link {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 0.5rem;
+    }
 }
 
 .build-note-index,
