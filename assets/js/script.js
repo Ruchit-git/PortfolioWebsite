@@ -27,14 +27,15 @@ document.addEventListener('DOMContentLoaded', function() {
         yearEl.textContent = String(new Date().getFullYear());
     }
 
-    // Interactive, click-to-run trajectory sketch; it has no continuous render loop.
-    const trajectoryCanvas = document.getElementById('trajectoryCanvas');
-    const launchAngle = document.getElementById('launchAngle');
-    const launchAngleOutput = document.getElementById('launchAngleOutput');
-    const launchButton = document.getElementById('launchButton');
-    const trajectoryStatus = document.getElementById('trajectoryStatus');
+    // Interactive, click-to-run trajectory sketch; isolated so Canvas unavailability never blocks other initializers.
+    function initTrajectoryLab() {
+        const trajectoryCanvas = document.getElementById('trajectoryCanvas');
+        const launchAngle = document.getElementById('launchAngle');
+        const launchAngleOutput = document.getElementById('launchAngleOutput');
+        const launchButton = document.getElementById('launchButton');
+        const trajectoryStatus = document.getElementById('trajectoryStatus');
 
-    if (trajectoryCanvas && launchAngle && launchAngleOutput && launchButton && trajectoryStatus) {
+        if (!trajectoryCanvas || !launchAngle || !launchAngleOutput || !launchButton || !trajectoryStatus) return;
         const context = trajectoryCanvas.getContext('2d');
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         let animationFrame = 0;
@@ -255,6 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (animationFrame) cancelAnimationFrame(animationFrame);
         }, { once: true });
     }
+    initTrajectoryLab();
 
     // Mobile navbar: close on link click or Escape key
     const navbarCollapseEl = document.getElementById('navbarNav');
