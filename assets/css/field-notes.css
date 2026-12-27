@@ -442,7 +442,7 @@ section.bg-darker {
 
 .section-header {
     max-width: 760px;
-    margin: 0 auto clamp(2.5rem, 5vw, 4rem) !important;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem) !important;
     text-align: left !important;
 }
 
@@ -535,7 +535,7 @@ section h2.display-5 {
 }
 
 .about-copy {
-    padding: clamp(0rem, 2vw, 1.5rem);
+    padding: 0 clamp(0rem, 2vw, 1.5rem);
 }
 
 .about-copy .lead {
@@ -645,7 +645,7 @@ section h2.display-5 {
 
 .featured-artwork {
     display: grid;
-    min-height: 480px;
+    min-height: 360px;
     place-items: center;
     overflow: hidden;
     background: #142a29;
