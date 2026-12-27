@@ -1618,10 +1618,17 @@ section.bg-darker {
 }
 
 .build-note {
+    position: relative;
     padding: 1.65rem 1.85rem;
     border-bottom: 1px solid var(--rule) !important;
     background-color: transparent !important;
     transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.build-note:hover,
+.about-mini-card:hover,
+.contact-note:hover {
+    background-image: radial-gradient(340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(52, 211, 153, 0.1), transparent 64%);
 }
 
 .build-note:last-child {

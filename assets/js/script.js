@@ -928,7 +928,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Purposeful section reveals; content stays visible when motion is disabled or unsupported.
-    if (!reduceMotion && 'IntersectionObserver' in window) {
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         const revealTargets = document.querySelectorAll(
             '.skill-card, .project-card, .featured-project, .timeline-item, .build-note, .about-note, .about-mini-card, .contact-note, #about .card, #info .card, #contact .card'
         );
@@ -1032,6 +1032,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (searchInput) {
         searchInput.addEventListener('input', applyProjectFilters);
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchInput.value) {
+                searchInput.value = '';
+                applyProjectFilters();
+            }
+        });
     }
 
     if (resetFiltersBtn) {
@@ -1062,6 +1068,56 @@ document.addEventListener('DOMContentLoaded', function() {
                 card.style.setProperty('--tilt-y', '0deg');
             });
         });
+    }
+
+    // Active-section navbar scrollspy
+    const navLinks = Array.from(document.querySelectorAll('#navbarNav .nav-link[href^="#"]'));
+    if (navLinks.length > 0) {
+        const sectionMap = [
+            { id: 'home', href: '#home' },
+            { id: 'physics-lab', href: '#home' },
+            { id: 'projects', href: '#projects' },
+            { id: 'about', href: '#about' },
+            { id: 'expertise', href: '#expertise' },
+            { id: 'practice', href: '#expertise' },
+            { id: 'experience', href: '#experience' },
+            { id: 'education', href: '#experience' },
+            { id: 'info', href: '#experience' },
+            { id: 'contact', href: '#contact' },
+        ];
+        let spyFrame = null;
+        const updateActiveNav = () => {
+            spyFrame = null;
+            const navH = document.querySelector('nav.navbar')?.getBoundingClientRect().height || 72;
+            const marker = window.scrollY + navH + 80;
+            let activeHref = '#home';
+            for (const entry of sectionMap) {
+                const sec = document.getElementById(entry.id);
+                if (sec && sec.offsetTop <= marker) {
+                    activeHref = entry.href;
+                }
+            }
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                activeHref = '#contact';
+            }
+            navLinks.forEach(link => {
+                const isMatch = link.getAttribute('href') === activeHref;
+                link.classList.toggle('active', isMatch);
+                if (isMatch) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        };
+        const queueSpy = () => {
+            if (!spyFrame) {
+                spyFrame = window.requestAnimationFrame(updateActiveNav);
+            }
+        };
+        updateActiveNav();
+        window.addEventListener('scroll', queueSpy, { passive: true });
+        window.addEventListener('resize', queueSpy, { passive: true });
     }
 });
 
