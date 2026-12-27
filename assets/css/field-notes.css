@@ -214,14 +214,14 @@ section.hero-section.py-5 {
 }
 
 .hero-section h1 {
-    max-width: 9ch;
-    margin: 0 0 1.35rem;
+    max-width: 13ch;
+    margin: 0 0 1.25rem;
     color: var(--ink);
     font-family: var(--serif);
-    font-size: clamp(4rem, 8.5vw, 7.6rem);
+    font-size: clamp(2.85rem, 6.2vw, 5.8rem);
     font-weight: 400;
-    line-height: 0.87;
-    letter-spacing: -0.075em;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
     background: none;
     -webkit-text-fill-color: currentColor;
 }
@@ -1039,16 +1039,22 @@ textarea:focus-visible {
 @media (max-width: 991.98px) {
     section.hero-section.py-5 {
         min-height: auto;
-        padding-block: 4rem 1.25rem !important;
+        padding-block: 3rem 1.75rem !important;
     }
 
     .hero-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(290px, 0.9fr);
-        gap: 2rem;
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .hero-copy {
+        max-width: 660px;
     }
 
     .hero-section h1 {
-        font-size: clamp(3.6rem, 8vw, 5.8rem);
+        font-size: clamp(2.8rem, 7.5vw, 4.7rem) !important;
+        line-height: 0.95 !important;
+        letter-spacing: -0.04em !important;
     }
 
     .featured-artwork,
@@ -1077,8 +1083,8 @@ textarea:focus-visible {
     }
 
     .hero-section h1 {
-        max-width: 10ch;
-        font-size: clamp(4rem, 13vw, 6rem);
+        max-width: 12ch;
+        font-size: clamp(2.6rem, 10.5vw, 4.2rem) !important;
     }
 
     .trajectory-card {
@@ -1106,12 +1112,13 @@ textarea:focus-visible {
 }
 
 @media (max-width: 575.98px) {
-    .hero-section {
-        padding-top: 3.5rem !important;
+    section.hero-section.py-5 {
+        padding-block: 2.25rem 1.5rem !important;
     }
 
     .hero-section h1 {
-        font-size: clamp(3.55rem, 16vw, 5.2rem);
+        font-size: clamp(2.4rem, 11vw, 3.6rem) !important;
+        line-height: 0.98 !important;
     }
 
     .hero-intro {
@@ -1372,10 +1379,11 @@ section.hero-section.py-5 {
 }
 
 .hero-section h1 {
-    max-width: 12ch;
+    max-width: 13ch;
     color: var(--ink);
-    font-size: clamp(3.6rem, 7.5vw, 7rem);
-    letter-spacing: -0.07em;
+    font-size: clamp(2.85rem, 6.2vw, 5.8rem);
+    letter-spacing: -0.045em;
+    line-height: 0.94;
     text-shadow: 0 8px 40px rgba(16, 185, 129, 0.16);
 }
 
@@ -2561,7 +2569,9 @@ textarea:focus-visible {
 
 @media (max-width: 991.98px) {
     .world-stage {
-        min-height: 510px;
+        width: min(100%, 540px);
+        min-height: 460px;
+        margin-inline: auto;
     }
 
     .lab-layout {
@@ -2571,8 +2581,8 @@ textarea:focus-visible {
 
 @media (max-width: 767.98px) {
     .world-stage {
-        width: min(100%, 560px);
-        min-height: 590px;
+        width: min(100%, 520px);
+        min-height: 440px;
         margin-inline: auto;
     }
 
@@ -2603,7 +2613,7 @@ textarea:focus-visible {
 
 @media (max-width: 575.98px) {
     .world-stage {
-        min-height: 490px;
+        min-height: 380px;
     }
 
     .world-stage::before {
