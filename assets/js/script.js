@@ -199,6 +199,10 @@ document.addEventListener('DOMContentLoaded', function() {
             drawScene(angle);
         };
 
+        const trajectoryCard = trajectoryCanvas.closest('.trajectory-card');
+        trajectoryCanvas.style.cursor = 'pointer';
+        trajectoryCanvas.addEventListener('click', () => launchButton.click());
+
         launchAngle.addEventListener('input', renderTrajectory);
         launchButton.addEventListener('click', () => {
             if (isAnimating) return;
@@ -210,10 +214,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const finishShot = () => {
                 isAnimating = false;
                 launchButton.disabled = false;
-                launchButton.innerHTML = 'Launch <span aria-hidden="true">↗</span>';
+                launchButton.innerHTML = 'Fire Shot <span aria-hidden="true">↗</span>';
                 trajectoryStatus.textContent = hit
-                    ? 'Bullseye. Right on the mark.'
-                    : 'Missed the ring—try adjusting the launch angle.';
+                    ? 'Bullseye. Direct hit on target.'
+                    : 'Missed the ring—adjust launch angle and fire again.';
+                if (hit && trajectoryCard) {
+                    trajectoryCard.classList.remove('is-hit');
+                    void trajectoryCard.offsetWidth;
+                    trajectoryCard.classList.add('is-hit');
+                    window.setTimeout(() => trajectoryCard.classList.remove('is-hit'), 800);
+                }
                 drawScene(angle);
             };
 

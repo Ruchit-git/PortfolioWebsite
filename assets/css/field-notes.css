@@ -1315,6 +1315,21 @@ section.hero-section.py-5 {
     border-radius: 50%;
     background: #34d399;
     box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2), 0 0 12px rgba(52, 211, 153, 0.85);
+    animation: hudPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hudPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22), 0 0 12px rgba(52, 211, 153, 0.85);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0), 0 0 20px rgba(34, 211, 238, 0.95);
+    }
+}
+
+.trajectory-card.is-hit {
+    border-color: #34d399 !important;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35), 0 24px 70px rgba(16, 185, 129, 0.28) !important;
 }
 
 .hero-section h1 {
@@ -1447,12 +1462,29 @@ section.hero-section.py-5 {
 }
 
 .btn-primary {
+    position: relative;
+    overflow: hidden;
     color: #04120d !important;
     background: linear-gradient(110deg, #10b981, #22d3ee) !important;
     border: 1px solid rgba(110, 231, 183, 0.75) !important;
     border-radius: 0.35rem;
     font-weight: 600;
     box-shadow: 0 0 24px rgba(16, 185, 129, 0.25) !important;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 200ms ease;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.42) 50%, transparent 75%);
+    transform: translateX(-130%);
+    transition: transform 550ms ease;
+    pointer-events: none;
+}
+
+.btn-primary:hover::after {
+    transform: translateX(130%);
 }
 
 .btn-primary:hover,
@@ -1460,7 +1492,8 @@ section.hero-section.py-5 {
     color: #04120d !important;
     background: linear-gradient(110deg, #34d399, #67e8f9) !important;
     border-color: #a7f3d0 !important;
-    box-shadow: 0 0 32px rgba(52, 211, 153, 0.4) !important;
+    box-shadow: 0 0 32px rgba(52, 211, 153, 0.42) !important;
+    transform: translateY(-2px);
 }
 
 .btn-outline-light {
@@ -1519,16 +1552,29 @@ section.bg-darker {
 .skill-card:hover,
 .service-card:hover,
 .about-mini-card:hover,
-.timeline-item:hover {
-    border-color: rgba(156, 125, 255, 0.48) !important;
-    box-shadow: 0 18px 42px rgba(50, 37, 102, 0.2) !important;
-    transform: translateY(-2px);
+.timeline-item:hover,
+.project-card:hover,
+.featured-project:hover {
+    border-color: rgba(52, 211, 153, 0.5) !important;
+    box-shadow: 0 20px 46px rgba(6, 78, 59, 0.26), 0 0 0 1px rgba(34, 211, 238, 0.14) !important;
+    transform: translateY(-4px);
+}
+
+.project-card .card-img-top,
+.featured-project .featured-media-img {
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .card-img-top,
+.featured-project:hover .featured-media-img {
+    transform: scale(1.04);
 }
 
 .about-mini-card,
 .timeline-item,
 .skill-card,
-.project-card {
+.project-card,
+.featured-project {
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
 }
 
