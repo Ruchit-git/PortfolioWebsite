@@ -1288,15 +1288,16 @@ section.hero-section.py-5 {
     right: -15rem;
     width: min(64vw, 58rem);
     aspect-ratio: 1;
-    border: 1px solid rgba(156, 125, 255, 0.13);
+    border: 1px solid rgba(52, 211, 153, 0.14);
     border-radius: 50%;
     box-shadow:
-        0 0 0 2.8rem rgba(156, 125, 255, 0.025),
-        0 0 0 5.6rem rgba(121, 186, 255, 0.025),
-        inset 0 0 6rem rgba(156, 125, 255, 0.055);
+        0 0 0 2.8rem rgba(16, 185, 129, 0.03),
+        0 0 0 5.6rem rgba(34, 211, 238, 0.025),
+        inset 0 0 6rem rgba(16, 185, 129, 0.055);
     content: "";
     pointer-events: none;
     z-index: -1;
+    animation: heroAuraBreathe 9s ease-in-out infinite;
 }
 
 .hero-section .container {
@@ -2046,32 +2047,34 @@ textarea:focus-visible {
     left: 9%;
     width: 82%;
     aspect-ratio: 1;
-    border: 1px solid rgba(151, 129, 255, 0.3);
+    border: 1px solid rgba(52, 211, 153, 0.3);
     border-radius: 50%;
     background:
-        radial-gradient(circle at center, rgba(125, 92, 207, 0.23), transparent 46%),
-        conic-gradient(from 25deg, transparent 0 42deg, rgba(130, 233, 238, 0.38) 43deg 44deg, transparent 45deg 180deg, rgba(255, 213, 138, 0.34) 181deg 182deg, transparent 183deg);
+        radial-gradient(circle at center, rgba(16, 185, 129, 0.18), transparent 46%),
+        conic-gradient(from 25deg, transparent 0 42deg, rgba(34, 211, 238, 0.42) 43deg 44deg, transparent 45deg 180deg, rgba(251, 191, 36, 0.36) 181deg 182deg, transparent 183deg);
     box-shadow:
-        0 0 0 1.3rem rgba(156, 125, 255, 0.035),
-        0 0 0 3rem rgba(121, 186, 255, 0.025),
-        0 0 80px rgba(112, 82, 198, 0.22),
-        inset 0 0 70px rgba(105, 78, 196, 0.15);
+        0 0 0 1.3rem rgba(16, 185, 129, 0.04),
+        0 0 0 3rem rgba(34, 211, 238, 0.03),
+        0 0 80px rgba(16, 185, 129, 0.2),
+        inset 0 0 70px rgba(34, 211, 238, 0.12);
     content: "";
     pointer-events: none;
     z-index: -1;
+    animation: orbitSpin 36s linear infinite;
 }
 
 .world-stage::after {
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(2px 2px at 14% 21%, rgba(255, 213, 138, 0.85) 98%, transparent),
-        radial-gradient(1.5px 1.5px at 82% 17%, rgba(130, 233, 238, 0.9) 98%, transparent),
-        radial-gradient(1px 1px at 67% 77%, rgba(225, 228, 255, 0.7) 98%, transparent),
-        radial-gradient(2px 2px at 22% 83%, rgba(156, 125, 255, 0.8) 98%, transparent);
+        radial-gradient(2px 2px at 14% 21%, rgba(251, 191, 36, 0.85) 98%, transparent),
+        radial-gradient(1.5px 1.5px at 82% 17%, rgba(52, 211, 153, 0.9) 98%, transparent),
+        radial-gradient(1px 1px at 67% 77%, rgba(225, 253, 245, 0.75) 98%, transparent),
+        radial-gradient(2px 2px at 22% 83%, rgba(34, 211, 238, 0.8) 98%, transparent);
     content: "";
     pointer-events: none;
     z-index: -1;
+    animation: starTwinkle 5s ease-in-out infinite;
 }
 
 .world-card {
@@ -2079,13 +2082,13 @@ textarea:focus-visible {
     display: block;
     overflow: hidden;
     color: #fff !important;
-    background: #10152a;
-    border: 1px solid rgba(203, 200, 255, 0.62);
+    background: #0a1019;
+    border: 1px solid rgba(52, 211, 153, 0.45);
     border-radius: 0.8rem;
     box-shadow:
         0 24px 60px rgba(0, 0, 0, 0.45),
-        0 0 0 0.35rem rgba(156, 125, 255, 0.08),
-        0 0 38px rgba(121, 186, 255, 0.18);
+        0 0 0 0.35rem rgba(16, 185, 129, 0.09),
+        0 0 38px rgba(34, 211, 238, 0.16);
     text-decoration: none !important;
     transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 280ms ease;
 }
@@ -2133,10 +2136,12 @@ textarea:focus-visible {
     width: 58%;
     height: 84%;
     transform: rotate(1.5deg);
+    animation: worldFloatMain 6.5s ease-in-out infinite;
 }
 
 .world-card--main:hover,
 .world-card--main:focus-visible {
+    animation-play-state: paused;
     transform: translateY(-8px) rotate(0) scale(1.025);
 }
 
@@ -2147,10 +2152,12 @@ textarea:focus-visible {
     width: 34%;
     height: 52%;
     transform: rotate(6deg);
+    animation: worldFloatRescue 7.5s ease-in-out -2.2s infinite;
 }
 
 .world-card--rescue:hover,
 .world-card--rescue:focus-visible {
+    animation-play-state: paused;
     transform: translateY(-8px) rotate(1deg) scale(1.025);
 }
 
@@ -2162,11 +2169,147 @@ textarea:focus-visible {
     height: auto;
     aspect-ratio: 1;
     transform: rotate(-7deg);
+    animation: worldFloatRope 8.2s ease-in-out -4s infinite;
 }
 
 .world-card--rope:hover,
 .world-card--rope:focus-visible {
+    animation-play-state: paused;
     transform: translateY(-8px) rotate(-1deg) scale(1.025);
+}
+
+@keyframes orbitSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.72;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes heroAuraBreathe {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.88;
+    }
+    50% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+}
+
+@keyframes worldFloatMain {
+    0%, 100% {
+        transform: translateY(0) rotate(1.5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+@keyframes worldFloatRescue {
+    0%, 100% {
+        transform: translateY(0) rotate(6deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5.2deg);
+    }
+}
+
+@keyframes worldFloatRope {
+    0%, 100% {
+        transform: translateY(0) rotate(-7deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(-5.8deg);
+    }
+}
+
+@keyframes sealFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 25px rgba(251, 191, 36, 0.35);
+    }
+    50% {
+        transform: translateY(-6px) scale(1.04);
+        box-shadow: 0 0 36px rgba(52, 211, 153, 0.55);
+    }
+}
+
+@keyframes glyphFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+@keyframes scanSweep {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(420%);
+    }
+}
+
+.world-stage-seal {
+    animation: sealFloat 5.4s ease-in-out infinite;
+}
+
+.skill-glyph {
+    animation: glyphFloat 5.8s ease-in-out infinite;
+}
+
+.skill-glyph--code {
+    animation-delay: -1.4s;
+}
+
+.skill-glyph--network {
+    animation-delay: -2.8s;
+}
+
+.skill-glyph--tools {
+    animation-delay: -4.1s;
+}
+
+.trajectory-canvas-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.trajectory-canvas-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 26%;
+    background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.08), transparent);
+    pointer-events: none;
+    animation: scanSweep 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eyebrow-mark,
+    .hero-section::after,
+    .world-stage::before,
+    .world-stage::after,
+    .world-card--main,
+    .world-card--rescue,
+    .world-card--rope,
+    .world-stage-seal,
+    .skill-glyph,
+    .trajectory-canvas-wrap::after {
+        animation: none !important;
+    }
 }
 
 .world-card-caption {

@@ -110,9 +110,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 context.stroke();
             }
 
-            context.strokeStyle = 'rgba(130, 233, 238, 0.68)';
+            context.strokeStyle = 'rgba(52, 211, 153, 0.72)';
             context.lineWidth = 1.5;
-            context.shadowColor = '#82e9ee';
+            context.shadowColor = '#34d399';
             context.shadowBlur = 10;
             context.beginPath();
             context.moveTo(0, groundY);
@@ -122,12 +122,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
             context.setLineDash([4, 5]);
             const trajectory = context.createLinearGradient(start.x, start.y, target.x, target.y);
-            trajectory.addColorStop(0, '#79baff');
-            trajectory.addColorStop(0.55, '#a899ff');
-            trajectory.addColorStop(1, '#ffd58a');
+            trajectory.addColorStop(0, '#34d399');
+            trajectory.addColorStop(0.55, '#22d3ee');
+            trajectory.addColorStop(1, '#fbbf24');
             context.strokeStyle = trajectory;
             context.lineWidth = 2.5;
-            context.shadowColor = '#9c7dff';
+            context.shadowColor = '#10b981';
             context.shadowBlur = 9;
             context.beginPath();
             for (let step = 0; step <= 40; step++) {
@@ -139,35 +139,35 @@ document.addEventListener('DOMContentLoaded', function() {
             context.shadowBlur = 0;
             context.setLineDash([]);
 
-            context.fillStyle = 'rgba(156, 125, 255, 0.12)';
+            context.fillStyle = 'rgba(16, 185, 129, 0.14)';
             context.beginPath();
             context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
             context.fill();
             [targetRadius, targetRadius * 1.55, targetRadius * 2.05].forEach((radius, index) => {
                 context.beginPath();
-                context.strokeStyle = index === 1 ? 'rgba(130, 233, 238, 0.55)' : '#a899ff';
+                context.strokeStyle = index === 1 ? 'rgba(34, 211, 238, 0.6)' : '#34d399';
                 context.lineWidth = index === 0 ? 2 : 1;
                 context.setLineDash(index === 2 ? [2, 4] : []);
-                context.shadowColor = index === 1 ? '#82e9ee' : '#9c7dff';
+                context.shadowColor = index === 1 ? '#22d3ee' : '#10b981';
                 context.shadowBlur = index === 0 ? 12 : 5;
                 context.arc(target.x, target.y, radius, 0, Math.PI * 2);
                 context.stroke();
             });
             context.setLineDash([]);
             context.shadowBlur = 0;
-            context.strokeStyle = 'rgba(255, 213, 138, 0.72)';
+            context.strokeStyle = 'rgba(251, 191, 36, 0.72)';
             context.beginPath();
             context.moveTo(target.x - targetRadius * 2.7, target.y);
             context.lineTo(target.x + targetRadius * 2.7, target.y);
             context.moveTo(target.x, target.y - targetRadius * 2.7);
             context.lineTo(target.x, target.y + targetRadius * 2.7);
             context.stroke();
-            context.fillStyle = '#ffd58a';
+            context.fillStyle = '#fbbf24';
             context.font = '600 9px monospace';
-            context.fillText('SIGIL', target.x - 14, target.y - targetRadius * 2.3);
+            context.fillText('TARGET', target.x - 18, target.y - targetRadius * 2.3);
 
-            context.fillStyle = '#79baff';
-            context.shadowColor = '#79baff';
+            context.fillStyle = '#22d3ee';
+            context.shadowColor = '#22d3ee';
             context.shadowBlur = 14;
             context.beginPath();
             context.arc(start.x, start.y, 7 * scale, 0, Math.PI * 2);
@@ -175,9 +175,9 @@ document.addEventListener('DOMContentLoaded', function() {
             if (projectile) {
                 const current = pointAt(flightTime * projectile.progress);
                 const orb = context.createRadialGradient(current.x - 2, current.y - 2, 1, current.x, current.y, 12 * scale);
-                orb.addColorStop(0, '#fff3c4');
-                orb.addColorStop(0.35, '#82e9ee');
-                orb.addColorStop(1, 'rgba(156, 125, 255, 0)');
+                orb.addColorStop(0, '#ecfdf5');
+                orb.addColorStop(0.35, '#34d399');
+                orb.addColorStop(1, 'rgba(16, 185, 129, 0)');
                 context.fillStyle = orb;
                 context.beginPath();
                 context.arc(current.x, current.y, 12 * scale, 0, Math.PI * 2);
