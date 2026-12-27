@@ -1640,6 +1640,10 @@ footer {
             display: none !important;
         }
 
+        .d-none {
+            display: none !important;
+        }
+
         .back-to-top {
             color: #08120f;
             background: var(--accent);
