@@ -596,9 +596,15 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         "buzz-bomb-jiggling": {
             title: "Buzz Bomb Jiggling",
-            description: "A 3D fishing game with connected systems for fish behavior, boat travel, and a fish-preparation mini-game. Client gameplay and systems work documented in the project archive. The public page keeps client identity and private repository details out of the portfolio.",
-            images: ["assets/images/buzz-bomb-jiggling-cover.svg"],
-            imageAlt: "Illustrated fishing scene representing client gameplay systems (illustration, not product screenshot)",
+            description: "A 3D fishing game with connected systems for fish behavior, boat travel, and a fish-preparation mini-game. Client gameplay and systems work documented in the project archive.",
+            images: [
+                "assets/images/buzz-bomb-jiggling/icon.webp",
+                "assets/images/buzz-bomb-jiggling/screenshot1.webp",
+                "assets/images/buzz-bomb-jiggling/screenshot2.webp",
+                "assets/images/buzz-bomb-jiggling/screenshot3.webp"
+            ],
+            playStoreLink: "https://play.google.com/store/apps/details?id=com.BuzzBomb.BuzzBombJigging",
+            imageAlt: "Buzz Bomb Jigging gameplay screenshot",
             tags: ["Client Work", "Unity", "C#", "3D", "Fishing Systems"]
         },
         "vus-aim-duel": {
@@ -617,10 +623,18 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         "snowball-demo": {
             title: "Snowball Demo",
-            description: "A small physics prototype exploring deformable snow terrain and ball interactions. Prototype work documented in the project archive. The available record is limited, so this page stays focused on the stated experiment.",
-            images: ["assets/images/snowball-demo-cover.svg"],
-            imageAlt: "Illustrated snow terrain and rolling ball for an archived physics prototype (illustration, not product screenshot)",
-            tags: ["Prototype", "Unity", "Physics"]
+            description: "3D snowball physics and battle prototype exploring deformable snow terrain and ball interactions.",
+            images: [
+                "assets/images/snowball-demo/icon.jpg",
+                "assets/images/snowball-demo/screenshot1.jpg",
+                "assets/images/snowball-demo/screenshot2.jpg",
+                "assets/images/snowball-demo/screenshot3.jpg",
+                "assets/images/snowball-demo/screenshot4.jpg"
+            ],
+            playStoreLink: "https://play.google.com/store/apps/details?id=com.daydreamsoft.snowball3d",
+            appStoreLink: "https://apps.apple.com/us/app/snowball-fight-battle-game-3d/id6763222645",
+            imageAlt: "Snowball Fight: Battle Game 3D screenshot",
+            tags: ["Prototype", "Unity", "Physics", "3D"]
         },
         "test-firebase": {
             title: "Test Firebase",
