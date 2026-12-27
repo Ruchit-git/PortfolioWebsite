@@ -647,13 +647,15 @@ footer {
 }
 
 .case-gallery-card--portrait {
-    aspect-ratio: 9 / 16;
-    max-height: 440px;
+    aspect-ratio: 16 / 10;
+    height: 100%;
+    max-height: 340px;
 }
 
 .case-gallery-card--tall {
-    aspect-ratio: 7 / 15;
-    max-height: 440px;
+    aspect-ratio: 16 / 10;
+    height: 100%;
+    max-height: 340px;
 }
 
 .case-gallery-card:hover img {
@@ -1180,6 +1182,14 @@ footer {
     max-height: 100%;
     object-fit: contain !important;
     border-radius: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    line-height: 1.25;
 }
 
 /* Magic UI / Uiverse-inspired Shimmer CTA & Featured Border Beam */
