@@ -38,12 +38,99 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (!trajectoryCanvas || !launchAngle || !launchAngleOutput || !launchButton || !trajectoryStatus) return;
         const context = trajectoryCanvas.getContext('2d');
-        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const reducedMotion = prefersReducedMotion;
+        const trajectoryCard = trajectoryCanvas.closest('.trajectory-card');
+        const labScoreBadge = document.getElementById('labScoreBadge');
+        const labVelReadout = document.getElementById('labVelReadout');
+        const labPeakReadout = document.getElementById('labPeakReadout');
+        const labRangeReadout = document.getElementById('labRangeReadout');
+        const labStreakReadout = document.getElementById('labStreakReadout');
+
         let animationFrame = 0;
+        let idleFrame = 0;
         let isAnimating = false;
+        let isVisible = false;
+        let hitCount = 0;
+        let streakCount = 0;
+        let targetAngleDeg = 45;
+        let targetRatioX = 0.72;
+        let isDraggingAim = false;
+        let dragStartY = 0;
+        let dragStartAngle = 45;
+        let dragMoved = false;
+        let pointerUpFiredAt = 0;
+        let hoverPos = null;
+        let trailPoints = [];
+        const shockwaves = [];
+
         if (!context) return;
 
-        const drawScene = (angle, projectile = null) => {
+        const clampAngle = value => Math.max(25, Math.min(65, Math.round(value)));
+
+        const pickNextTarget = () => {
+            const candidates = [30, 35, 39, 44, 49, 53].filter(deg => Math.abs(deg - targetAngleDeg) >= 6);
+            targetAngleDeg = candidates[(hitCount + streakCount) % candidates.length] || 35;
+            const ratios = [0.66, 0.70, 0.74, 0.68];
+            targetRatioX = ratios[hitCount % ratios.length] || 0.70;
+        };
+
+        const computeSceneMetrics = (angle, width, height) => {
+            const scale = height / 300;
+            const start = { x: width * 0.1, y: height * 0.84 };
+            const targetX = width * targetRatioX;
+            const speed = 680 * scale;
+            const gravity = 920 * scale;
+            const radians = angle * Math.PI / 180;
+            const horizontalDistance = targetX - start.x;
+            const cosTheta = Math.cos(radians);
+            const sinTheta = Math.sin(radians);
+            const flightTime = horizontalDistance / (speed * cosTheta);
+            const groundY = height * 0.94;
+            const pointAt = time => ({
+                x: start.x + speed * cosTheta * time,
+                y: start.y - speed * sinTheta * time + 0.5 * gravity * time * time
+            });
+
+            const refRad = targetAngleDeg * Math.PI / 180;
+            const refTime = horizontalDistance / (speed * Math.cos(refRad));
+            const rawTargetY = start.y - speed * Math.sin(refRad) * refTime + 0.5 * gravity * refTime * refTime;
+            const target = {
+                x: targetX,
+                y: Math.max(height * 0.2, Math.min(groundY - 18, rawTargetY))
+            };
+            const targetRadius = Math.max(13, height * 0.052);
+            const apexTime = Math.min(flightTime, Math.max(0, (speed * sinTheta) / gravity));
+            const apexPoint = pointAt(apexTime);
+            const peakHeightPx = Math.max(12, start.y - apexPoint.y);
+
+            return {
+                scale,
+                start,
+                target,
+                targetRadius,
+                groundY,
+                speed,
+                gravity,
+                radians,
+                flightTime,
+                pointAt,
+                apexPoint,
+                peakHeightM: Math.round((peakHeightPx / scale) * 0.5),
+                rangeM: Math.round((horizontalDistance / scale) * 0.85),
+                landingPoint: pointAt(flightTime)
+            };
+        };
+
+        const updateTelemetry = (angle, metrics) => {
+            launchAngleOutput.value = `${angle}°`;
+            launchAngleOutput.textContent = `${angle}°`;
+            if (labVelReadout) labVelReadout.textContent = '680 u/s';
+            if (labPeakReadout && metrics) labPeakReadout.textContent = `${metrics.peakHeightM} m`;
+            if (labRangeReadout && metrics) labRangeReadout.textContent = `${metrics.rangeM} m`;
+            if (labStreakReadout) labStreakReadout.textContent = String(streakCount).padStart(2, '0');
+        };
+
+        const drawScene = (angle, projectile = null, timestamp = performance.now()) => {
             const bounds = trajectoryCanvas.getBoundingClientRect();
             if (!bounds.width || !bounds.height) return null;
 
@@ -58,45 +145,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const width = bounds.width;
             const height = bounds.height;
-            const scale = height / 300;
-            const start = { x: width * 0.1, y: height * 0.84 };
-            const target = { x: width * 0.72, y: 0 };
-            const speed = 640 * scale;
-            const gravity = 1000 * scale;
-            const radians = angle * Math.PI / 180;
-            const horizontalDistance = target.x - start.x;
-            const flightTime = horizontalDistance / (speed * Math.cos(radians));
-            const pointAt = time => ({
-                x: start.x + speed * Math.cos(radians) * time,
-                y: start.y - speed * Math.sin(radians) * time + 0.5 * gravity * time * time
-            });
-            const referenceTime = horizontalDistance / (speed * Math.cos(Math.PI / 4));
-            target.y = start.y - speed * Math.sin(Math.PI / 4) * referenceTime
-                + 0.5 * gravity * referenceTime * referenceTime;
-            const targetRadius = height * 0.045;
-            const groundY = height * 0.96;
+            const metrics = computeSceneMetrics(angle, width, height);
+            const { scale, start, target, targetRadius, groundY, radians, flightTime, pointAt, apexPoint } = metrics;
 
             context.clearRect(0, 0, width, height);
             const sky = context.createLinearGradient(0, 0, width, height);
-            sky.addColorStop(0, '#11152e');
-            sky.addColorStop(0.55, '#0b1328');
-            sky.addColorStop(1, '#17142f');
+            sky.addColorStop(0, '#09111f');
+            sky.addColorStop(0.55, '#07131e');
+            sky.addColorStop(1, '#0c1829');
             context.fillStyle = sky;
             context.fillRect(0, 0, width, height);
+
+            const pulse = reducedMotion.matches ? 0.5 : 0.5 + 0.5 * Math.sin(timestamp * 0.004);
             const stars = [
                 [0.08, 0.2], [0.18, 0.71], [0.3, 0.36], [0.4, 0.13],
                 [0.53, 0.78], [0.64, 0.27], [0.85, 0.68], [0.93, 0.2]
             ];
             stars.forEach(([x, y], index) => {
                 context.beginPath();
-                context.fillStyle = index % 3 === 0 ? 'rgba(255, 213, 138, 0.8)' : 'rgba(192, 216, 255, 0.78)';
-                context.shadowColor = index % 3 === 0 ? '#ffd58a' : '#79baff';
+                context.fillStyle = index % 3 === 0 ? 'rgba(251, 191, 36, 0.8)' : 'rgba(167, 243, 208, 0.72)';
+                context.shadowColor = index % 3 === 0 ? '#fbbf24' : '#34d399';
                 context.shadowBlur = 7;
                 context.arc(width * x, height * y, index % 3 === 0 ? 1.5 : 1, 0, Math.PI * 2);
                 context.fill();
             });
             context.shadowBlur = 0;
-            context.strokeStyle = 'rgba(154, 168, 230, 0.1)';
+
+            context.strokeStyle = 'rgba(52, 211, 153, 0.09)';
             context.lineWidth = 1;
             for (let x = 20; x < width; x += 32) {
                 context.beginPath();
@@ -111,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 context.stroke();
             }
 
-            context.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+            context.strokeStyle = 'rgba(52, 211, 153, 0.78)';
             context.lineWidth = 1.5;
             context.shadowColor = '#34d399';
             context.shadowBlur = 10;
@@ -121,32 +196,62 @@ document.addEventListener('DOMContentLoaded', function() {
             context.stroke();
             context.shadowBlur = 0;
 
-            context.setLineDash([4, 5]);
+            // Aim launch vector guide
+            const aimLen = 44 * scale;
+            const aimEndX = start.x + Math.cos(radians) * aimLen;
+            const aimEndY = start.y - Math.sin(radians) * aimLen;
+            context.strokeStyle = isDraggingAim ? '#fbbf24' : 'rgba(34, 211, 238, 0.8)';
+            context.lineWidth = isDraggingAim ? 2.5 : 1.75;
+            context.beginPath();
+            context.moveTo(start.x, start.y);
+            context.lineTo(aimEndX, aimEndY);
+            context.stroke();
+
+            // Predicted ballistic arc
+            context.setLineDash([5, 5]);
             const trajectory = context.createLinearGradient(start.x, start.y, target.x, target.y);
             trajectory.addColorStop(0, '#34d399');
             trajectory.addColorStop(0.55, '#22d3ee');
             trajectory.addColorStop(1, '#fbbf24');
             context.strokeStyle = trajectory;
-            context.lineWidth = 2.5;
+            context.lineWidth = 2.4;
             context.shadowColor = '#10b981';
             context.shadowBlur = 9;
             context.beginPath();
-            for (let step = 0; step <= 40; step++) {
-                const point = pointAt(flightTime * step / 40);
-                if (step === 0) context.moveTo(point.x, point.y);
-                else context.lineTo(point.x, point.y);
+            for (let step = 0; step <= 44; step++) {
+                const point = pointAt(flightTime * step / 44);
+                const clampedY = Math.min(point.y, groundY - 2);
+                if (step === 0) context.moveTo(point.x, clampedY);
+                else context.lineTo(point.x, clampedY);
+                if (point.y > groundY - 2) break;
             }
             context.stroke();
             context.shadowBlur = 0;
             context.setLineDash([]);
 
-            context.fillStyle = 'rgba(16, 185, 129, 0.14)';
+            // Subtle apex marker
+            if (apexPoint.y > 14 && apexPoint.y < groundY - 12) {
+                context.fillStyle = 'rgba(34, 211, 238, 0.72)';
+                context.beginPath();
+                context.arc(apexPoint.x, apexPoint.y, 2.5, 0, Math.PI * 2);
+                context.fill();
+            }
+
+            // Target sonar pulse + rings
+            context.fillStyle = 'rgba(16, 185, 129, 0.16)';
             context.beginPath();
             context.arc(target.x, target.y, targetRadius, 0, Math.PI * 2);
             context.fill();
-            [targetRadius, targetRadius * 1.55, targetRadius * 2.05].forEach((radius, index) => {
+            const outerPulseR = targetRadius * (1.85 + pulse * 0.45);
+            context.beginPath();
+            context.strokeStyle = `rgba(52, 211, 153, ${(0.42 - pulse * 0.25).toFixed(2)})`;
+            context.lineWidth = 1.25;
+            context.arc(target.x, target.y, outerPulseR, 0, Math.PI * 2);
+            context.stroke();
+
+            [targetRadius, targetRadius * 1.5, targetRadius * 2].forEach((radius, index) => {
                 context.beginPath();
-                context.strokeStyle = index === 1 ? 'rgba(34, 211, 238, 0.6)' : '#34d399';
+                context.strokeStyle = index === 1 ? 'rgba(34, 211, 238, 0.7)' : '#34d399';
                 context.lineWidth = index === 0 ? 2 : 1;
                 context.setLineDash(index === 2 ? [2, 4] : []);
                 context.shadowColor = index === 1 ? '#22d3ee' : '#10b981';
@@ -156,25 +261,59 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             context.setLineDash([]);
             context.shadowBlur = 0;
-            context.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+
+            context.strokeStyle = 'rgba(251, 191, 36, 0.8)';
             context.beginPath();
-            context.moveTo(target.x - targetRadius * 2.7, target.y);
-            context.lineTo(target.x + targetRadius * 2.7, target.y);
-            context.moveTo(target.x, target.y - targetRadius * 2.7);
-            context.lineTo(target.x, target.y + targetRadius * 2.7);
+            context.moveTo(target.x - targetRadius * 2.5, target.y);
+            context.lineTo(target.x + targetRadius * 2.5, target.y);
+            context.moveTo(target.x, target.y - targetRadius * 2.5);
+            context.lineTo(target.x, target.y + targetRadius * 2.5);
             context.stroke();
             context.fillStyle = '#fbbf24';
-            context.font = '600 9px monospace';
-            context.fillText('TARGET', target.x - 18, target.y - targetRadius * 2.3);
+            context.font = '700 9px monospace';
+            context.fillText('TARGET LOCK', target.x - 31, Math.max(12, target.y - targetRadius * 2.2));
 
+            // Impact shockwaves
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const wave = shockwaves[i];
+                const age = (timestamp - wave.startedAt) / 550;
+                if (age >= 1) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                context.beginPath();
+                context.strokeStyle = wave.hit
+                    ? `rgba(52, 211, 153, ${(1 - age).toFixed(2)})`
+                    : `rgba(251, 191, 36, ${(0.75 * (1 - age)).toFixed(2)})`;
+                context.lineWidth = 2.5 * (1 - age * 0.5);
+                context.arc(wave.x, wave.y, targetRadius * (1 + age * 2.6), 0, Math.PI * 2);
+                context.stroke();
+            }
+
+            // Launcher cannon base
             context.fillStyle = '#22d3ee';
             context.shadowColor = '#22d3ee';
             context.shadowBlur = 14;
             context.beginPath();
             context.arc(start.x, start.y, 7 * scale, 0, Math.PI * 2);
             context.fill();
+            context.shadowBlur = 0;
+
+            // Projectile wake & core
+            if (trailPoints.length > 1) {
+                trailPoints.forEach((pt, idx) => {
+                    const alpha = (idx + 1) / trailPoints.length;
+                    context.fillStyle = `rgba(34, 211, 238, ${(alpha * 0.5).toFixed(2)})`;
+                    context.beginPath();
+                    context.arc(pt.x, pt.y, Math.max(1.5, 4.5 * scale * alpha), 0, Math.PI * 2);
+                    context.fill();
+                });
+            }
+
             if (projectile) {
                 const current = pointAt(flightTime * projectile.progress);
+                trailPoints.push(current);
+                if (trailPoints.length > 14) trailPoints.shift();
                 const orb = context.createRadialGradient(current.x - 2, current.y - 2, 1, current.x, current.y, 12 * scale);
                 orb.addColorStop(0, '#ecfdf5');
                 orb.addColorStop(0.35, '#34d399');
@@ -184,51 +323,79 @@ document.addEventListener('DOMContentLoaded', function() {
                 context.arc(current.x, current.y, 12 * scale, 0, Math.PI * 2);
                 context.fill();
             }
-            context.shadowBlur = 0;
 
-            return {
-                targetRadius,
-                landingPoint: pointAt(flightTime),
-                target
-            };
+            // Drag aim HUD readout badge
+            if (hoverPos || isDraggingAim) {
+                const anchorX = Math.min(width - 68, Math.max(14, (hoverPos ? hoverPos.x : aimEndX) + 12));
+                const anchorY = Math.max(22, (hoverPos ? hoverPos.y : aimEndY) - 12);
+                context.fillStyle = 'rgba(7, 13, 24, 0.88)';
+                context.strokeStyle = isDraggingAim ? '#fbbf24' : 'rgba(52, 211, 153, 0.6)';
+                context.lineWidth = 1;
+                context.beginPath();
+                context.rect(anchorX, anchorY - 14, 54, 18);
+                context.fill();
+                context.stroke();
+                context.fillStyle = '#e6faf3';
+                context.font = '700 10px monospace';
+                context.fillText(`AIM ${angle}°`, anchorX + 6, anchorY - 2);
+            }
+
+            return metrics;
         };
 
-        const renderTrajectory = () => {
+        const renderTrajectory = (timestamp = performance.now()) => {
             const angle = Number(launchAngle.value);
-            launchAngleOutput.value = `${angle}°`;
-            launchAngleOutput.textContent = `${angle}°`;
-            drawScene(angle);
+            const metrics = drawScene(angle, null, timestamp);
+            updateTelemetry(angle, metrics);
+            return metrics;
         };
 
-        const trajectoryCard = trajectoryCanvas.closest('.trajectory-card');
-        const labScoreBadge = document.getElementById('labScoreBadge');
-        let hitCount = 0;
-        trajectoryCanvas.style.cursor = 'pointer';
-        trajectoryCanvas.addEventListener('click', () => launchButton.click());
+        const runIdleTick = timestamp => {
+            idleFrame = 0;
+            if (!isVisible || reducedMotion.matches || isAnimating) return;
+            renderTrajectory(timestamp);
+            idleFrame = requestAnimationFrame(runIdleTick);
+        };
 
-        launchAngle.addEventListener('input', renderTrajectory);
-        launchButton.addEventListener('click', () => {
+        const startIdleLoop = () => {
+            if (!idleFrame && isVisible && !reducedMotion.matches && !isAnimating) {
+                idleFrame = requestAnimationFrame(runIdleTick);
+            }
+        };
+
+        const stopIdleLoop = () => {
+            if (idleFrame) {
+                cancelAnimationFrame(idleFrame);
+                idleFrame = 0;
+            }
+        };
+
+        const fireShot = () => {
             if (isAnimating) return;
             const angle = Number(launchAngle.value);
             const scene = drawScene(angle);
             if (!scene) return;
 
-            const hit = Math.abs(scene.landingPoint.y - scene.target.y) <= scene.targetRadius;
+            const missDistanceY = Math.abs(scene.landingPoint.y - scene.target.y);
+            const hit = missDistanceY <= scene.targetRadius;
+            trailPoints = [];
+
             const finishShot = () => {
                 isAnimating = false;
+                trailPoints = [];
                 launchButton.disabled = false;
                 launchButton.innerHTML = 'Fire Shot <span aria-hidden="true">↗</span>';
-                trajectoryStatus.textContent = hit
-                    ? 'Bullseye. Direct hit on target.'
-                    : 'Missed the ring—adjust launch angle and fire again.';
+                shockwaves.push({ x: scene.landingPoint.x, y: scene.landingPoint.y, startedAt: performance.now(), hit });
+
                 if (hit) {
                     hitCount += 1;
+                    streakCount += 1;
                     if (labScoreBadge) {
                         labScoreBadge.textContent = `HITS: ${String(hitCount).padStart(2, '0')}`;
                     }
                     if (typeof spawnCanvasBurst === 'function' && trajectoryCard) {
                         const cr = trajectoryCanvas.getBoundingClientRect();
-                        spawnCanvasBurst(cr.left + cr.width * 0.78, cr.top + cr.height * 0.62, 16);
+                        spawnCanvasBurst(cr.left + scene.target.x, cr.top + scene.target.y, 18);
                     }
                     if (trajectoryCard) {
                         trajectoryCard.classList.remove('is-hit');
@@ -236,8 +403,20 @@ document.addEventListener('DOMContentLoaded', function() {
                         trajectoryCard.classList.add('is-hit');
                         window.setTimeout(() => trajectoryCard.classList.remove('is-hit'), 800);
                     }
+                    pickNextTarget();
+                    trajectoryStatus.textContent = `Direct hit! Streak ${streakCount} — next target locked.`;
+                } else {
+                    streakCount = 0;
+                    const cr = trajectoryCanvas.getBoundingClientRect();
+                    const upM = computeSceneMetrics(Math.min(65, angle + 1), cr.width, cr.height);
+                    const downM = computeSceneMetrics(Math.max(25, angle - 1), cr.width, cr.height);
+                    const distUp = Math.abs(upM.landingPoint.y - scene.target.y);
+                    const distDown = Math.abs(downM.landingPoint.y - scene.target.y);
+                    const directionHint = distUp <= distDown ? 'raise' : 'lower';
+                    trajectoryStatus.textContent = `Missed target — ${directionHint} your launch angle and fire again.`;
                 }
-                drawScene(angle);
+                renderTrajectory();
+                startIdleLoop();
             };
 
             if (reducedMotion.matches) {
@@ -245,14 +424,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
+            stopIdleLoop();
             isAnimating = true;
             launchButton.disabled = true;
             launchButton.textContent = 'In flight…';
             trajectoryStatus.textContent = 'Projectile launched.';
             const startedAt = performance.now();
             const animate = now => {
-                const progress = Math.min((now - startedAt) / 700, 1);
-                drawScene(angle, { progress });
+                const progress = Math.min((now - startedAt) / 680, 1);
+                drawScene(angle, { progress }, now);
                 if (progress < 1) {
                     animationFrame = requestAnimationFrame(animate);
                 } else {
@@ -261,7 +441,78 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             };
             animationFrame = requestAnimationFrame(animate);
+        };
+
+        trajectoryCanvas.style.cursor = 'crosshair';
+        trajectoryCanvas.addEventListener('pointerdown', e => {
+            if (isAnimating) return;
+            const rect = trajectoryCanvas.getBoundingClientRect();
+            dragStartY = e.clientY;
+            dragStartAngle = Number(launchAngle.value);
+            dragMoved = false;
+            isDraggingAim = true;
+            hoverPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+            try { trajectoryCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+            renderTrajectory();
         });
+        trajectoryCanvas.addEventListener('pointermove', e => {
+            const rect = trajectoryCanvas.getBoundingClientRect();
+            hoverPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+            if (!isDraggingAim || isAnimating) {
+                if (!idleFrame && !isAnimating) renderTrajectory();
+                return;
+            }
+            const deltaY = dragStartY - e.clientY;
+            if (Math.abs(deltaY) >= 5) dragMoved = true;
+            const nextAngle = clampAngle(dragStartAngle + deltaY * 0.35);
+            if (Number(launchAngle.value) !== nextAngle) {
+                launchAngle.value = String(nextAngle);
+                renderTrajectory();
+            } else if (!idleFrame) {
+                renderTrajectory();
+            }
+        });
+        const finishPointerDrag = e => {
+            if (!isDraggingAim) return;
+            isDraggingAim = false;
+            try { trajectoryCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+            pointerUpFiredAt = performance.now();
+            if (dragMoved) {
+                trajectoryStatus.textContent = `Aim locked at ${launchAngle.value}° — firing!`;
+            }
+            fireShot();
+        };
+        trajectoryCanvas.addEventListener('pointerup', finishPointerDrag);
+        trajectoryCanvas.addEventListener('pointercancel', () => {
+            isDraggingAim = false;
+            hoverPos = null;
+        });
+        trajectoryCanvas.addEventListener('pointerleave', () => {
+            if (!isDraggingAim) {
+                hoverPos = null;
+                if (!isAnimating) renderTrajectory();
+            }
+        });
+        trajectoryCanvas.addEventListener('click', () => {
+            if (performance.now() - pointerUpFiredAt > 100) {
+                fireShot();
+            }
+        });
+
+        launchAngle.addEventListener('input', () => renderTrajectory());
+        launchButton.addEventListener('click', fireShot);
+
+        if ('IntersectionObserver' in window) {
+            const visObserver = new IntersectionObserver(entries => {
+                isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+                if (isVisible) startIdleLoop();
+                else stopIdleLoop();
+            }, { threshold: 0.15 });
+            visObserver.observe(trajectoryCanvas);
+        } else {
+            isVisible = true;
+            startIdleLoop();
+        }
 
         if ('ResizeObserver' in window) {
             const resizeObserver = new ResizeObserver(() => {
@@ -277,6 +528,7 @@ document.addEventListener('DOMContentLoaded', function() {
         renderTrajectory();
         window.addEventListener('pagehide', () => {
             if (animationFrame) cancelAnimationFrame(animationFrame);
+            stopIdleLoop();
         }, { once: true });
     }
     initTrajectoryLab();
@@ -1350,5 +1602,78 @@ document.addEventListener('DOMContentLoaded', function() {
         rafId = window.requestAnimationFrame(tick);
     }
     initBackgroundGameCanvas();
+
+    // 2.5D pointer-driven hero camera panning & parallax depth
+    function initHeroCameraPan() {
+        const hero = document.querySelector('.hero-section');
+        if (!hero || prefersReducedMotion.matches) return;
+        const finePointer = typeof window.matchMedia === 'function'
+            && window.matchMedia('(pointer: fine)').matches;
+        if (!finePointer) return;
+
+        let targetX = 0;
+        let targetY = 0;
+        let curX = 0;
+        let curY = 0;
+        let rafId = 0;
+
+        const applyVars = () => {
+            hero.style.setProperty('--hero-grid-x', `${(-curX * 14).toFixed(2)}px`);
+            hero.style.setProperty('--hero-grid-y', `${(-curY * 10).toFixed(2)}px`);
+            hero.style.setProperty('--hero-aura-x', `${(curX * 18).toFixed(2)}px`);
+            hero.style.setProperty('--hero-aura-y', `${(curY * 14).toFixed(2)}px`);
+            hero.style.setProperty('--stage-rx', `${(-curY * 3.2).toFixed(2)}deg`);
+            hero.style.setProperty('--stage-ry', `${(curX * 4.2).toFixed(2)}deg`);
+            hero.style.setProperty('--pan-back-x', `${(curX * 8).toFixed(2)}px`);
+            hero.style.setProperty('--pan-back-y', `${(curY * 6).toFixed(2)}px`);
+            hero.style.setProperty('--pan-main-x', `${(curX * 14).toFixed(2)}px`);
+            hero.style.setProperty('--pan-main-y', `${(curY * 10).toFixed(2)}px`);
+            hero.style.setProperty('--pan-rescue-x', `${(curX * 22).toFixed(2)}px`);
+            hero.style.setProperty('--pan-rescue-y', `${(curY * 16).toFixed(2)}px`);
+            hero.style.setProperty('--pan-rope-x', `${(curX * 26).toFixed(2)}px`);
+            hero.style.setProperty('--pan-rope-y', `${(curY * 19).toFixed(2)}px`);
+            hero.style.setProperty('--pan-seal-x', `${(curX * 30).toFixed(2)}px`);
+            hero.style.setProperty('--pan-seal-y', `${(curY * 22).toFixed(2)}px`);
+            hero.style.setProperty('--pan-copy-x', `${(-curX * 5).toFixed(2)}px`);
+            hero.style.setProperty('--pan-copy-y', `${(-curY * 4).toFixed(2)}px`);
+        };
+
+        const tickPan = () => {
+            rafId = 0;
+            curX += (targetX - curX) * 0.12;
+            curY += (targetY - curY) * 0.12;
+            applyVars();
+            if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+                rafId = requestAnimationFrame(tickPan);
+            } else {
+                curX = targetX;
+                curY = targetY;
+                applyVars();
+            }
+        };
+
+        const schedulePan = () => {
+            if (!rafId) rafId = requestAnimationFrame(tickPan);
+        };
+
+        hero.addEventListener('pointermove', e => {
+            const rect = hero.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            targetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+            targetY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+            schedulePan();
+        }, { passive: true });
+
+        hero.addEventListener('pointerleave', () => {
+            targetX = 0;
+            targetY = 0;
+            schedulePan();
+        }, { passive: true });
+
+        window.addEventListener('pagehide', () => {
+            if (rafId) cancelAnimationFrame(rafId);
+        }, { once: true });
+    }
+    initHeroCameraPan();
 });
 

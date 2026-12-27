@@ -1,4 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
-    <rect width="800" height="600" fill="#3e2f84"/>
-    <text x="50%" y="50%" font-size="50" fill="#ffffff" text-anchor="middle" dy=".3em" font-family="Poppins, sans-serif" font-weight="bold">Customize Books</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="cbTitle cbDesc">
+  <title id="cbTitle">Customize Books — Web Book Platform</title>
+  <desc id="cbDesc">Dark emerald and cyan HUD cover art for the Customize Books web customization platform.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="55%" stop-color="#091322"/>
+      <stop offset="100%" stop-color="#06121b"/>
+    </linearGradient>
+    <radialGradient id="emeraldGlow" cx="28%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="78%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="hudGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(52, 211, 153, 0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#hudGrid)"/>
+  <rect width="1200" height="675" fill="url(#emeraldGlow)"/>
+  <rect width="1200" height="675" fill="url(#cyanGlow)"/>
+
+  <!-- HUD Perimeter Brackets -->
+  <g stroke="#34d399" stroke-opacity="0.55" stroke-width="2.5" fill="none">
+    <path d="M 36 74 L 36 36 L 74 36"/>
+    <path d="M 1126 36 L 1164 36 L 1164 74"/>
+    <path d="M 36 601 L 36 639 L 74 639"/>
+    <path d="M 1126 639 L 1164 639 L 1164 601"/>
+  </g>
+
+  <!-- Left Info Column -->
+  <g transform="translate(82, 130)">
+    <rect x="0" y="0" width="248" height="34" rx="17" fill="#0d212b" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="22" cy="17" r="5" fill="#34d399"/>
+    <text x="38" y="22" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.6">WEB BOOK PLATFORM</text>
+
+    <text x="0" y="122" fill="#f8fafc" font-family="'Space Grotesk', 'Poppins', system-ui, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Customize</text>
+    <text x="0" y="194" fill="url(#accentBar)" font-family="'Space Grotesk', 'Poppins', system-ui, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Books</text>
+
+    <text x="0" y="248" fill="#cbd5e1" font-family="'Poppins', system-ui, sans-serif" font-size="22" font-weight="500">Interactive edition builder, cover live-preview,</text>
+    <text x="0" y="280" fill="#cbd5e1" font-family="'Poppins', system-ui, sans-serif" font-size="22" font-weight="500">and personalized storybook ordering UI.</text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 332)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
+      <rect x="0" y="0" width="128" height="36" rx="8" fill="#0f1b2d" stroke="rgba(52, 211, 153, 0.45)"/>
+      <text x="64" y="23" text-anchor="middle" fill="#a7f3d0">HTML5 / CSS3</text>
+
+      <rect x="142" y="0" width="132" height="36" rx="8" fill="#0f1b2d" stroke="rgba(34, 211, 238, 0.45)"/>
+      <text x="208" y="23" text-anchor="middle" fill="#bae6fd">JAVASCRIPT</text>
+
+      <rect x="288" y="0" width="154" height="36" rx="8" fill="#0f1b2d" stroke="rgba(251, 191, 36, 0.45)"/>
+      <text x="365" y="23" text-anchor="middle" fill="#fde68a">LIVE PREVIEW</text>
+    </g>
+  </g>
+
+  <!-- Right Book Customizer Preview Stage -->
+  <g transform="translate(650, 96)">
+    <!-- Back Browser Card Frame -->
+    <rect x="0" y="0" width="468" height="482" rx="22" fill="#0b1526" stroke="rgba(52, 211, 153, 0.35)" stroke-width="2"/>
+    <!-- Window Header -->
+    <rect x="0" y="0" width="468" height="46" rx="22" fill="#101f36"/>
+    <rect x="0" y="24" width="468" height="22" fill="#101f36"/>
+    <circle cx="28" cy="23" r="6" fill="#34d399"/>
+    <circle cx="50" cy="23" r="6" fill="#22d3ee"/>
+    <circle cx="72" cy="23" r="6" fill="#fbbf24"/>
+    <text x="244" y="28" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.2">EDITION STUDIO // PREVIEW</text>
+
+    <!-- Stylized Open / Hardcover Book Illustration -->
+    <g transform="translate(46, 80)">
+      <!-- Drop Shadow -->
+      <rect x="18" y="26" width="340" height="236" rx="14" fill="#020617" opacity="0.7"/>
+      <!-- Left Cover Panel -->
+      <path d="M 10 14 Q 10 4 22 4 L 188 12 L 188 242 L 22 234 Q 10 234 10 222 Z" fill="#11223a" stroke="#34d399" stroke-width="2"/>
+      <!-- Right Cover Panel -->
+      <path d="M 188 12 L 354 4 Q 366 4 366 14 L 366 222 Q 366 234 354 234 L 188 242 Z" fill="#152b47" stroke="#22d3ee" stroke-width="2"/>
+      <!-- Spine Line -->
+      <line x1="188" y1="12" x2="188" y2="242" stroke="#fbbf24" stroke-width="3"/>
+
+      <!-- Left Page Lines -->
+      <rect x="38" y="42" width="120" height="12" rx="6" fill="#34d399" fill-opacity="0.45"/>
+      <rect x="38" y="70" width="96" height="8" rx="4" fill="#94a3b8" fill-opacity="0.45"/>
+      <rect x="38" y="90" width="112" height="8" rx="4" fill="#94a3b8" fill-opacity="0.35"/>
+      <rect x="38" y="110" width="84" height="8" rx="4" fill="#94a3b8" fill-opacity="0.35"/>
+      <!-- Decorative Emblem on Left Page -->
+      <circle cx="98" cy="172" r="32" fill="#0d2133" stroke="#34d399" stroke-width="2"/>
+      <path d="M 86 172 L 96 182 L 114 162" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Right Page Hero Artwork -->
+      <rect x="214" y="38" width="124" height="118" rx="10" fill="#0c1a2d" stroke="rgba(34, 211, 238, 0.4)" stroke-width="1.5"/>
+      <polygon points="276,58 302,102 250,102" fill="#22d3ee" fill-opacity="0.75"/>
+      <circle cx="298" cy="80" r="14" fill="#fbbf24" fill-opacity="0.9"/>
+      <rect x="228" y="118" width="96" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.7"/>
+      <rect x="240" y="134" width="72" height="6" rx="3" fill="#94a3b8" fill-opacity="0.6"/>
+      <rect x="214" y="174" width="124" height="10" rx="5" fill="#22d3ee" fill-opacity="0.5"/>
+      <rect x="214" y="196" width="92" height="8" rx="4" fill="#94a3b8" fill-opacity="0.4"/>
+    </g>
+
+    <!-- Bottom Customizer Swatch Strip -->
+    <g transform="translate(36, 360)">
+      <rect x="0" y="0" width="396" height="88" rx="14" fill="#101f36" stroke="rgba(255, 255, 255, 0.1)"/>
+      <text x="20" y="30" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">THEME &amp; COVER PRESETS</text>
+      <circle cx="34" cy="58" r="13" fill="#10b981" stroke="#f8fafc" stroke-width="2.5"/>
+      <circle cx="72" cy="58" r="13" fill="#22d3ee" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <circle cx="110" cy="58" r="13" fill="#fbbf24" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <circle cx="148" cy="58" r="13" fill="#818cf8" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <rect x="234" y="42" width="142" height="32" rx="8" fill="url(#accentBar)"/>
+      <text x="305" y="63" text-anchor="middle" fill="#04120c" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="700">CUSTOMIZE</text>
+    </g>
+  </g>
 </svg>

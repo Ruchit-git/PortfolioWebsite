@@ -76,6 +76,11 @@ h1, h2, h3, h4, h5, h6 {
     color: #ffffff;
 }
 
+h1, h2, h3, .display-4, .navbar-brand {
+    font-family: "Space Grotesk", "Poppins", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+}
+
 a {
     color: #10b981; /* Accent color for links - Classic & Professional */
     text-decoration: none;

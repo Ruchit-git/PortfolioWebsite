@@ -160,15 +160,21 @@
                     <h2 id="trajectory-title">Hit the target.</h2>
                     <p>Adjust the angle and send a projectile through the target ring.</p>
                     <div class="trajectory-canvas-wrap">
-                        <canvas id="trajectoryCanvas" width="640" height="320" role="img" aria-label="A projectile trajectory preview aimed at a circular target">
-                            A trajectory preview. Use the angle slider and launch button to try a shot.
+                        <canvas id="trajectoryCanvas" width="640" height="320" role="img" aria-label="Interactive ballistic trajectory arena aimed at a target ring">
+                            A trajectory preview. Drag on the canvas or use the angle slider and fire button to try a shot.
                         </canvas>
+                    </div>
+                    <div class="trajectory-telemetry" aria-label="Live ballistic telemetry">
+                        <div><span>VEL</span><strong id="labVelReadout">680 u/s</strong></div>
+                        <div><span>APEX</span><strong id="labPeakReadout">104 m</strong></div>
+                        <div><span>RANGE</span><strong id="labRangeReadout">320 m</strong></div>
+                        <div><span>STREAK</span><strong id="labStreakReadout">00</strong></div>
                     </div>
                     <div class="trajectory-controls">
                         <label for="launchAngle"><span>Aim angle</span><output id="launchAngleOutput" for="launchAngle">45°</output></label>
                         <input id="launchAngle" type="range" min="25" max="65" step="1" value="45" aria-describedby="launchHelp">
                         <div class="trajectory-control-row">
-                            <span id="launchHelp">Drag the slider to adjust</span>
+                            <span id="launchHelp">Drag canvas to aim &amp; fire, or tune slider</span>
                             <button id="launchButton" type="button" class="btn btn-primary">Fire Shot <span aria-hidden="true">↗</span></button>
                         </div>
                     </div>
@@ -464,7 +470,7 @@
                 </div>
                 <div class="col-md-6 col-lg-4 project-col">
                     <article class="card bg-secondary h-100 project-card" data-project="my-readologist">
-                        <img src="assets/images/my-readologist/screenshot1.webp" class="card-img-top" alt="Official My Readologist reading app screenshot" loading="lazy" decoding="async" width="1200" height="675">
+                        <img src="assets/images/my-readologist/icon.webp" class="card-img-top" alt="Official My Readologist app icon" loading="lazy" decoding="async" width="512" height="512">
                         <div class="card-body d-flex flex-column">
                             <h4 class="h5 card-title fw-bold">My Readologist</h4>
                             <p class="card-text text-light opacity-75 flex-grow-1">Unity mobile reading app work involving responsive reading controls, page-turn interactions, and a local library experience.</p>
