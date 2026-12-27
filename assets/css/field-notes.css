@@ -1707,16 +1707,28 @@ section.bg-darker {
     border-color: rgba(156, 125, 255, 0.28);
 }
 
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    line-height: 1.25;
+    vertical-align: middle;
+}
+
 .filter-pill {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
     color: var(--ink-soft) !important;
     border-color: var(--rule) !important;
 }
 
 .filter-pill:hover,
 .filter-pill.active {
-    color: var(--ink) !important;
-    background: rgba(156, 125, 255, 0.23) !important;
-    border-color: var(--arcane-violet) !important;
+    color: #f0fdf9 !important;
+    background: rgba(16, 185, 129, 0.22) !important;
+    border-color: #34d399 !important;
 }
 
 .project-search-input,
@@ -1760,16 +1772,57 @@ section.bg-darker {
     color: var(--ink) !important;
 }
 
-.gallery-stage,
+.gallery-stage {
+    background: #070b14;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
 .gallery-stage .carousel-item,
 .case-gallery-card {
-    background: #0c1222;
+    background: #070b14;
     border-color: var(--rule);
 }
 
 .gallery-nav-btn {
-    background-color: rgba(48, 36, 95, 0.9);
-    border-color: rgba(190, 196, 255, 0.55);
+    top: 50%;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    background-color: rgba(7, 10, 15, 0.86) !important;
+    border: 1px solid rgba(52, 211, 153, 0.48) !important;
+    border-radius: 50%;
+    opacity: 0.92;
+    backdrop-filter: blur(8px);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.carousel-control-prev.gallery-nav-btn {
+    left: 12px;
+}
+
+.carousel-control-next.gallery-nav-btn {
+    right: 12px;
+}
+
+.gallery-nav-btn:hover {
+    background-color: rgba(16, 185, 129, 0.24) !important;
+    border-color: #34d399 !important;
+    opacity: 1;
+}
+
+.gallery-nav-btn .carousel-control-prev-icon,
+.gallery-nav-btn .carousel-control-next-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.modal-content {
+    border: 1px solid rgba(52, 211, 153, 0.3) !important;
+    border-radius: 0.9rem !important;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6) !important;
 }
 
 .modal-header .btn-close {
@@ -1803,7 +1856,9 @@ section.bg-darker {
     flex: 0 0 auto;
     border: 2px solid rgba(255, 255, 255, 0.14);
     border-radius: 6px;
-    background: #0c1222;
+    background: #070b14;
+    opacity: 0.68;
+    transition: opacity 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .gallery-thumb-btn img {
@@ -1815,7 +1870,9 @@ section.bg-darker {
 
 .gallery-thumb-btn.active,
 .gallery-thumb-btn:hover {
-    border-color: var(--arcane-blue);
+    opacity: 1;
+    border-color: #34d399;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
 }
 
 footer,
