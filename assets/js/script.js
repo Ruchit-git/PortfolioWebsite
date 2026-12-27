@@ -744,7 +744,10 @@ document.addEventListener('DOMContentLoaded', function() {
         // Populate carousel + thumbnail strip
         projectCarouselInner.replaceChildren();
         const thumbStrip = modalElement.querySelector('#modalThumbnailStrip');
-        if (thumbStrip) thumbStrip.replaceChildren();
+        if (thumbStrip) {
+            thumbStrip.replaceChildren();
+            thumbStrip.scrollLeft = 0;
+        }
 
         project.images.forEach((imgSrc, index) => {
             const carouselItem = document.createElement('div');
@@ -904,7 +907,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 slideCounterEl.textContent = `${e.to + 1} / ${total}`;
             }
             document.querySelectorAll('#modalThumbnailStrip .gallery-thumb-btn').forEach((btn, idx) => {
-                btn.classList.toggle('active', idx === e.to);
+                const isActive = idx === e.to;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-current', String(isActive));
+                if (isActive && typeof btn.scrollIntoView === 'function') {
+                    btn.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+                }
             });
         });
     }
