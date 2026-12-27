@@ -241,8 +241,17 @@ section.hero-section.py-5 {
 .hero-actions {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 1.2rem;
+    gap: 1rem;
+    width: 100%;
+    margin-inline: 0;
+}
+
+@media (max-width: 575.98px) {
+    .hero-actions .btn {
+        width: 100%;
+    }
 }
 
 a.text-link {
