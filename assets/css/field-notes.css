@@ -300,7 +300,7 @@ a.text-link:hover {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: clamp(3.2rem, 7vw, 5rem);
+    margin-top: clamp(2rem, 4.2vw, 3.25rem);
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
     color: var(--ink-muted);
@@ -455,7 +455,7 @@ a.text-link:hover {
 }
 
 section.py-5 {
-    padding-block: clamp(4.5rem, 9vw, 7.5rem) !important;
+    padding-block: clamp(3rem, 5.2vw, 4.75rem) !important;
 }
 
 section.bg-darker {
@@ -464,7 +464,7 @@ section.bg-darker {
 
 .section-header {
     max-width: 760px;
-    margin: 0 0 clamp(2.5rem, 5vw, 4rem) !important;
+    margin: 0 0 clamp(1.75rem, 3.2vw, 2.75rem) !important;
     text-align: left !important;
 }
 
@@ -733,7 +733,7 @@ section h2.display-5 {
 
 .project-card .card-img-top {
     height: auto;
-    aspect-ratio: 1.25;
+    aspect-ratio: 1.42;
     object-fit: cover;
     background: var(--paper-shadow);
     border-bottom: 1px solid var(--rule);
@@ -1922,6 +1922,10 @@ section.bg-darker {
 .form-control:focus {
     border-color: var(--arcane-blue) !important;
     box-shadow: 0 0 0 0.18rem rgba(121, 186, 255, 0.16) !important;
+}
+
+#education .timeline-item::before {
+    content: none;
 }
 
 .timeline-date {
