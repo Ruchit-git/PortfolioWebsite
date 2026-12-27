@@ -1014,13 +1014,25 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Cursor spotlight tracking for surface cards (pointer/hover devices only)
+    // Cursor spotlight & dynamic 3D micro-tilt for surface tiles (pointer/hover devices only)
     if (matchMedia('(hover: hover)').matches) {
         document.querySelectorAll('.service-card, .skill-card, .project-card, .featured-project, .timeline-item, .build-note, .about-mini-card, .contact-note, .card.bg-secondary').forEach(card => {
             card.addEventListener('pointermove', (e) => {
                 const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                const lx = e.clientX - rect.left;
+                const ly = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${lx}px`);
+                card.style.setProperty('--mouse-y', `${ly}px`);
+                if (!prefersReducedMotion && (card.classList.contains('project-card') || card.classList.contains('skill-card') || card.classList.contains('about-mini-card') || card.closest('#info'))) {
+                    const rx = (((ly / rect.height) - 0.5) * -4.2).toFixed(2);
+                    const ry = (((lx / rect.width) - 0.5) * 4.2).toFixed(2);
+                    card.style.setProperty('--card-rx', `${rx}deg`);
+                    card.style.setProperty('--card-ry', `${ry}deg`);
+                }
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--card-rx', '0deg');
+                card.style.setProperty('--card-ry', '0deg');
             });
         });
     }
@@ -1034,7 +1046,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const resetFiltersBtn = document.getElementById('resetProjectFilters');
     let activeFilter = 'all';
 
-    function applyProjectFilters() {
+    function applyProjectFilters(animateVisible = false) {
         const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
         let visibleCount = 0;
 
@@ -1051,7 +1063,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const isVisible = matchesCategory && matchesSearch;
 
             col.classList.toggle('d-none', !isVisible);
-            if (isVisible) visibleCount++;
+            col.classList.remove('is-filtering-in');
+            col.style.removeProperty('animation-delay');
+            if (isVisible) {
+                if (animateVisible && !prefersReducedMotion) {
+                    void col.offsetWidth;
+                    col.style.animationDelay = `${Math.min(visibleCount, 8) * 30}ms`;
+                    col.classList.add('is-filtering-in');
+                }
+                visibleCount++;
+            }
         });
 
         if (resultCountEl) {
@@ -1071,16 +1092,16 @@ document.addEventListener('DOMContentLoaded', function() {
             pill.classList.add('active');
             pill.setAttribute('aria-pressed', 'true');
             activeFilter = pill.getAttribute('data-filter') || 'all';
-            applyProjectFilters();
+            applyProjectFilters(true);
         });
     });
 
     if (searchInput) {
-        searchInput.addEventListener('input', applyProjectFilters);
+        searchInput.addEventListener('input', () => applyProjectFilters(true));
         searchInput.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && searchInput.value) {
                 searchInput.value = '';
-                applyProjectFilters();
+                applyProjectFilters(true);
             }
         });
     }
@@ -1094,7 +1115,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 p.classList.toggle('active', isAll);
                 p.setAttribute('aria-pressed', String(isAll));
             });
-            applyProjectFilters();
+            applyProjectFilters(true);
         });
     }
 

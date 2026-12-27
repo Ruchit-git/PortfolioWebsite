@@ -11,7 +11,7 @@
     --tomato-dark: #ffc18e;
     --lime: #84eced;
     --rule: rgba(165, 170, 223, 0.23);
-    --serif: Georgia, "Times New Roman", serif;
+    --serif: "Space Grotesk", "Poppins", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", "Courier New", monospace;
     --page-width: 1160px;
 }
@@ -219,16 +219,16 @@ section.hero-section.py-5 {
     color: var(--ink);
     font-family: var(--serif);
     font-size: clamp(2.85rem, 6.2vw, 5.8rem);
-    font-weight: 400;
-    line-height: 0.94;
-    letter-spacing: -0.045em;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
     background: none;
     -webkit-text-fill-color: currentColor;
 }
 
 .hero-section h1 em {
     color: var(--tomato);
-    font-weight: 400;
+    font-weight: 700;
 }
 
 .hero-intro {
@@ -1591,8 +1591,8 @@ section.bg-darker {
 .service-card,
 .contact-note,
 .timeline-item {
-    border-radius: 0.55rem !important;
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22) !important;
 }
 
 .card.bg-secondary:hover,
@@ -1602,9 +1602,32 @@ section.bg-darker {
 .timeline-item:hover,
 .project-card:hover,
 .featured-project:hover {
-    border-color: rgba(52, 211, 153, 0.5) !important;
-    box-shadow: 0 20px 46px rgba(6, 78, 59, 0.26), 0 0 0 1px rgba(34, 211, 238, 0.14) !important;
-    transform: translateY(-4px);
+    border-color: rgba(52, 211, 153, 0.55) !important;
+    box-shadow: 0 22px 50px rgba(6, 78, 59, 0.28), 0 0 0 1px rgba(34, 211, 238, 0.16) !important;
+    transform: perspective(900px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) translateY(-5px);
+}
+
+.card.bg-secondary:hover,
+.skill-card:hover,
+.project-card:hover,
+.featured-project:hover,
+.timeline-item:hover {
+    background-image: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(52, 211, 153, 0.11), transparent 64%), linear-gradient(155deg, rgba(16, 24, 36, 0.94), rgba(10, 15, 24, 0.96)) !important;
+}
+
+@keyframes cardPopIn {
+    0% {
+        opacity: 0.45;
+        transform: translateY(12px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.project-col.is-filtering-in {
+    animation: cardPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .project-card .card-img-top,
@@ -1785,11 +1808,11 @@ section.bg-darker {
 
 .featured-project {
     background:
-        radial-gradient(ellipse at 10% 12%, rgba(121, 186, 255, 0.12), transparent 34rem),
-        linear-gradient(135deg, #17162f, #10182b 55%, #14253a) !important;
-    border: 1px solid rgba(156, 125, 255, 0.4) !important;
-    border-radius: 0.8rem !important;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26) !important;
+        radial-gradient(ellipse at 10% 12%, rgba(52, 211, 153, 0.12), transparent 34rem),
+        linear-gradient(135deg, rgba(14, 22, 34, 0.96), rgba(10, 15, 24, 0.98) 55%, rgba(13, 25, 36, 0.96)) !important;
+    border: 1px solid rgba(52, 211, 153, 0.32) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32) !important;
 }
 
 .featured-project .card-title,
@@ -1826,30 +1849,30 @@ section.bg-darker {
 
 .project-card {
     overflow: hidden;
-    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(130, 233, 238, 0.55) !important;
-    box-shadow: 0 18px 46px rgba(23, 40, 84, 0.4) !important;
+    background: linear-gradient(160deg, rgba(15, 22, 34, 0.94), rgba(10, 14, 23, 0.97)) !important;
+    border: 1px solid rgba(52, 211, 153, 0.18) !important;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
 }
 
 .project-card .card-img-top {
-    background: #0c1222;
-    border-bottom-color: var(--rule);
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem 0.75rem 0;
+    border-radius: 0.72rem;
+    background: #080d16;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .project-card .card-img-top[src$=".svg"] {
     object-fit: contain;
     background: #070d18;
-    padding: 0.35rem;
+    padding: 0.45rem;
 }
 
 .project-tag {
-    color: #c9c4ff;
-    background: rgba(156, 125, 255, 0.1);
-    border-color: rgba(156, 125, 255, 0.28);
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.26);
+    border-radius: 999px;
 }
 
 .btn {
@@ -1865,8 +1888,11 @@ section.bg-darker {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
+    padding-inline: 0.95rem !important;
+    border-radius: 999px !important;
     color: var(--ink-soft) !important;
     border-color: var(--rule) !important;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
 }
 
 .filter-pill:hover,
