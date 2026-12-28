@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Echo Deck &mdash; Case Study | Ruchit Koshiya</title>
+  <meta name="description" content="Case study: Single-player tactical card strategy built in Unity 6 with a 36-card 4-suit deck, delayed +2 turn Echo scheduling, and automated EditMode/PlayMode tests.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>.case-hero-image{width:100%;height:100%;max-height:490px;object-fit:cover;border-radius:1rem;border:1px solid rgba(255,255,255,.12)}.case-hero-frame{min-height:260px;background:#18181b;border-radius:1rem;overflow:hidden}.case-content-card{min-height:100%;}</style>
+  <link rel="canonical" href="https://ruchit-git.github.io/PortfolioWebsite/projects/echo-deck.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ruchit-git.github.io/PortfolioWebsite/projects/echo-deck.html">
+  <meta property="og:title" content="Echo Deck — Case Study | Ruchit Koshiya">
+  <meta property="og:description" content="Case study: Single-player tactical card strategy built in Unity 6 with a 36-card 4-suit deck, delayed +2 turn Echo scheduling, and automated EditMode/PlayMode tests.">
+  <meta property="og:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/echo-deck-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Echo Deck — Case Study | Ruchit Koshiya">
+  <meta name="twitter:description" content="Case study: Single-player tactical card strategy built in Unity 6 with a 36-card 4-suit deck, delayed +2 turn Echo scheduling, and automated EditMode/PlayMode tests.">
+  <meta name="twitter:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/echo-deck-cover.svg">
+</head>
+<body class="bg-dark text-light">
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top"><div class="container"><a class="navbar-brand fw-bold" href="../index.html">Ruchit Koshiya</a><a href="../index.html#projects" class="btn btn-outline-light btn-sm">&larr; Back to projects</a></div></nav>
+  <main class="py-5"><div class="container">
+    <header class="row align-items-center g-4 g-lg-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-kicker">CASE STUDY // UNITY 6 &middot; C# &middot; CARD STRATEGY</span>
+        <h1 class="display-4 fw-bold mt-2 mb-3">Echo Deck</h1>
+        <p class="lead text-light opacity-75">A single-player offline-first tactical card puzzle in Unity 6 where every played card scores immediately and schedules a delayed Echo two turns later.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3"><span class="project-tag">Unity 6 (6000.3.3f1)</span><span class="project-tag">C#</span><span class="project-tag">Card Strategy</span><span class="project-tag">Offline-First</span></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="case-hero-frame"><img class="case-hero-image" src="../assets/images/echo-deck-cover.svg" alt="Neon cosmic card artwork for Echo Deck showing Photon, Gravity, Nova, and Rift suits" fetchpriority="high" width="1200" height="675"></div>
+      </div>
+    </header>
+    <div class="row g-4 mb-5">
+      <div class="col-md-6"><article class="card bg-secondary text-light p-4 case-content-card"><span class="section-kicker">01 // GAMEPLAY LOOP</span><h2 class="h4 fw-bold mt-1 mb-3">Core Mechanics</h2><p class="text-light opacity-75 mb-0">Across 12 turns to reach a 90-point core target, players draw from a Fisher&ndash;Yates shuffled 36-card deck spanning 4 suits: Photon (Cyan +2 instant), Gravity (Purple +2 Echo), Nova (Magenta full Echo), and Rift (Orange +1/+1).</p></article></div>
+      <div class="col-md-6"><article class="card bg-secondary text-light p-4 case-content-card"><span class="section-kicker">02 // ARCHITECTURE</span><h2 class="h4 fw-bold mt-1 mb-3">Modular Assemblies</h2><p class="text-light opacity-75 mb-0">Cleanly separated into Runtime, Editor, EditMode Test, and PlayMode Test assemblies (<code>.asmdef</code>) isolating deterministic turn and Echo resolution rules from Unity scene objects and UI audio effects.</p></article></div>
+      <div class="col-12"><article class="card bg-secondary text-light p-4"><span class="section-kicker">03 // IMPLEMENTATION</span><h2 class="h4 fw-bold mt-1 mb-3">Technical Notes</h2><ul class="text-light opacity-75 mb-0"><li>Turn-start deterministic Echo queue (<code>EchoSystem.cs</code>) resolving delayed scores strictly before player input is accepted, plus a final Echo cascade after Turn 12.</li><li>ScriptableObject-driven suit and card definitions (<code>CardSuitDefinition</code>, <code>CardDefinition</code>) with select-then-confirm play validation and curved hand layout formatting.</li><li>Custom neon glow shader/materials (<code>NeonGlow.shader</code>), procedural synthesized WAV sound effects (<code>AudioManager</code>), screen shake, and an embedded runtime Debug Console (<code>DeveloperPanelController</code>).</li><li>Backed by 13 automated EditMode unit tests verifying deck composition, Echo scheduling timing, and win/loss boundaries alongside PlayMode smoke tests.</li></ul></article></div>
+    </div>
+    <section class="card bg-secondary text-light p-4"><span class="section-kicker">04 // STATUS &amp; LINKS</span><h2 class="h4 fw-bold mt-1 mb-3">Project Status</h2><div class="d-flex flex-wrap gap-2 align-items-center"><span class="text-light opacity-75">Windows PC and Android single-player build in local project repository (offline-first architecture).</span><a class="btn btn-outline-light ms-auto" href="../index.html#projects">Back to all projects</a></div></section>
+  </div></main>
+  <footer class="bg-dark text-center py-4 mt-5"><div class="container"><p class="mb-0">&copy; 2026 Ruchit Koshiya. All rights reserved.</p></div></footer>
+</body>
+</html>

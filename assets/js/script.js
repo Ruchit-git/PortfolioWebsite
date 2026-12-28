@@ -797,11 +797,22 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         "shoot-the-ball": {
             title: "Shoot The Ball - Physics Game",
-            description: "A mobile physics game built around aiming, trajectory control, ricochets, and clearing obstacle layouts. The project repository is available on GitHub.",
-            images: ["assets/images/shoot-the-ball-cover.svg"],
-            imageAlt: "Illustrated project cover with a ball trajectory and geometric targets",
-            githubLink: "https://github.com/ddsproducts/Shoot-The-Ball---Physics-Game",
-            tags: ["Unity", "C#", "Physics", "Mobile"]
+            description: "Published on Google Play (com.dds.shoottheball): precision 2D/3D cannon trajectory aiming, ricochet physics, structural destruction, and multi-stage levels built with Unity 6 URP, Addressables, and Burst.",
+            images: [
+                "assets/images/shoot-the-ball/icon.webp",
+                "assets/images/shoot-the-ball/screenshot1.webp",
+                "assets/images/shoot-the-ball/screenshot2.webp",
+                "assets/images/shoot-the-ball/screenshot3.webp",
+                "assets/images/shoot-the-ball/screenshot4.webp",
+                "assets/images/shoot-the-ball/screenshot5.webp",
+                "assets/images/shoot-the-ball/screenshot6.webp",
+                "assets/images/shoot-the-ball/screenshot7.webp",
+                "assets/images/shoot-the-ball/screenshot8.webp"
+            ],
+            appLinks: {
+                android: "https://play.google.com/store/apps/details?id=com.dds.shoottheball"
+            },
+            tags: ["Unity 6", "C#", "Physics", "Android"]
         },
         "cannon-shooter": {
             title: "Cannon Shooter - Smash It All",
@@ -833,33 +844,31 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         "cruzado-domino": {
             title: "Cruzado Domino",
-            description: "Client multiplayer domino project. Contributions documented in the project archive include Photon PUN networking, board-state synchronization, turn validation, and match flow.",
+            description: "Client multiplayer Spanish domino project (135 commits across client and developer repositories, 445 C# scripts). Implemented Photon PUN matchmaking, authoritative board sync, turn validation, and iOS Xcode builds.",
             images: ["assets/images/cruzado-domino-cover.svg"],
             imageAlt: "Illustrated cover showing domino tiles on a game board",
-            githubLink: "https://github.com/debuggerdev24/Cruzado-Domino",
             tags: ["Client Work", "Unity", "C#", "Photon PUN", "Multiplayer"]
         },
         "my-readologist": {
             title: "My Readologist",
-            description: "Client Unity mobile reading app work, including responsive reading controls, interactive page turns, and a local library experience.",
+            description: "Client Unity 6 URP e-reading app built with Addressables, RevenueCat, Unity IAP, and responsive interactive page-turn controls. Live on Google Play.",
             images: [
+                "assets/images/my-readologist/icon.webp",
                 "assets/images/my-readologist/screenshot1.webp",
                 "assets/images/my-readologist/screenshot2.webp",
                 "assets/images/my-readologist/screenshot3.webp",
                 "assets/images/my-readologist/screenshot4.webp"
             ],
             appLinks: {
-                android: "https://play.google.com/store/apps/details?id=com.myreadologist.app",
-                ios: "https://apps.apple.com/us/app/my-readologist/id6748661004"
+                android: "https://play.google.com/store/apps/details?id=com.myreadologist.app"
             },
             tags: ["Client Work", "Unity", "C#", "Mobile App", "Education"]
         },
         "onyourleft": {
             title: "OnYourLeft",
-            description: "Co-developed mobile GPS mapping and route utility with responsive Unity Canvas interfaces.",
+            description: "Co-developed mobile GPS mapping and route utility in Unity 6 with responsive Canvas interfaces, location tracking, and Timeline flows.",
             images: ["assets/images/onyourleft-cover.svg"],
             imageAlt: "Illustrated cover showing a route across a map with a location pin",
-            githubLink: "https://github.com/manish-makwana/onyourleft",
             tags: ["Client Work", "Unity", "C#", "GPS", "Mapping"]
         },
         "goat-dash": {
@@ -871,34 +880,36 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         "buzz-bomb-jiggling": {
             title: "Buzz Bomb Jiggling",
-            description: "A 3D fishing game with connected systems for fish behavior, boat travel, and a fish-preparation mini-game. Client gameplay and systems work documented in the project archive.",
+            description: "Active 3D fishing simulation (Unity 6000.5.5f1, URP, PlayFab, LevelPlay 9.6, Animation Rigging, 1,236 C# scripts). Built the 180-hour Fish Fillet MVP, procedural 3-phase boat transit, 5-burst Secret Jigging FSM, and zero-loss PlayerPrefs migration.",
             images: [
                 "assets/images/buzz-bomb-jiggling/icon.webp",
                 "assets/images/buzz-bomb-jiggling/screenshot1.webp",
                 "assets/images/buzz-bomb-jiggling/screenshot2.webp",
                 "assets/images/buzz-bomb-jiggling/screenshot3.webp"
             ],
-            playStoreLink: "https://play.google.com/store/apps/details?id=com.BuzzBomb.BuzzBombJigging",
+            appLinks: {
+                android: "https://play.google.com/store/apps/details?id=com.BuzzBomb.BuzzBombJigging"
+            },
             imageAlt: "Buzz Bomb Jigging gameplay screenshot",
             tags: ["Client Work", "Unity", "C#", "3D", "Fishing Systems"]
         },
         "vus-aim-duel": {
             title: "VUS / Raphael Aim Duel",
-            description: "A competitive aim-training duel project with target hit registration, synchronized audio state, and live leaderboards. Gameplay development documented in the project archive. Client repository and build are private.",
+            description: "Competitive 1v1 PvP aim-training duel (Unity 6000.5.5f1, URP, Photon Fusion, PlayFab, CrazyGames WebGL, 289 C# scripts). Built target hit registration, synchronized audio mute states, and live leaderboards.",
             images: ["assets/images/vus-aim-duel-cover.svg"],
             imageAlt: "Illustrated target reticle representing a private competitive aim-duel project (illustration, not product screenshot)",
-            tags: ["Client Work", "Unity", "C#", "PlayFab"]
+            tags: ["Client Work", "Unity", "C#", "Photon Fusion", "PlayFab"]
         },
         "clitheroe-golf": {
             title: "Golf Course Simulation - Architecture",
-            description: "Pre-production systems design for a real-world golf course simulation, covering the mobile game, streamed course content, backend services, and club reporting. Technical architecture and gameplay systems design. This project is presented as planning and specification work, not as a shipped or playable game.",
+            description: "225-person-day pre-production architecture (431-line Master Blueprint v4.0) uniting 1m EA LIDAR meshes, AWS CloudFront course packs, Unity URP/Addressables/SQLite client, Node.js Turf Time validation, and B2B club reporting.",
             images: ["assets/images/clitheroe-golf-cover.svg"],
             imageAlt: "Illustrated systems map for a golf simulation architecture project (illustration, not product screenshot)",
             tags: ["Client Work", "Architecture", "Unity", "Systems"]
         },
         "snowball-demo": {
             title: "Snowball Demo",
-            description: "3D snowball physics and battle prototype exploring deformable snow terrain and ball interactions.",
+            description: "3D snowball physics and battle experience published on Google Play & App Store, originated from Unity 6 terrain accumulation and rolling resistance prototypes.",
             images: [
                 "assets/images/snowball-demo/icon.jpg",
                 "assets/images/snowball-demo/screenshot1.jpg",
@@ -906,24 +917,54 @@ document.addEventListener('DOMContentLoaded', function() {
                 "assets/images/snowball-demo/screenshot3.jpg",
                 "assets/images/snowball-demo/screenshot4.jpg"
             ],
-            playStoreLink: "https://play.google.com/store/apps/details?id=com.daydreamsoft.snowball3d",
-            appStoreLink: "https://apps.apple.com/us/app/snowball-fight-battle-game-3d/id6763222645",
+            appLinks: {
+                android: "https://play.google.com/store/apps/details?id=com.daydreamsoft.snowball3d",
+                ios: "https://apps.apple.com/us/app/snowball-fight-battle-game-3d/id6763222645"
+            },
             imageAlt: "Snowball Fight: Battle Game 3D screenshot",
             tags: ["Prototype", "Unity", "Physics", "3D"]
         },
         "test-firebase": {
             title: "Test Firebase",
-            description: "An Android testbed created to validate Firebase Cloud Messaging and Analytics integrations. Integration validation for push notifications and analytics. The archive documents an Android APK build from November 2025.",
+            description: "Isolated Unity 6 Android validation testbed (50 MB APK with Firebase.App.dll, Newtonsoft.Json) created to verify Firebase Cloud Messaging push tokens, Analytics, and Crashlytics before client rollouts.",
             images: ["assets/images/test-firebase-cover.svg"],
             imageAlt: "Illustrated mobile test console representing Firebase integration validation (illustration, not product screenshot)",
-            tags: ["Tools", "Python", "SQLite", "Firebase"]
+            tags: ["Tools", "Unity", "Firebase", "Android"]
         },
         "ai-chat-archive": {
             title: "AI Chat Archive",
-            description: "A local-first archive and search tool for organizing AI conversations across multiple platforms. Engineering work documented in the project archive includes import and normalization workflows, searchable indexing, and secrets hygiene checks.",
+            description: "Local-first knowledge & search engine indexing 1,011 deduplicated conversations (125,778 messages across 13 AI platforms) with SQLite WAL/FTS5 search, 17-pattern secrets hygiene, and 26/26 passing unit tests.",
             images: ["assets/images/ai-chat-archive-cover.svg"],
             imageAlt: "Illustrated search interface representing the AI conversation archive tool (illustration, not product screenshot)",
             tags: ["Tools", "Python", "SQLite", "Search"]
+        },
+        "echo-deck": {
+            title: "Echo Deck",
+            description: "Single-player offline-first tactical card strategy game in Unity 6 (6000.3.3f1). Across 12 turns to reach 90 points, every card from a 36-card 4-suit deck (Photon, Gravity, Nova, Rift) triggers an immediate effect plus a delayed +2 turn Echo, backed by 13 EditMode tests.",
+            images: ["assets/images/echo-deck-cover.svg"],
+            imageAlt: "Neon cosmic card artwork for Echo Deck showing Photon, Gravity, Nova, and Rift suits",
+            tags: ["Unity 6", "C#", "Card Strategy", "Offline-First"]
+        },
+        "unity-game-optimizer": {
+            title: "Unity Game Optimizer (V1.2.2)",
+            description: "Read-only Unity 6000.5.5f1 Editor diagnostic suite analyzing asset dependencies, build footprint, texture/audio bloat, and runtime frame cost across Android and iOS targets with responsive EditorWindow UI.",
+            images: ["assets/images/unity-game-optimizer-cover.svg"],
+            imageAlt: "HUD cover illustration for Unity Game Optimizer V1.2.2",
+            tags: ["Tools", "Unity Editor", "C#", "Profiling"]
+        },
+        "dev-storage-manager": {
+            title: "Development Storage Manager & Storage Intelligence",
+            description: "Multi-drive disk scanner and Unity UPM cache inventory suite (PowerShell 5.1 v1.3.0 & C++/CMake P1-A v0.1.4) parsing .upmconfig.toml, classifying cache risk levels, and enforcing scan resource budgets.",
+            images: ["assets/images/dev-storage-manager-cover.svg"],
+            imageAlt: "HUD cover illustration for Development Storage Manager v1.3.0",
+            tags: ["Tools", "PowerShell", "C++", "CMake"]
+        },
+        "cache-migration-manager": {
+            title: "Universal User Cache & AppData Migration Manager",
+            description: "843-line Windows PowerShell 5.1 relocation utility protecting critical OS/SSH directories while safely migrating heavy AppData & dot-folder caches via robocopy, SHA-256 verification, and NTFS directory junctions.",
+            images: ["assets/images/cache-migration-manager-cover.svg"],
+            imageAlt: "HUD cover illustration for Universal User Cache Migration Manager",
+            tags: ["Tools", "PowerShell", "Windows", "Automation"]
         }
     };
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Universal User Cache &amp; AppData Migration Manager &mdash; Case Study | Ruchit Koshiya</title>
+  <meta name="description" content="Case study: 843-line Windows PowerShell 5.1 storage migration utility relocating heavy dot-folders and AppData directories with SHA-256 verification and NTFS directory junctions.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>.case-hero-image{width:100%;height:100%;max-height:490px;object-fit:cover;border-radius:1rem;border:1px solid rgba(255,255,255,.12)}.case-hero-frame{min-height:260px;background:#18181b;border-radius:1rem;overflow:hidden}.case-content-card{min-height:100%;}</style>
+  <link rel="canonical" href="https://ruchit-git.github.io/PortfolioWebsite/projects/cache-migration-manager.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ruchit-git.github.io/PortfolioWebsite/projects/cache-migration-manager.html">
+  <meta property="og:title" content="Universal User Cache &amp; AppData Migration Manager — Case Study | Ruchit Koshiya">
+  <meta property="og:description" content="Case study: 843-line Windows PowerShell 5.1 storage migration utility relocating heavy dot-folders and AppData directories with SHA-256 verification and NTFS directory junctions.">
+  <meta property="og:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/cache-migration-manager-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Universal User Cache &amp; AppData Migration Manager — Case Study | Ruchit Koshiya">
+  <meta name="twitter:description" content="Case study: 843-line Windows PowerShell 5.1 storage migration utility relocating heavy dot-folders and AppData directories with SHA-256 verification and NTFS directory junctions.">
+  <meta name="twitter:image" content="https://ruchit-git.github.io/PortfolioWebsite/assets/images/cache-migration-manager-cover.svg">
+</head>
+<body class="bg-dark text-light">
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top"><div class="container"><a class="navbar-brand fw-bold" href="../index.html">Ruchit Koshiya</a><a href="../index.html#projects" class="btn btn-outline-light btn-sm">&larr; Back to projects</a></div></nav>
+  <main class="py-5"><div class="container">
+    <header class="row align-items-center g-4 g-lg-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-kicker">CASE STUDY // POWERSHELL 5.1 &middot; WINDOWS STORAGE AUTOMATION</span>
+        <h1 class="display-4 fw-bold mt-2 mb-3">User Cache Migration Manager</h1>
+        <p class="lead text-light opacity-75">Portable Windows PowerShell 5.1 utility (<code>move_offline_dot_folders.ps1</code>, 843 lines) that safely cleans and relocates multi-gigabyte user caches onto secondary drives using NTFS junctions.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3"><span class="project-tag">Tools</span><span class="project-tag">PowerShell 5.1</span><span class="project-tag">NTFS Junctions</span><span class="project-tag">SHA-256</span></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="case-hero-frame"><img class="case-hero-image" src="../assets/images/cache-migration-manager-cover.svg" alt="HUD cover illustration for Universal User Cache Migration Manager" fetchpriority="high" width="1200" height="675"></div>
+      </div>
+    </header>
+    <div class="row g-4 mb-5">
+      <div class="col-md-6"><article class="card bg-secondary text-light p-4 case-content-card"><span class="section-kicker">01 // OVERVIEW</span><h2 class="h4 fw-bold mt-1 mb-3">Problem Solved</h2><p class="text-light opacity-75 mb-0">Game engines, SDK caches, AI IDEs, and package managers quickly saturate system OS drives under <code>C:\Users</code>. Manual folder moves break hard-coded tool paths.</p></article></div>
+      <div class="col-md-6"><article class="card bg-secondary text-light p-4 case-content-card"><span class="section-kicker">02 // CONTRIBUTION</span><h2 class="h4 fw-bold mt-1 mb-3">Safety Architecture</h2><p class="text-light opacity-75 mb-0">Designed guarded cross-drive migration rules with critical OS/credential allowlist exclusions, atomic copy verification, and transparent NTFS junction linking.</p></article></div>
+      <div class="col-12"><article class="card bg-secondary text-light p-4"><span class="section-kicker">03 // IMPLEMENTATION</span><h2 class="h4 fw-bold mt-1 mb-3">Technical Notes</h2><ul class="text-light opacity-75 mb-0"><li>Auto-detects <code>%USERPROFILE%</code>, scanning oversized dot-folders (<code>&ge;50 MB</code>), <code>AppData\Local</code> / <code>Roaming</code> directories (<code>&ge;200 MB</code>), Temp, CrashDumps, and <code>*-updater</code> caches.</li><li>Enforces explicit safety guards skipping critical OS, identity, and security paths (<code>.ssh</code>, <code>Microsoft</code>, <code>Packages</code>, <code>Google</code>).</li><li>Executes mirrored transfers via <code>robocopy</code>, validates file integrity using SHA-256 checksums, and creates transparent NTFS directory junctions to the destination volume.</li></ul></article></div>
+    </div>
+    <section class="card bg-secondary text-light p-4"><span class="section-kicker">04 // AVAILABILITY</span><h2 class="h4 fw-bold mt-1 mb-3">Project Status &amp; Links</h2><div class="d-flex flex-wrap gap-2 align-items-center"><span class="text-light opacity-75">Production PowerShell 5.1 relocation utility (Dec 2026).</span><a class="btn btn-outline-light ms-auto" href="../index.html#projects">Back to all projects</a></div></section>
+  </div></main>
+  <footer class="bg-dark text-center py-4 mt-5"><div class="container"><p class="mb-0">&copy; 2026 Ruchit Koshiya. All rights reserved.</p></div></footer>
+</body>
+</html>

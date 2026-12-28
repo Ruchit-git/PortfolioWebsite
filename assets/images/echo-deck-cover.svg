@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="edTitle edDesc">
+  <title id="edTitle">Echo Deck — Unity 6 Tactical Card Strategy</title>
+  <desc id="edDesc">Neon cosmic HUD showcase for Echo Deck showing the four card suits and delayed Echo timeline.</desc>
+  <defs>
+    <linearGradient id="edBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#0b1024"/>
+      <stop offset="100%" stop-color="#070d18"/>
+    </linearGradient>
+    <radialGradient id="edCyan" cx="30%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="edMag" cx="76%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="edGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(34, 211, 238, 0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#edBg)"/>
+  <rect width="1200" height="675" fill="url(#edGrid)"/>
+  <rect width="1200" height="675" fill="url(#edCyan)"/>
+  <rect width="1200" height="675" fill="url(#edMag)"/>
+  <g stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2.5" fill="none">
+    <path d="M 36 74 L 36 36 L 74 36"/>
+    <path d="M 1126 36 L 1164 36 L 1164 74"/>
+    <path d="M 36 601 L 36 639 L 74 639"/>
+    <path d="M 1126 639 L 1164 639 L 1164 601"/>
+  </g>
+  <g transform="translate(80, 128)">
+    <rect x="0" y="0" width="292" height="34" rx="17" fill="#0d1b30" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle cx="22" cy="17" r="5" fill="#22d3ee"/>
+    <text x="38" y="22" fill="#a5f3fc" font-family="ui-monospace, Consolas, monospace" font-size="13.5" font-weight="700" letter-spacing="1.4">UNITY 6 // CARD STRATEGY</text>
+    <text x="0" y="120" fill="#f8fafc" font-family="'Space Grotesk', 'Poppins', sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5">ECHO DECK</text>
+    <text x="0" y="176" fill="#cbd5e1" font-family="'Poppins', sans-serif" font-size="22" font-weight="500">12 turns to reach 90 pts. Every card scores</text>
+    <text x="0" y="208" fill="#cbd5e1" font-family="'Poppins', sans-serif" font-size="22" font-weight="500">now and schedules a +2 turn delayed Echo.</text>
+    <g transform="translate(0, 260)" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700">
+      <rect x="0" y="0" width="112" height="36" rx="8" fill="#082433" stroke="#22d3ee"/>
+      <text x="56" y="23" text-anchor="middle" fill="#67e8f9">PHOTON +2</text>
+      <rect x="124" y="0" width="116" height="36" rx="8" fill="#1e1338" stroke="#a855f7"/>
+      <text x="182" y="23" text-anchor="middle" fill="#d8b4fe">GRAVITY</text>
+      <rect x="252" y="0" width="104" height="36" rx="8" fill="#2e1027" stroke="#ec4899"/>
+      <text x="304" y="23" text-anchor="middle" fill="#f9a8d4">NOVA x2</text>
+      <rect x="368" y="0" width="108" height="36" rx="8" fill="#2c1608" stroke="#f97316"/>
+      <text x="422" y="23" text-anchor="middle" fill="#fdba74">RIFT +1/+1</text>
+    </g>
+    <g transform="translate(0, 336)" font-family="ui-monospace, monospace" font-size="13" fill="#94a3b8">
+      <text x="0" y="0">DECK: 36 CARDS · TARGET SCORE: 90 · DELAY: +2 TURNS · 13 EDITMODE TESTS</text>
+    </g>
+  </g>
+  <g transform="translate(650, 108)">
+    <!-- 4 Fanned Suit Cards -->
+    <g transform="translate(10, 48) rotate(-8)">
+      <rect width="160" height="236" rx="16" fill="#091829" stroke="#22d3ee" stroke-width="2.5"/>
+      <text x="20" y="34" fill="#22d3ee" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">7</text>
+      <circle cx="80" cy="112" r="28" fill="none" stroke="#22d3ee" stroke-width="3"/>
+      <circle cx="80" cy="112" r="10" fill="#22d3ee"/>
+      <text x="80" y="182" text-anchor="middle" fill="#a5f3fc" font-family="ui-monospace, monospace" font-size="12" font-weight="700">PHOTON</text>
+      <text x="80" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">+2 INSTANT</text>
+    </g>
+    <g transform="translate(115, 22) rotate(-2)">
+      <rect width="160" height="236" rx="16" fill="#130f2b" stroke="#a855f7" stroke-width="2.5"/>
+      <text x="20" y="34" fill="#c084fc" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">8</text>
+      <polygon points="80,82 108,132 52,132" fill="none" stroke="#a855f7" stroke-width="3"/>
+      <text x="80" y="182" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">GRAVITY</text>
+      <text x="80" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">+2 ECHO</text>
+    </g>
+    <g transform="translate(222, 16) rotate(4)">
+      <rect width="160" height="236" rx="16" fill="#210d24" stroke="#ec4899" stroke-width="2.5"/>
+      <text x="20" y="34" fill="#f472b6" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">9</text>
+      <polygon points="80,80 90,104 116,104 95,120 103,144 80,129 57,144 65,120 44,104 70,104" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+      <text x="80" y="182" text-anchor="middle" fill="#fbcfe8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">NOVA</text>
+      <text x="80" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">FULL ECHO</text>
+    </g>
+    <g transform="translate(316, 48) rotate(10)">
+      <rect width="160" height="236" rx="16" fill="#1e110a" stroke="#f97316" stroke-width="2.5"/>
+      <text x="20" y="34" fill="#fb923c" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">6</text>
+      <rect x="56" y="88" width="48" height="48" transform="rotate(45 80 112)" fill="none" stroke="#f97316" stroke-width="3"/>
+      <text x="80" y="182" text-anchor="middle" fill="#fed7aa" font-family="ui-monospace, monospace" font-size="12" font-weight="700">RIFT</text>
+      <text x="80" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">+1 NOW / +1 ECHO</text>
+    </g>
+    <!-- Echo Queue Timeline Bar -->
+    <g transform="translate(18, 354)">
+      <rect x="0" y="0" width="450" height="86" rx="14" fill="#0d1729" stroke="rgba(52, 211, 153, 0.35)"/>
+      <text x="22" y="28" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">CORE STABILITY TARGET: 90 PTS</text>
+      <rect x="22" y="46" width="406" height="14" rx="7" fill="#060c17"/>
+      <rect x="22" y="46" width="318" height="14" rx="7" fill="#34d399"/>
+      <text x="364" y="28" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12" font-weight="700">72 / 90</text>
+    </g>
+  </g>
+</svg>

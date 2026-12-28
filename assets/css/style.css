@@ -81,6 +81,10 @@ h1, h2, h3, .display-4, .navbar-brand {
     letter-spacing: -0.02em;
 }
 
+.navbar-brand {
+    line-height: 1.25;
+}
+
 a {
     color: #10b981; /* Accent color for links - Classic & Professional */
     text-decoration: none;
