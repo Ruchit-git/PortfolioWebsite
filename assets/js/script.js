@@ -810,9 +810,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 "assets/images/shoot-the-ball/screenshot8.webp"
             ],
             appLinks: {
-                android: "https://play.google.com/store/apps/details?id=com.dds.shoottheball"
+                android: "https://play.google.com/store/apps/details?id=com.dds.shoottheball",
+                ios: "https://apps.apple.com/us/app/shoot-the-ball-physics-game/id6849004579"
             },
-            tags: ["Unity 6", "C#", "Physics", "Android"]
+            tags: ["Unity 6", "C#", "Physics", "Android", "iOS"]
         },
         "cannon-shooter": {
             title: "Cannon Shooter - Smash It All",
@@ -888,7 +889,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 "assets/images/buzz-bomb-jiggling/screenshot3.webp"
             ],
             appLinks: {
-                android: "https://play.google.com/store/apps/details?id=com.BuzzBomb.BuzzBombJigging"
+                android: "https://play.google.com/store/apps/details?id=com.BuzzBomb.BuzzBombJigging",
+                ios: "https://apps.apple.com/app/id6777376707"
             },
             imageAlt: "Buzz Bomb Jigging gameplay screenshot",
             tags: ["Client Work", "Unity", "C#", "3D", "Fishing Systems"]
